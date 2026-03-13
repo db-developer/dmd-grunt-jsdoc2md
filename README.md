@@ -1,9 +1,3 @@
-# dmd-grunt-jsdoc2md
-
-A **dmd template extension** for **grunt-jsdoc2md** that generates a global, navigable API index across multiple Markdown files produced from JSDoc.
-
-This package does **not** generate documentation by itself. Instead, it extends the dmd render phase with additional helpers and Handlebars partials that operate on the complete JSDoc symbol model.
-
 [![npm version](https://img.shields.io/npm/v/dmd-grunt-jsdoc2md?color=blue)](https://www.npmjs.com/package/dmd-grunt-jsdoc2md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
@@ -12,6 +6,13 @@ This package does **not** generate documentation by itself. Instead, it extends 
 ![Build & Test](https://github.com/db-developer/dmd-grunt-jsdoc2md/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md)
 
+[BOTTOM](#what-this-package-does-not-do) [AI](AI.md) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE)
+
+# dmd-grunt-jsdoc2md
+
+A **dmd template extension** for **grunt-jsdoc2md** that generates a global, navigable API index across multiple Markdown files produced from JSDoc.
+
+This package does **not** generate documentation by itself. Instead, it extends the dmd render phase with additional helpers and Handlebars partials that operate on the complete JSDoc symbol model.
 
 ## Contents
 
@@ -121,3 +122,5 @@ All links, anchors, and symbol relationships are derived directly from dmd and j
 ---
 
 In short, `dmd-grunt-jsdoc2md` is a focused dmd extension that leverages the global render context to provide a single, navigable API index for multi-file JSDoc-based documentation.
+
+[TOP](#dmd-grunt-jsdoc2md) [AI](AI.md) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE)

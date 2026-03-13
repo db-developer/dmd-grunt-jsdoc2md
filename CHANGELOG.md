@@ -1,3 +1,5 @@
+[BOTTOM](#100---2021-07-28) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
+
 # Changelog
 
 All notable changes to this project will be documented in this file.
@@ -58,3 +60,5 @@ Switched to a stable major release number. No breaking changes.
 
 ### Updates
 - updated various developer dependencies
+
+[TOP](#changelog) [AI](AI.md) [LICENSE](LICENSE) [README](README.md)
