@@ -1,0 +1,100 @@
+# Grunt tasks
+
+[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+This guide describes how to test and build `dmd-grunt-jsdoc2md` from its
+sources. It assumes that you are familiar with [git](https://git-scm.com/),
+[npm](https://www.npmjs.com/) and [Grunt](https://gruntjs.com/).
+
+## Getting started
+
+1. Fork or clone the repository
+   <https://github.com/db-developer/dmd-grunt-jsdoc2md>.
+2. Open a shell in the project root.
+3. Make sure that a Node.js version that satisfies `engines.node` in
+   `package.json` is on the `PATH`.
+4. Run `npm install`. It installs the versions locked in
+   `package-lock.json`.
+
+Grunt is a devDependency of this project. Run its tasks with
+`npx grunt <task>`. The npm scripts `test`, `coverage`, `build` and `all`
+call the Grunt tasks of the same name.
+
+## Tasks
+
+| Task | Steps | Result |
+| --- | --- | --- |
+| `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
+| `coverage` | `eslint`, `clean`, `mkdir`, `nyc_mocha` | Lint and tests with coverage, without `check_outdated`; `clean` removes `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz` |
+| `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, helpers, partials, documents and a `package.json` without `scripts` and `devDependencies` |
+| `dist` | `clean:dist`, `call_npm:pack` | `dist/dmd-grunt-jsdoc2md-<version>.tgz`; run `build` first |
+| `deploy` | `copy:deploy` | Maintainers only: copies the tgz to `../../_packages_/`, outside the repository |
+| `all` | `test`, `build`, `dist`, `deploy` | Everything above; also the default task (`npx grunt`) |
+
+## Tests fail on outdated dependencies
+
+`npx grunt test` starts with `check_outdated`. It fails as soon as a single
+dependency is behind its latest version, before any test runs. This is
+intended.
+
+### Why
+
+A test run must fail for every reason that makes a release questionable,
+not only for defects in the code. External reasons count as well:
+
+- building with an outdated tool (e.g. Rollup, ESLint, mocha)
+- depending on an outdated library
+
+A failing test reports this early, in the pull request, and not after a
+version was built with outdated tools. The release workflow runs
+`npx grunt test` as well, so no version is published while a dependency is
+outdated.
+
+### Consequences
+
+- CI can fail without a change to the code, when a dependency publishes a
+  new version.
+- `package-lock.json` is committed, so `npm install` installs the locked
+  versions. A new patch or minor release of a devDependency is enough to
+  make `check_outdated` fail until the lockfile is updated.
+
+### How to resolve it
+
+1. Run `npx grunt check_outdated`. It lists the outdated packages with
+   their current, wanted and latest versions.
+2. Open an issue and a branch for the update.
+3. Update every listed package with `npm install <package>@latest --save-dev`.
+   This changes `package.json` and `package-lock.json`. Read the changelog
+   of a package before you update it to a new major version.
+4. Run `npx grunt test`, `npx grunt coverage` and `npx grunt build`, and fix
+   what the new versions break.
+5. Commit `package.json` and `package-lock.json` together, add an entry to
+   `CHANGELOG.md` and merge the pull request.
+
+### When the latest version cannot be used
+
+If the latest version of a package is broken or incompatible and cannot be
+adopted yet, exclude the package temporarily in
+`.config/grunt/check_outdated.js`:
+
+```js
+checkoutdated: {
+  ignore: {
+    packages: [ "<package>" ]     // temporary, see issue #<number>
+  },
+  columns:    [ "name", "current", "wanted", "latest" ]
+}
+```
+
+- Name the issue that tracks the problem in the comment.
+- Remove the entry as soon as a usable version is available.
+- Do not use `ignore.devdependencies`: it turns the check off for all
+  devDependencies at once.
+
+## Feedback
+
+Do you feel this guide is missing essential information? Found a typo?
+Please file an issue on
+[GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
+
+[\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
