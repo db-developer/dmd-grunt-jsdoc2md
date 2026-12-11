@@ -1,60 +1,81 @@
+# dmd-grunt-jsdoc2md
+
+A dmd plugin for `grunt-jsdoc2md` that renders a global, navigable API
+index across the Markdown files generated from JSDoc.
+
 [![npm version](https://img.shields.io/npm/v/dmd-grunt-jsdoc2md?color=blue)](https://www.npmjs.com/package/dmd-grunt-jsdoc2md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![jsdoc](https://img.shields.io/static/v1?label=jsdoc&message=%20api%20&color=blue)](https://jsdoc.app/)
 [![Built with Grunt](https://cdn.gruntjs.com/builtwith.svg)](https://gruntjs.com/)
-[![dependencies](https://img.shields.io/librariesio/release/npm/dmd-grunt-jsdoc2md)](https://libraries.io/)
 ![Build & Test](https://github.com/db-developer/dmd-grunt-jsdoc2md/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md)
 
-[BOTTOM](#what-this-package-does-not-do) [AI](AI.md) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE)
+[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
-# dmd-grunt-jsdoc2md
+This package does not generate documentation by itself. It extends the
+render phase of dmd (the template engine of jsdoc-to-markdown) with
+Handlebars helpers and partials that work on the complete JSDoc data of
+all rendered files.
 
-A **dmd template extension** for **grunt-jsdoc2md** that generates a global, navigable API index across multiple Markdown files produced from JSDoc.
+## content
 
-This package does **not** generate documentation by itself. Instead, it extends the dmd render phase with additional helpers and Handlebars partials that operate on the complete JSDoc symbol model.
-
-## Contents
-
+- [Requirements](#requirements)
 - [Getting started](#getting-started)
 - [Concept and scope](#concept-and-scope)
 - [Usage](#usage)
 - [What this package does not do](#what-this-package-does-not-do)
+- [Versioning](#versioning)
 
-See also: [Changelog](CHANGELOG.md)
+[Changelog](CHANGELOG.md)\
+[Details on AI assistance during development](AI.md)\
+[Pipeline diagram](FLOWCHART.md)
 
-## Getting started
+## requirements
 
-This guide assumes familiarity with npm, Grunt, and JSDoc-based documentation workflows.
+- Node.js \>= 24
+- Grunt 1.x with `grunt-jsdoc2md`, which renders the documentation
 
-Install the package as a development dependency:
+## getting started
 
+`grunt-jsdoc2md` depends on this package and passes it to dmd as plugin
+on every run, together with `dmd-readable`. Installing `grunt-jsdoc2md` is
+enough:
+
+```bash
+npm install grunt-jsdoc2md --save-dev
 ```
-npm install dmd-grunt-jsdoc2md --save-dev
-```
 
-This package is designed to be used together with `grunt-jsdoc2md`, which must already be part of your build setup.
+## concept and scope
 
-## Concept and scope
+`grunt-jsdoc2md` can render one Markdown file per source file. This scales
+well for larger code bases, but leaves the generated documentation without
+a single entry point.
 
-When using `grunt-jsdoc2md`, it is common to generate **one Markdown file per source file**. While this scales well for larger codebases, it leaves the generated documentation without a single, global entry point.
+`dmd-grunt-jsdoc2md` closes this gap. Its entry module returns the dmd
+plugin configuration with
 
-`dmd-grunt-jsdoc2md` addresses this gap by providing:
+- the Handlebars helpers `equals` and `sort`
+- the Handlebars partials of the index, the main partial being `api`
 
-- additional **dmd helpers**
-- a set of **Handlebars partials**
+dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
+it passes the JSDoc data of all rendered files at once, so the partial
+`api` can render a global API index that links all generated Markdown
+files.
 
-that are executed during the dmd render phase. These templates have access to the **entire JSDoc symbol model** and can therefore generate a **global API index** that links all generated Markdown files together.
+The index is symbol based (modules and their members), not file based. It
+uses only the data and link targets that dmd and jsdoc-to-markdown
+provide.
 
-The index is symbol-based (modules and their members), not file-based, and relies entirely on the metadata and link targets already provided by dmd and jsdoc-to-markdown.
+## usage
 
-## Usage
-
-`dmd-grunt-jsdoc2md` is used implicitly by `grunt-jsdoc2md` when configured to generate an index file.
+`grunt-jsdoc2md` renders the index in directory mode (`dest` is a
+directory), unless its option `index` is `false`. Without
+`index.template`, it renders the template `{{>api}}`, the main partial of
+this package.
 
 Example source structure:
 
-```
+```text
 --+ src
   + file1.js
   + file2.js
@@ -65,18 +86,17 @@ Example source structure:
      + subdir2file1.js
 ```
 
-Corresponding `grunt-jsdoc2md` configuration (excerpt from `Gruntfile.js`):
+Corresponding `grunt-jsdoc2md` configuration (`.config/grunt/jsdoc2md.js`
+or the `jsdoc2md` section of the Gruntfile):
 
-```json
-{
-  "jsdoc2md": {
-    "target0": {
-      "src": "src/**/*.js",
-      "dest": "docs/apidir/",
-      "options": {
-        "index": {
-          "dest": "docs/api.md"
-        }
+```js
+jsdoc2md: {
+  target0: {
+    src:  "src/**/*.js",
+    dest: "docs/apidir/",
+    options: {
+      index: {
+        dest: "docs/api.md"
       }
     }
   }
@@ -85,7 +105,7 @@ Corresponding `grunt-jsdoc2md` configuration (excerpt from `Gruntfile.js`):
 
 This configuration results in:
 
-```
+```text
 --+ docs
   + api.md          <= global API index
   |
@@ -101,26 +121,61 @@ This configuration results in:
 
 During the render process:
 
-1. `grunt-jsdoc2md` builds the complete JSDoc symbol model.
-2. Per-file Markdown documents are rendered.
-3. dmd renders an additional index template provided by this package.
-4. The resulting `api.md` links to all documented modules and their members.
+1. `grunt-jsdoc2md` reads the JSDoc data of every source file.
+2. It renders one Markdown file per source file.
+3. It renders the index with the template `{{>api}}` and the JSDoc data of
+   all rendered files.
+4. The resulting `api.md` links to all documented modules and their
+   members.
 
-The index can be rendered in different formats (grouped, list-based, or tabular), depending on the configured dmd options.
+The format of the index is selected with options of the task, which
+`grunt-jsdoc2md` passes on to dmd:
 
-## What this package does not do
+| Option | Values | Default |
+| --- | --- | --- |
+| `api-module-index-format` | `dl`, `table`, any other value: grouped | grouped |
+| `member-index-format` | `list`, any other value: grouped | grouped |
 
-To avoid misunderstandings, this package intentionally does **not**:
+## what this package does not do
+
+This package intentionally does not:
 
 - parse source code
-- collect or aggregate JSDoc metadata itself
-- generate or post-process Markdown files
-- manage file paths or links manually
+- collect or aggregate JSDoc data itself
+- generate, write or post-process Markdown files
+- manage file paths or links
 
-All links, anchors, and symbol relationships are derived directly from dmd and jsdoc-to-markdown.
+All links, anchors and symbol relationships come from dmd and
+jsdoc-to-markdown.
 
----
+## versioning
 
-In short, `dmd-grunt-jsdoc2md` is a focused dmd extension that leverages the global render context to provide a single, navigable API index for multi-file JSDoc-based documentation.
+`dmd-grunt-jsdoc2md` follows [Semantic Versioning](https://semver.org/).
 
-[TOP](#dmd-grunt-jsdoc2md) [AI](AI.md) [CHANGELOG](CHANGELOG.md) [LICENSE](LICENSE)
+The public interface of the package is:
+
+- the entry module: a function that returns the dmd plugin configuration
+  (`partial` and `helper`)
+- the names of the partials, especially `api`, and of the helpers `equals`
+  and `sort`, with their parameters
+- the options `api-module-index-format` and `member-index-format` and
+  their values documented in section [usage](#usage)
+- the supported Node.js versions (see [requirements](#requirements))
+
+Not part of the public interface:
+
+- the exact Markdown text the partials render
+- the output of jsdoc-to-markdown and dmd, which follows their own releases
+
+Changes are classified as follows:
+
+- **Major:** removing or renaming a partial, a helper or an option value;
+  changing a documented default or the documented behavior; raising the
+  minimum Node.js version.
+- **Minor:** new partials, helpers or option values.
+- **Patch:** bug fixes that restore documented behavior; changes of the
+  rendered Markdown text; documentation; changes to build and tests that
+  leave the public interface unchanged; updates of `devDependencies`.
+- In doubt, a change is major.
+
+[\[TOP\]](#dmd-grunt-jsdoc2md) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
