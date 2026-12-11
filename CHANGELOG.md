@@ -13,6 +13,10 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 
 - No additions yet
 
+### Changed
+
+- Moved `.conf/` to `.config/` and removed the unused JSHint and legacy ESLint configurations (#1)
+
 ### Fixed
 
 - No Fixes yet

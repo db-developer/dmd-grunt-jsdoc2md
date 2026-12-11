@@ -24,7 +24,7 @@ module.exports = function ( grunt, options ) {
             statements:   100
           },
           // don't measure coverage here
-          excludes:       [ ".conf/**/*.js", "src/test/**/*.js" ],
+          excludes:       [ ".config/**/*.js", "src/test/**/*.js" ],
           requires:       [ "grunt-nyc-mocha/scripts/sourcemapsupport" ]
         },
         mocha: {
