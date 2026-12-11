@@ -28,6 +28,7 @@ All notable changes to this project will be documented in this file.
   `docs/grunt.md` describes the supported Node.js versions (#45)
 - Removed the Grunt task `deploy`, which copied the tgz to a directory
   outside the repository; `all` now runs `test`, `build` and `dist` (#47)
+- The release workflow publishes with an npm provenance statement (#49)
 
 ## [2.0.1] - 2026-12-11
 
