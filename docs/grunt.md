@@ -28,8 +28,7 @@ call the Grunt tasks of the same name.
 | `coverage` | `eslint`, `clean`, `mkdir`, `nyc_mocha` | Lint and tests with coverage, without `check_outdated`; `clean` removes `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz` |
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, helpers, partials, documents and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/dmd-grunt-jsdoc2md-<version>.tgz`; run `build` first |
-| `deploy` | `copy:deploy` | Maintainers only: copies the tgz to `../../_packages_/`, outside the repository |
-| `all` | `test`, `build`, `dist`, `deploy` | Everything above; also the default task (`npx grunt`) |
+| `all` | `test`, `build`, `dist` | Everything above; also the default task (`npx grunt`) |
 
 ## Tests fail on outdated dependencies
 

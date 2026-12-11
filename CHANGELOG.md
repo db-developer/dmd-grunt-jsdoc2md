@@ -26,6 +26,8 @@ All notable changes to this project will be documented in this file.
 - Removed unused devDependencies (#33)
 - Removed the `engineStrict` field from `package.json`, which npm ignores;
   `docs/grunt.md` describes the supported Node.js versions (#45)
+- Removed the Grunt task `deploy`, which copied the tgz to a directory
+  outside the repository; `all` now runs `test`, `build` and `dist` (#47)
 
 ## [2.0.1] - 2026-12-11
 
