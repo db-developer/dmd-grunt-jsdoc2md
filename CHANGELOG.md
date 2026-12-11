@@ -12,6 +12,8 @@ All notable changes to this project will be documented in this file.
 - `package-lock.json` is committed, so builds use the locked dependency tree (#35)
 - `docs/grunt.md` describes the Grunt tasks and why the tests fail on
   outdated dependencies (#37)
+- `docs/frameworks.md` lists the frameworks used to lint, test and build,
+  and the runtime of the helpers and partials (#39)
 
 ### Changed
 
