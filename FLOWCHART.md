@@ -1,55 +1,68 @@
-# dmd-grunt-jsdoc2md Pipeline Übersicht
+# dmd-grunt-jsdoc2md pipeline
+
+[\[BOTTOM\]](#notes) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 ```mermaid
 flowchart TD
-    A["Source JS Files (src/**/*.js)"] -->|jsdoc2md per Grunt| B["Markdown per Source File"]
-    B -->|Aggregation| C["dmd-grunt-jsdoc2md"]
-    C -->|Apply Helpers & Partials| D["Global API Index (api.md)"]
-    
+    A["Source files (src/**/*.js)"] -->|"grunt-jsdoc2md: JSDoc data per file"| B["Markdown per source file"]
+    B -->|"grunt-jsdoc2md: JSDoc data of all rendered files"| C["jsdoc-to-markdown / dmd<br/>template {{>api}}"]
+    P["dmd-grunt-jsdoc2md<br/>helpers and partials"] -->|"loaded as dmd plugin"| C
+    C --> D["Global API index (api.md)"]
+
     subgraph "Helpers"
         H1[equals]
         H2[sort]
     end
     subgraph "Partials"
-        P1[api-member-index-list.hbs]
-        P2[api-member-index-grouped.hbs]
-        P3[api-module-index-dl.hbs]
-        P4[api-module-index-table.hbs]
+        P0[api.hbs]
+        P1[api-module-index*.hbs]
+        P2[api-member-index*.hbs]
+        P3[api-sig-link*.hbs]
     end
 
-    C --> H1
-    C --> H2
-    C --> P1
-    C --> P2
-    C --> P3
-    C --> P4
+    P --> H1
+    P --> H2
+    P --> P0
+    P --> P1
+    P --> P2
+    P --> P3
 ```
 
-## Beschreibung der Pipeline
+## Steps
 
-1. Source JS Files
-   - Alle Quellcodes im src/ Verzeichnis (src/**/*.js)
-2. Grunt + jsdoc2md
-   - Erzeugt pro Sourcefile ein Markdown-File
-   - Optional: mehrere Formate, je nach Grunt-Konfiguration
-3. dmd-grunt-jsdoc2md
-   - Lädt partials/*.hbs und helpers/*.js
-   - Aggregiert die JSdoc-Daten aller Markdown-Dateien
-   - Rendert die globale Index-Datei (api.md)
+1. Source files
+   - The JavaScript sources that `grunt-jsdoc2md` documents, e.g.
+     `src/**/*.js`.
+2. `grunt-jsdoc2md`
+   - Reads the JSDoc data of every source file and renders one Markdown
+     file per source file (directory mode).
+   - Collects the JSDoc data of all rendered files and renders the index
+     with the template `{{>api}}`, unless its option `index` is `false`.
+3. `dmd-grunt-jsdoc2md`
+   - `grunt-jsdoc2md` passes it to dmd as plugin on every run.
+   - Its entry module returns the globs of the partials (`partials/*.hbs`)
+     and helpers (`helpers/*.js`); dmd loads them before rendering.
+   - It does not read, collect or write anything itself.
 4. Helpers
-   - equals: Vergleich von Werten in Templates
-   - sort: Sortieren von Arrays nach Property
+   - `equals`: compares two values in templates.
+   - `sort`: sorts an array by the property named in `by` and renders the
+     block with the sorted array; without `by`, with the array as is.
 5. Partials
-   - api-member-index-*: Member-Level Index-Layouts
-   - api-module-index-*: Modul-Level Index-Layouts (dl/table/grouped)
+   - `api`: the main partial of the index.
+   - `api-module-index-*`: module index layouts (`dl`, `table`, grouped),
+     selected with the option `api-module-index-format`.
+   - `api-member-index-*`: member index layouts (list, grouped), selected
+     with the option `member-index-format`.
+   - `api-sig-link*`: member signatures that link to the member in the
+     Markdown file generated for its source file.
 6. Output
-   - Vollständig verlinktes API-Verzeichnis (api.md + Markdown pro Sourcefile)
+   - `api.md`, the global API index that links all Markdown files
+     generated per source file.
 
----
+## notes
 
-**Merkmale dieser Darstellung:**
+- The flowchart is a Mermaid diagram. GitHub, Obsidian and VS Code render
+  it.
+- Helpers and partials are shown as subgraphs of the plugin.
 
-- Mermaid **flowchart** visualisiert den Datenfluss von JS → Markdown → Index.
-- Helpers und Partials sind als Subgraphen hervorgehoben.
-- Die einzelnen Schritte (Grunt, Aggregation, Rendering) werden klar sichtbar.
-- Markdown kann direkt in Obsidian, GitHub oder VSCode zu einem Diagramm gerendert werden.
+[\[TOP\]](#dmd-grunt-jsdoc2md-pipeline) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
