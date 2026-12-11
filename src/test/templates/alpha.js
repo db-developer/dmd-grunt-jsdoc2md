@@ -33,8 +33,11 @@ function greet( name ) {
  */
 class Counter {
 
-  // the constructor stays undocumented until its link in the index is
-  // fixed (#60)
+  /**
+   *  Creates a counter.
+   *
+   *  @param  {number} start start value
+   */
   constructor( start ) {
     /**
      *  Current value.

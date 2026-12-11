@@ -3,6 +3,7 @@
 
 * [alpha](lib/alpha.md#module_alpha)
     * [~Counter](lib/alpha.md#module_alpha..Counter)
+        * [new Counter(start)](lib/alpha.md#new_module_alpha..Counter_new)
         * [.value](lib/alpha.md#module_alpha..Counter+value) : <code>number</code>
         * [.increment()](lib/alpha.md#module_alpha..Counter+increment) ⇒ <code>number</code>
     * [~GREETING](lib/alpha.md#module_alpha..GREETING) : <code>string</code>
