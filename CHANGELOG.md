@@ -4,6 +4,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - \<date\>
+
+### Fixed
+
+- The package description names `grunt-jsdoc2md` as host instead of the package itself (#24)
+
 ## [2.0.0] - 2026-12-11
 
 ### Added
