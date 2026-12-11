@@ -30,8 +30,8 @@ module.exports = function( grunt ) {
   require( "load-grunt-config" )( grunt, { configPath: GRUNTCONFDIR, data: env });
   require( "load-grunt-tasks"  )( grunt );
 
-  // run test, build, dist and deploy
-  grunt.registerTask( strings.ALL,   [ strings.TEST, strings.BUILD, strings.DIST, strings.DEPLOY ]);
+  // run test, build and dist
+  grunt.registerTask( strings.ALL,   [ strings.TEST, strings.BUILD, strings.DIST ]);
 
   // run build: lint, fill build/, write build/package.json and bundle
   grunt.registerTask( strings.BUILD,  [ strings.ESLINT,      `${ strings.CLEAN }:build`,
@@ -46,9 +46,6 @@ module.exports = function( grunt ) {
 
   // run default
   grunt.registerTask( strings.DEFAULT, [ strings.ALL ]);
-
-  // run deploy: copy the tgz from dist to _packages_, versioned and as latest
-  grunt.registerTask( strings.DEPLOY,  [ `${ strings.COPY }:deploy` ]);
 
   // run dist: remove the tgz from dist and pack build into dist
   grunt.registerTask( strings.DIST,    [ `${ strings.CLEAN }:dist`, `${ strings.CALL_NPM }:pack` ]);

@@ -3,20 +3,11 @@
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "copy": copies the documents, helpers,
- *  entry module and partials into build/, the packed tgz into the local
- *  package store (deploy) and the test templates into the test temp
- *  directory.
+ *  entry module and partials into build/ and the test templates into the
+ *  test temp directory.
  */
-const path      = require( "path" );
-
-const LATEST    = "latest";
-const TGZ       = "tgz"
 
 module.exports  = function ( grunt, options ) {
-  const VERSION = options.package.version;
-  const PACKAGE = options.package.name.replace( "@", "" ).replace( "/", "-" );
-  const PKGSDIR = path.join( "..", "..", "_packages_" );
-
   return {
     build: {
       files: [
@@ -39,17 +30,6 @@ module.exports  = function ( grunt, options ) {
           flatten:  true,
           src:      [ `src/partials/**/*.hbs` ],
           dest:     `${ options.BUILDDIR }/partials/`
-        }
-      ]
-    },
-    deploy: {
-      files: [
-        {
-          src:  `${ options.DISTDIR }/${ PACKAGE }-${ VERSION }.${ TGZ }`,
-          dest: `${ PKGSDIR }/${ PACKAGE }-${ VERSION }.${ TGZ }`
-        }, {
-          src:  `${ options.DISTDIR }/${ PACKAGE }-${ VERSION }.${ TGZ }`,
-          dest: `${ PKGSDIR }/${ PACKAGE }-${ LATEST  }.${ TGZ }`
         }
       ]
     },
