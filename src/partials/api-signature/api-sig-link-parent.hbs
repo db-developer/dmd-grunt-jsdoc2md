@@ -5,7 +5,7 @@
 {{#if (isClassMember)}}{{@parent~}}{{/if~}}
 {{@accessSymbol}}{{#if (isEvent)}}"{{{name}}}"{{else}}{{{name}}}{{/if~}}
 {{~#if @methodSign}}{{#if (isEvent)}} {{@methodSign}}{{else}}{{@methodSign}}{{/if}}{{/if~}}
-{{{@codeClose}}}]({{{meta.href}}}#{{{anchorName}}})
+{{{@codeClose}}}]({{#if meta}}{{{meta.href}}}{{else}}{{#with (parentObject)}}{{{meta.href}}}{{/with}}{{/if}}#{{{anchorName}}})
 {{~#if @returnSymbol}} {{@returnSymbol}}{{/if~}}
 {{#if @returnTypes}} {{>linked-type-list types=@returnTypes delimiter=" \| " }}{{/if~}}
 {{#if @suffix}} {{@suffix}}{{/if~}}
