@@ -40,7 +40,7 @@ flowchart TD
      with the template `{{>api}}`, unless its option `index` is `false`.
 3. `dmd-grunt-jsdoc2md`
    - `grunt-jsdoc2md` passes it to dmd as plugin on every run.
-   - Its entry module returns the globs of the partials (`partials/*.hbs`)
+   - Its entry module returns the globs of the partials (`partials/**/*.hbs`)
      and helpers (`helpers/*.js`); dmd loads them before rendering.
    - It does not read, collect or write anything itself.
 4. Helpers
