@@ -54,6 +54,8 @@ All notable changes to this project will be documented in this file.
   works from the source tree, not only from the build (#57)
 - Index links to a documented class constructor include the path of the
   rendered Markdown file of its class (#60)
+- The module index formats `dl` and `table` link to the rendered Markdown
+  file of each module instead of a missing anchor in the index (#61)
 
 ## [2.0.1] - 2026-12-11
 
