@@ -4,6 +4,20 @@
 
 All notable changes to this project will be documented in this file.
 
+## [Unreleased] - \<date\>
+
+### Added
+
+- No additions yet
+
+### Changed
+
+- No changes yet
+
+### Fixed
+
+- No fixes yet
+
 ## [2.0.2] - \<date\>
 
 ### Added
