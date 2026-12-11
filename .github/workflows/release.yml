@@ -3,7 +3,7 @@
 # package.json does not match the release tag, or when this version is
 # already on npm. It then runs the tests (including ESLint and the
 # coverage thresholds of 100 %) and the build, packs build/ into dist/ and
-# publishes exactly this package to npm.
+# publishes exactly this package to npm, with a provenance statement.
 
 name: Release
 
@@ -14,6 +14,9 @@ on:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # lets npm attest the provenance of the package
 
     steps:
       - name: Checkout repository
@@ -26,7 +29,7 @@ jobs:
           registry-url: https://registry.npmjs.org/
 
       - name: Install dependencies
-        run: npm install # package-lock.json is not committed
+        run: npm install
 
       - name: Check version
         env:
@@ -55,6 +58,6 @@ jobs:
           name=$(node -p "require('./package.json').name")
           version=$(node -p "require('./package.json').version")
           # "./" keeps npm from reading "dist/<file>" as a GitHub repository
-          npm publish "./dist/$name-$version.tgz"
+          npm publish --provenance "./dist/$name-$version.tgz"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
