@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Changed
 
 - Removed the unused runtime dependency `jsdoc-to-markdown`; the caller brings it (#25)
+- `FLOWCHART.md` in English; it describes the pipeline as the code works and has navigation lines (#26)
 
 ### Fixed
 
