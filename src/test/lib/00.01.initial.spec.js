@@ -18,5 +18,10 @@ describe( "00.01.initial.spec.js", () => {
             require( "rollup" );
         }, undefined, "Missing bundling framework 'rollup'" );
     });
+    it( "Check for availability of rendering library 'jsdoc-to-markdown'", () => {
+        assert.doesNotThrow(() => {
+            require( "jsdoc-to-markdown" );
+        }, undefined, "Missing rendering library 'jsdoc-to-markdown'" );
+    });
   });
 });

@@ -31,6 +31,9 @@ All notable changes to this project will be documented in this file.
 - Contributing guidelines in `docs/contributing.md` (#41)
 - `docs/obsidian.md` explains the Obsidian vault and its plugins; the
   plugin folders carry their license texts (#43)
+- Integration test that renders the API index of example sources with
+  jsdoc-to-markdown and dmd and compares it with the expected output;
+  `jsdoc-to-markdown` is a new devDependency (#59)
 
 ### Changed
 
