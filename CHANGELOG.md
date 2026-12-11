@@ -4,7 +4,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - \<date\>
+## [2.0.1] - 2026-12-11
 
 ### Changed
 
