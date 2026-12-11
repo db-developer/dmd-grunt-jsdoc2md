@@ -24,6 +24,8 @@ All notable changes to this project will be documented in this file.
   ^2.0.1, `grunt-check-outdated` to ^2.1.1 and `grunt-nyc-mocha` to ^2.0.2 (#31)
 - Improved documentation, comments and configuration details (#33)
 - Removed unused devDependencies (#33)
+- Removed the `engineStrict` field from `package.json`, which npm ignores;
+  `docs/grunt.md` describes the supported Node.js versions (#45)
 
 ## [2.0.1] - 2026-12-11
 

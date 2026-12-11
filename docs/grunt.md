@@ -91,6 +91,24 @@ checkoutdated: {
 - Do not use `ignore.devdependencies`: it turns the check off for all
   devDependencies at once.
 
+## Supported Node.js versions
+
+`engines.node` in `package.json` sets the minimum Node.js version. It
+follows two rules:
+
+- It matches the minimum of `grunt-jsdoc2md`, the only caller of this
+  plugin. A lower minimum would not reach any additional user.
+- It promises only what is tested. CI runs the tests on the Node.js
+  versions of its matrix, and the minimum does not go below them.
+
+As with outdated dependencies, the project does not build on outdated
+tools: when a Node.js version reaches its end of life, the minimum may
+be raised.
+
+npm only warns when your Node.js version does not satisfy `engines.node`.
+Set `engine-strict=true` in your npm configuration to turn the warning
+into an error.
+
 ## Feedback
 
 Do you feel this guide is missing essential information? Found a typo?
