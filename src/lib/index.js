@@ -43,7 +43,7 @@
  */
 module.exports = function index() {
   return {
-    partial: __dirname + "/../partials/*.hbs",
+    partial: __dirname + "/../partials/**/*.hbs",
     helper:  __dirname + "/../helpers/*.js"
   };
 }

@@ -45,6 +45,11 @@ All notable changes to this project will be documented in this file.
 - The release workflow publishes with an npm provenance statement (#49)
 - `AGENTS.md` is no longer part of the npm package (#51)
 
+### Fixed
+
+- The partials glob also matches partials in subfolders, so the package
+  works from the source tree, not only from the build (#57)
+
 ## [2.0.1] - 2026-12-11
 
 ### Changed
