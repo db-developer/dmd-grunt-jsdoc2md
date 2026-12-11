@@ -9,6 +9,7 @@ All notable changes to this project will be documented in this file.
 ### Added
 
 - Third-party notice in `LICENSE` (#33)
+- `package-lock.json` is committed, so builds use the locked dependency tree (#35)
 
 ### Changed
 
