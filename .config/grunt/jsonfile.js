@@ -1,6 +1,9 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "jsonfile": writes build/package.json
+ *  from the root package.json, without scripts and devDependencies.
  */
 
 module.exports = function ( grunt, options ) {

@@ -1,6 +1,9 @@
 /**
  *  © 2019, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Gruntfile: directories passed to the task configurations in
+ *  .config/grunt/ and the task chains.
  */
 "use strict";
 

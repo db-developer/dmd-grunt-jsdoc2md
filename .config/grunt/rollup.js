@@ -1,6 +1,9 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "rollup": bundles the entry module
+ *  src/lib/index.js into build/lib/.
  */
 const path      = require( "path" );
 const terser    = require( "@rollup/plugin-terser" );

@@ -23,6 +23,7 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 - CI and release workflows run on Node.js 24 with `npx grunt`; the release checks the version and publishes the packed tgz from `dist/`; moved `.gitlab-ci.yml` to `.gitlab/workflows/ci.yml` (#5)
 - Text files are checked out with LF on every platform (#7)
 - The package contains `AGENTS.md`, `AI.md` and `CHANGELOG.md` (#8)
+- Every JavaScript file in `.config/` and `src/` and the Gruntfile has a file header that describes its purpose (#9)
 
 ### Fixed
 

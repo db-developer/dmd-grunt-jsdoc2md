@@ -1,5 +1,7 @@
 /**
  *  © 2024, slashlib.org.
+ *
+ *  Tests of the Handlebars helpers in src/helpers/helpers.js.
  */
 const expect  = require( "expect.js" );
 const helpers = require( "../../helpers/helpers" );

@@ -1,5 +1,7 @@
 /**
  *  © 2024, slashlib.org.
+ *
+ *  Tests of the dmd entry module src/lib/index.js.
  */
 const expect = require( "expect.js" );
 const lib    = require( "../../lib/index" );
