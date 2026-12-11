@@ -16,6 +16,7 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 ### Changed
 
 - Moved `.conf/` to `.config/` and removed the unused JSHint and legacy ESLint configurations (#1)
+- Renamed `gruntfile.js` to `Gruntfile.js`; ESLint lints the whole code base as CommonJS (#2)
 
 ### Fixed
 
