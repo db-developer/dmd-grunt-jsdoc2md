@@ -48,8 +48,9 @@ It does not parse source code, collect JSDoc data or write files itself.
   `build/package.json` from the root `package.json` without `scripts` and
   `devDependencies`. `build/` is the package root. `grunt dist` packs it
   into `dist/*.tgz`. No build results belong in the project root.
-- The runtime dependency is `jsdoc-to-markdown`; the code of this package
-  does not load it itself.
+- The package has no runtime dependencies. dmd loads the helpers and
+  partials while jsdoc-to-markdown renders; the caller (`grunt-jsdoc2md`)
+  brings both.
 
 ---
 
@@ -298,8 +299,8 @@ in `.config/grunt/*.js`.
   approval. Prefer existing dependencies and native APIs.
 - Ignore vulnerabilities reported for build, test and development tools
   (`npm audit` or similar; Grunt, Rollup, ESLint, mocha, nyc, jsdoc2md and
-  their dependencies). Do not report them. Report vulnerabilities in the
-  runtime dependency `jsdoc-to-markdown` and its dependencies.
+  their dependencies). Do not report them. The package has no runtime
+  dependencies.
 - Do not modify the following unless I explicitly ask:
   - everything in `.config/` (Grunt task configuration, ESLint,
     `strings.js`, `env.ps1`)
