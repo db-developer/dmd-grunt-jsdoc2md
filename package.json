@@ -27,7 +27,6 @@
     "plugin"
   ],
   "files": [
-    "AGENTS.md",
     "AI.md",
     "CHANGELOG.md",
     "helpers",
