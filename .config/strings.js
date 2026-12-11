@@ -1,6 +1,9 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Strings shared by the Gruntfile and the Grunt configurations (task
+ *  names, directory names).
  */
 
 module.exports = {

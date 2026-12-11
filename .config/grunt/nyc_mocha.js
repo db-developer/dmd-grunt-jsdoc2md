@@ -1,6 +1,9 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "nyc_mocha": runs the mocha tests with
+ *  nyc coverage (100 % thresholds per file).
  */
 
 // Note: This is used for running tests only!

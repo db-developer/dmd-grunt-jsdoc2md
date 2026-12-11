@@ -1,5 +1,5 @@
 /**
- *  lib/helpers/helpers.js: dmd-grunt-jsdoc2md
+ *  helpers/helpers.js: dmd-grunt-jsdoc2md
  * 
  *  Collection of custom Handlebars helper functions used by the
  *  dmd-grunt-jsdoc2md template during documentation rendering.

@@ -1,3 +1,11 @@
+/**
+ *  © 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  ESLint flat config of the whole code base: every file is CommonJS;
+ *  sections for the production code, the Handlebars helpers, the tests and
+ *  the tool and Grunt configuration.
+ */
 const js       = require( "@eslint/js" );
 const globals  = require( "globals" );
 

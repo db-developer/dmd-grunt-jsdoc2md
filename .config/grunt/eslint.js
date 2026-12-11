@@ -1,6 +1,9 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "eslint": lints the Gruntfile, .config/
+ *  and src/ with the flat config in .config/eslint/.
  */
 const GRUNTFILE   = "Gruntfile.js";
 

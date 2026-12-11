@@ -1,6 +1,11 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "copy": copies the documents, helpers,
+ *  entry module and partials into build/, the packed tgz into the local
+ *  package store (deploy) and the test templates into the test temp
+ *  directory.
  */
 const path      = require( "path" );
 

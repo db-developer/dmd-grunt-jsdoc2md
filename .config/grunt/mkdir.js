@@ -1,6 +1,8 @@
 /**
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
+ *
+ *  Grunt configuration of the task "mkdir": creates build/ and dist/.
  */
 
 module.exports = function ( grunt, options ) {
