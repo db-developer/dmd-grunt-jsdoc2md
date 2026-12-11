@@ -14,6 +14,7 @@ All notable changes to this project will be documented in this file.
   outdated dependencies (#37)
 - `docs/frameworks.md` lists the frameworks used to lint, test and build,
   and the runtime of the helpers and partials (#39)
+- Contributing guidelines in `docs/contributing.md` (#41)
 
 ### Changed
 

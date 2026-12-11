@@ -30,7 +30,8 @@ all rendered files.
 [Details on AI assistance during development](AI.md)\
 [Pipeline diagram](FLOWCHART.md)\
 [Grunt tasks and test policy](docs/grunt.md)\
-[Frameworks](docs/frameworks.md)
+[Frameworks](docs/frameworks.md)\
+[Contributing](docs/contributing.md)
 
 ## requirements
 
