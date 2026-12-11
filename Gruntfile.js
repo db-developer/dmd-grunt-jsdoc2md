@@ -15,8 +15,8 @@ const env = {
   LIBDIR:       path.join( `${ strings.SRC   }`, `${ strings.LIB }`     ),
   SRCDIR:       `${ strings.SRC   }`,
   STRINGS:      strings,
-  TEMPLATEDIR:  path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TEMPLATE }` ),
-  TESTDIR:      path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.ANY }` ),
+  TEMPLATEDIR:  path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TEMPLATES }` ),
+  TESTDIR:      path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.LIB }` ),
   TMPDIR:       path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }` )
 };
 
