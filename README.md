@@ -29,7 +29,8 @@ all rendered files.
 [Changelog](CHANGELOG.md)\
 [Details on AI assistance during development](AI.md)\
 [Pipeline diagram](FLOWCHART.md)\
-[Grunt tasks and test policy](docs/grunt.md)
+[Grunt tasks and test policy](docs/grunt.md)\
+[Frameworks](docs/frameworks.md)
 
 ## requirements
 

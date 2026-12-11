@@ -1,0 +1,73 @@
+# Frameworks
+
+[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+This page lists the frameworks and tools that `dmd-grunt-jsdoc2md` uses.
+The package has no runtime dependencies: everything under
+[Build and test](#build-and-test) is a devDependency, and the
+[Runtime](#runtime) is provided by the caller.
+
+## Runtime
+
+### [dmd](https://github.com/jsdoc2md/dmd)
+
+The default template of
+[jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown). It
+loads this package as plugin and renders its partials with its own
+helpers and partials. `grunt-jsdoc2md` brings dmd along when it renders
+an index.
+
+### [Handlebars](https://handlebarsjs.com/)
+
+The template engine of dmd. The partials in `src/partials/` are
+Handlebars templates, and the helpers `equals` and `sort` in
+`src/helpers/helpers.js` are Handlebars helpers.
+
+## Build and test
+
+### [Grunt](https://gruntjs.com/)
+
+The task runner of this repository. It runs linting, tests, coverage,
+build and packaging. The tasks and their order are described in
+[Grunt tasks](grunt.md).
+
+### [ESLint](https://eslint.org/)
+
+Statically analyzes the sources and finds problems before the tests run.
+This project uses the recommended rules only
+(`.config/eslint/eslint.config.js`).
+
+### [mocha](https://mochajs.org/)
+
+The test framework. The tests in `src/test/lib/` run in a fixed order,
+set by their file names.
+
+### [expect.js](https://github.com/Automattic/expect.js)
+
+The assertion library of the unit tests.
+
+### [nyc](https://istanbul.js.org/)
+
+Measures code coverage while mocha runs. The thresholds are 100 % for
+lines, statements, functions and branches, per file.
+
+### [rollup.js](https://rollupjs.org/)
+
+Bundles the entry module `src/lib/index.js` into `build/lib/index.js`
+(CommonJS, with an inline source map).
+
+### [@rollup/plugin-commonjs](https://github.com/rollup/plugins/tree/master/packages/commonjs)
+
+Lets Rollup bundle the CommonJS sources.
+
+### [@rollup/plugin-terser](https://github.com/rollup/plugins/tree/master/packages/terser)
+
+Minifies the bundle.
+
+## Feedback
+
+Do you feel this page is missing essential information? Found a typo?
+Please file an issue on
+[GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
+
+[\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
