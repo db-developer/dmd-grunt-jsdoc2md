@@ -18,6 +18,8 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 - Moved `.conf/` to `.config/` and removed the unused JSHint and legacy ESLint configurations (#1)
 - Renamed `gruntfile.js` to `Gruntfile.js`; ESLint lints the whole code base as CommonJS (#2)
 - Moved the tests from `src/test/any/` to `src/test/lib/` (#3)
+- Raised the minimum Node.js version to 24 (breaking change) (#4)
+- Updated the devDependencies, removed the unused `babel-loader`; `grunt test` starts with `check_outdated` (#4)
 
 ### Fixed
 
