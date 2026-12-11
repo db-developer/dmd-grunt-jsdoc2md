@@ -101,4 +101,8 @@ describe( "90.00.render.spec.js - Rendering the API index with jsdoc-to-markdown
     expect( await renderIndex( data, { "api-module-index-format": "table" })).to.be( expected( "api.table.md.txt" ));
   });
 
+  it( "Member index format 'list' should match 'api.list.md.txt'", async () => {
+    expect( await renderIndex( data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
+  });
+
 });

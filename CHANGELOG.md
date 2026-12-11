@@ -56,6 +56,8 @@ All notable changes to this project will be documented in this file.
   rendered Markdown file of its class (#60)
 - The module index formats `dl` and `table` link to the rendered Markdown
   file of each module instead of a missing anchor in the index (#61)
+- The option `member-index-format: list` renders the members of the
+  grouped module index as a list; it had no effect before (#62)
 
 ## [2.0.1] - 2026-12-11
 

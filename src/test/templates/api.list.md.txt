@@ -1,0 +1,13 @@
+# API Index #
+## Modules
+
+* [alpha](lib/alpha.md#module_alpha)
+    * [~Counter](lib/alpha.md#module_alpha..Counter)
+        * [new Counter(start)](lib/alpha.md#new_module_alpha..Counter_new)
+        * [counter.value](lib/alpha.md#module_alpha..Counter+value) : <code>number</code>
+        * [counter.increment()](lib/alpha.md#module_alpha..Counter+increment) ⇒ <code>number</code>
+    * [~GREETING](lib/alpha.md#module_alpha..GREETING) : <code>string</code>
+    * [~greet(name)](lib/alpha.md#module_alpha..greet) ⇒ <code>string</code>
+* [beta](lib/beta.md#module_beta)
+    * [~add(a, b)](lib/beta.md#module_beta..add) ⇒ <code>number</code>
+    * [~double(n)](lib/beta.md#module_beta..double) ⇒ <code>number</code>
