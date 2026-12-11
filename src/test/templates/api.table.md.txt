@@ -1,0 +1,23 @@
+# API Index #
+## Modules
+
+<table>
+  <thead>
+    <tr>
+      <th>Module</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="lib/alpha.md#module_alpha">alpha</a></td>
+    <td><p>Example module with a constant, a function and a class.</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="lib/beta.md#module_beta">beta</a></td>
+    <td><p>Example module with two functions.</p>
+</td>
+    </tr>
+</tbody>
+</table>
+
