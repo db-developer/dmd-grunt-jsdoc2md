@@ -20,6 +20,7 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 - Moved the tests from `src/test/any/` to `src/test/lib/` (#3)
 - Raised the minimum Node.js version to 24 (breaking change) (#4)
 - Updated the devDependencies, removed the unused `babel-loader`; `grunt test` starts with `check_outdated` (#4)
+- CI and release workflows run on Node.js 24 with `npx grunt`; the release checks the version and publishes the packed tgz from `dist/`; moved `.gitlab-ci.yml` to `.gitlab/workflows/ci.yml` (#5)
 
 ### Fixed
 
