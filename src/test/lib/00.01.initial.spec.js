@@ -1,5 +1,5 @@
 /**
- *  © 2024, slashlib.org.
+ *  © 2024, db-developer.
  *
  *  Initial tests - to be run in advance to any other test.
  *
@@ -13,10 +13,10 @@ describe( "00.01.initial.spec.js", () => {
             require( "expect.js" );
         }, undefined, "Missing assertion framework 'expect.js'" );
     });
-    it( "Check for availability of bundeling library 'rollup'", () => {
+    it( "Check for availability of bundling library 'rollup'", () => {
         assert.doesNotThrow(() => {
             require( "rollup" );
-        }, undefined, "Missing bundeling framework 'rollup'" );
+        }, undefined, "Missing bundling framework 'rollup'" );
     });
   });
 });

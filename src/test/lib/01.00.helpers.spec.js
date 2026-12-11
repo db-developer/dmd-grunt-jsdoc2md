@@ -1,12 +1,12 @@
 /**
- *  © 2024, slashlib.org.
+ *  © 2024, db-developer.
  *
  *  Tests of the Handlebars helpers in src/helpers/helpers.js.
  */
 const expect  = require( "expect.js" );
 const helpers = require( "../../helpers/helpers" );
 
-describe( "01.00.helpers.spec.js - Testing module 'lib/helpers/helpers.js'", () => {
+describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
 
   describe( "Testing exports of module 'helpers/helpers'", () => {
     it( "Function 'equals' should exist", () => {
