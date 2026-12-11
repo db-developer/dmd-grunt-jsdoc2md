@@ -4,7 +4,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## [Unreleased] - \<date\>
+## [2.0.0] - 2026-12-11
 
 ### Added
 
@@ -21,11 +21,7 @@ All notable changes to this project will be documented in this file.
 - Text files are checked out with LF on every platform (#7)
 - The package contains `AGENTS.md`, `AI.md` and `CHANGELOG.md` (#8)
 - Every JavaScript file in `.config/` and `src/` and the Gruntfile has a file header that describes its purpose (#9)
-- README: sections requirements and versioning, every claim checked against the code and `grunt-jsdoc2md`; navigation lines in README, CHANGELOG, AI and LICENSE; removed the dependencies badge; the Markdown files are markdownlint clean (#10)
-
-### Fixed
-
-- No fixes yet
+- README: sections requirements and versioning, every claim checked against the code and `grunt-jsdoc2md`; navigation lines in README, CHANGELOG and AI; removed the dependencies badge; the Markdown files are markdownlint clean (#10)
 
 ## [1.1.2] - 2026-01-21
 
