@@ -10,6 +10,8 @@ All notable changes to this project will be documented in this file.
 
 - Third-party notice in `LICENSE` (#33)
 - `package-lock.json` is committed, so builds use the locked dependency tree (#35)
+- `docs/grunt.md` describes the Grunt tasks and why the tests fail on
+  outdated dependencies (#37)
 
 ### Changed
 
