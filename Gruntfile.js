@@ -28,8 +28,7 @@ module.exports = function( grunt ) {
   require( "load-grunt-tasks"  )( grunt );
 
   // run lint and all tests by default before packaging
-  grunt.registerTask( strings.ALL,     [ strings.CHKOUTDATED, strings.TEST, strings.BUILD,
-                                         strings.DIST,        strings.DEPLOY ]);
+  grunt.registerTask( strings.ALL,     [ strings.TEST, strings.BUILD, strings.DIST, strings.DEPLOY ]);
 
   // run lint and all tests by default before packaging
   grunt.registerTask( strings.BUILD,   [ strings.ESLINT,      `${ strings.CLEAN }:build`,
@@ -52,7 +51,7 @@ module.exports = function( grunt ) {
   grunt.registerTask( strings.DIST,    [ `${ strings.CLEAN }:dist`, `${ strings.CALL_NPM }:pack` ]);
 
   // run test
-  grunt.registerTask( strings.TEST,    [ strings.ESLINT,   `${ strings.CLEAN }:test`,
-                                         strings.MKDIR,    `${ strings.COPY  }:test`,
+  grunt.registerTask( strings.TEST,    [ strings.CHKOUTDATED, strings.ESLINT, `${ strings.CLEAN }:test`,
+                                         strings.MKDIR,       `${ strings.COPY  }:test`,
                                          strings.NYCMOCHA ]);
 };
