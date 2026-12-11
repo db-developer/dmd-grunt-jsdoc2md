@@ -28,7 +28,7 @@ jobs:
 
       # 4️⃣ Run tests using Grunt
       - name: Run grunt
-        run: grunt
+        run: npx grunt
 
       # 5️⃣ Publish package to npm from build directory (e.g., 'dist')
       - name: Publish to npm
