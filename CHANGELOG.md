@@ -6,10 +6,16 @@ All notable changes to this project will be documented in this file.
 
 ## [2.0.2] - \<date\>
 
+### Added
+
+- Third-party notice in `LICENSE` (#33)
+
 ### Changed
 
 - Updated the devDependencies `@babel/core` to ^8.1.7, `grunt-call-npm` to
   ^2.0.1, `grunt-check-outdated` to ^2.1.1 and `grunt-nyc-mocha` to ^2.0.2 (#31)
+- Improved documentation, comments and configuration details (#33)
+- Removed unused devDependencies (#33)
 
 ## [2.0.1] - 2026-12-11
 
