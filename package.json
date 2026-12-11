@@ -62,8 +62,5 @@
     "load-grunt-tasks": "^5.1.0",
     "mocha": "^12.0.3",
     "nyc": "^18.0.0"
-  },
-  "dependencies": {
-    "jsdoc-to-markdown": "^9.1.3"
   }
 }

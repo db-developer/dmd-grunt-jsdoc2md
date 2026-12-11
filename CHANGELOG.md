@@ -6,6 +6,10 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased] - \<date\>
 
+### Changed
+
+- Removed the unused runtime dependency `jsdoc-to-markdown`; the caller brings it (#25)
+
 ### Fixed
 
 - The package description names `grunt-jsdoc2md` as host instead of the package itself (#24)
