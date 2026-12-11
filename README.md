@@ -31,7 +31,8 @@ all rendered files.
 [Pipeline diagram](FLOWCHART.md)\
 [Grunt tasks and test policy](docs/grunt.md)\
 [Frameworks](docs/frameworks.md)\
-[Contributing](docs/contributing.md)
+[Contributing](docs/contributing.md)\
+[Obsidian vault](docs/obsidian.md)
 
 ## requirements
 

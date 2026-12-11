@@ -15,6 +15,8 @@ All notable changes to this project will be documented in this file.
 - `docs/frameworks.md` lists the frameworks used to lint, test and build,
   and the runtime of the helpers and partials (#39)
 - Contributing guidelines in `docs/contributing.md` (#41)
+- `docs/obsidian.md` explains the Obsidian vault and its plugins; the
+  plugin folders carry their license texts (#43)
 
 ### Changed
 
