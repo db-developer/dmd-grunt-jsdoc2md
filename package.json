@@ -4,7 +4,6 @@
   "description": "dmd plugin for grunt-jsdoc2md that renders a global API index across the generated Markdown files.",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
-  "engineStrict": true,
   "engines": {
     "node": ">=24"
   },
