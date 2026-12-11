@@ -11,7 +11,7 @@ Dropped support for nodejs versions prior 12 see: https://nodejs.org/en/about/re
 
 ### Added
 
-- No additions yet
+- `AGENTS.md` with the rules for coding agents in this repository (#11)
 
 ### Changed
 
