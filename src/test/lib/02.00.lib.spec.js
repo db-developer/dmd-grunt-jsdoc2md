@@ -1,5 +1,5 @@
 /**
- *  © 2024, slashlib.org.
+ *  © 2024, db-developer.
  *
  *  Tests of the dmd entry module src/lib/index.js.
  */

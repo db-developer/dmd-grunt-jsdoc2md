@@ -21,11 +21,10 @@ During the analysis and design phase of this project, the following AI tools wer
 
 The AI tools supported the following activities:
 
-- Understanding and refactoring TypeScript modules
-- Designing type-safe classes and functions
+- Understanding and refactoring CommonJS modules
 - Creating comprehensive documentation and comments
 - Generating unit tests and test strategies
-- Explaining module-level behaviors and ES module import semantics
-- Maintaining consistency between business logic and runtime behavior
+- Explaining how dmd loads the Handlebars helpers and partials
+- Maintaining consistency between documentation and runtime behavior
 
 [\[TOP\]](#ai-assisted-development-report) • [\[AGENTS\]](AGENTS.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)

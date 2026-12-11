@@ -16,7 +16,6 @@ module.exports  = function ( grunt, options ) {
 
   return {
     options: {
-      external:   [ "fs", "path" /* node packages */ ],
       format:     "cjs",
       plugins:    function() { return [ commonjs(), terser()]; },
       sourcemap:  "inline"

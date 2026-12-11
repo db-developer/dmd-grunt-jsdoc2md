@@ -30,27 +30,27 @@ module.exports = function( grunt ) {
   require( "load-grunt-config" )( grunt, { configPath: GRUNTCONFDIR, data: env });
   require( "load-grunt-tasks"  )( grunt );
 
-  // run lint and all tests by default before packaging
-  grunt.registerTask( strings.ALL,     [ strings.TEST, strings.BUILD, strings.DIST, strings.DEPLOY ]);
+  // run test, build, dist and deploy
+  grunt.registerTask( strings.ALL,   [ strings.TEST, strings.BUILD, strings.DIST, strings.DEPLOY ]);
 
-  // run lint and all tests by default before packaging
-  grunt.registerTask( strings.BUILD,   [ strings.ESLINT,      `${ strings.CLEAN }:build`,
+  // run build: lint, fill build/, write build/package.json and bundle
+  grunt.registerTask( strings.BUILD,  [ strings.ESLINT,      `${ strings.CLEAN }:build`,
                                          strings.MKDIR,       `${ strings.COPY  }:build`,
                                          strings.JSONFILE,    strings.BUILDRO ]);
 
   grunt.registerTask( strings.BUILDRO, [ strings.ROLLUP  ]);
 
-  // run coverage (required by travis)
+  // run coverage: lint and tests with coverage
   grunt.registerTask( strings.COVERAGE, [ strings.ESLINT,     strings.CLEAN, strings.MKDIR,
                                           strings.NYCMOCHA ]);
 
   // run default
   grunt.registerTask( strings.DEFAULT, [ strings.ALL ]);
 
-  // run deploy: copy current.tgz from dist to _packages_ current.tgz & latest.tgz
+  // run deploy: copy the tgz from dist to _packages_, versioned and as latest
   grunt.registerTask( strings.DEPLOY,  [ `${ strings.COPY }:deploy` ]);
 
-  // run dist: clean dist and move current.tgz from cwd to dist
+  // run dist: remove the tgz from dist and pack build into dist
   grunt.registerTask( strings.DIST,    [ `${ strings.CLEAN }:dist`, `${ strings.CALL_NPM }:pack` ]);
 
   // run test

@@ -46,7 +46,7 @@ module.exports = [
     }
   },
   // tests: mocha in Node.js; callbacks keep the parameters of their
-  // signature (e.g. "value" in then()), even when they are not used
+  // signature, even when they are not used
   {
     files: [ "src/test/**/*.js" ],
     languageOptions: {
