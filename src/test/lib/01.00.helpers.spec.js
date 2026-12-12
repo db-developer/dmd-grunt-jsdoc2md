@@ -27,6 +27,88 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
         expect( helpers.sort ).not.to.be( undefined );
         expect( helpers.sort ).to.be.a( "function" );
     });
+
+    it( "Function 'typeHref' should exist", () => {
+        expect( helpers.typeHref ).to.be.a( "function" );
+    });
+  });
+
+  describe( "Testing function 'typeHref' of module 'helpers/helpers' (#92)", () => {
+
+    // template data as grunt-jsdoc2md passes it: meta.href per element
+    // with meta; the constructor element of a class has no meta
+    function optionsFor( elements, dmdOptions ) {
+      const root = [ ...elements ];
+      if ( dmdOptions ) { root.options = dmdOptions; }
+      return { data: { root }};
+    }
+    const ELEMENTS = [
+      { id: "module:alpha~Counter",   longname: "module:alpha~Counter", kind: "class",       meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~Counter()", longname: "module:alpha~Counter", kind: "constructor", memberof: "module:alpha~Counter" },
+      { id: "module:beta~add",        longname: "module:beta~add",      kind: "function",    meta: { href: "lib/beta.md"  }},
+      { id: "module:beta~hidden",     longname: "module:beta~hidden",   kind: "function",    meta: { href: "lib/beta.md"  }, ignore: true },
+      { id: "module:beta~secret",     longname: "module:beta~secret",   kind: "function",    meta: { href: "lib/beta.md"  }, access: "private" },
+      { id: "module:beta~orphan()",   longname: "module:beta~orphan",   kind: "constructor", memberof: "module:beta~gone" }
+    ];
+
+    it( "Should return the meta.href of the identifier a type names", () => {
+        expect( helpers.typeHref( "module:beta~add", optionsFor( ELEMENTS ))).to.be( "lib/beta.md" );
+    });
+
+    it( "Should look up the id before the longname, as dmd's link does", () => {
+        // id "module:alpha~Counter" is the class, the constructor only shares its longname
+        expect( helpers.typeHref( "module:alpha~Counter", optionsFor( ELEMENTS ))).to.be( "lib/alpha.md" );
+    });
+
+    it( "Should find an identifier by its longname", () => {
+        const elements = [{ id: "module:x~K()", longname: "module:x~K", kind: "constructor", meta: { href: "lib/x.md" }}];
+        expect( helpers.typeHref( "module:x~K", optionsFor( elements ))).to.be( "lib/x.md" );
+    });
+
+    it( "Should take the meta.href of the parent if the identifier has no meta", () => {
+        expect( helpers.typeHref( "module:alpha~Counter()", optionsFor( ELEMENTS ))).to.be( "lib/alpha.md" );
+    });
+
+    it( "Should look up the type in the angle brackets of a type expression", () => {
+        expect( helpers.typeHref( "Array.<module:alpha~Counter>", optionsFor( ELEMENTS ))).to.be( "lib/alpha.md" );
+    });
+
+    it( "Should return an empty string for an unknown or built-in type", () => {
+        for ( const type of [ "module:gamma~Gone", "number", "Array.<string>" ]) {
+              expect( helpers.typeHref( type, optionsFor( ELEMENTS ))).to.be( "" );
+        }
+    });
+
+    it( "Should return an empty string if neither the identifier nor its parent has meta", () => {
+        expect( helpers.typeHref( "module:beta~orphan()", optionsFor( ELEMENTS ))).to.be( "" );
+    });
+
+    it( "Should skip ignored identifiers, and private ones unless option 'private' is set", () => {
+        expect( helpers.typeHref( "module:beta~hidden", optionsFor( ELEMENTS ))).to.be( "" );
+        expect( helpers.typeHref( "module:beta~secret", optionsFor( ELEMENTS ))).to.be( "" );
+        expect( helpers.typeHref( "module:beta~secret", optionsFor( ELEMENTS, { private: true }))).to.be( "lib/beta.md" );
+    });
+
+    it( "Should return an empty string if the type is null, undefined or not a string", () => {
+        for ( const type of [ null, undefined, 42 ]) {
+              expect( helpers.typeHref( type, optionsFor( ELEMENTS ))).to.be( "" );
+        }
+    });
+
+    it( "Should throw a TypeError if options or options.data is null or undefined", () => {
+        for ( const options of [ null, undefined, { data: null }, { data: undefined }]) {
+              expect(() => helpers.typeHref( "module:beta~add", options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "typeHref: options.data is missing" );
+              });
+        }
+    });
+
+    it( "Should return an empty string if the template data are missing", () => {
+        for ( const root of [ null, undefined ]) {
+              expect( helpers.typeHref( "module:beta~add", { data: { root }})).to.be( "" );
+        }
+    });
   });
 
   describe( "Testing function 'equals' of module 'helpers/helpers'", () => {

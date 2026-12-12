@@ -39,4 +39,24 @@ function double( n ) {
   return add( n, n );
 }
 
-module.exports = { add, double };
+/**
+ *  Creates a counter of module alpha.
+ *
+ *  @param  {number} start start value
+ *  @returns {module:alpha~Counter} the counter
+ */
+function create( start ) {
+  return new ( require( "./alpha" ).Counter )( start );
+}
+
+/**
+ *  Creates counters of module alpha.
+ *
+ *  @param  {Array.<number>} starts start values
+ *  @returns {Array.<module:alpha~Counter>} the counters
+ */
+function createAll( starts ) {
+  return starts.map( create );
+}
+
+module.exports = { add, double, create, createAll };

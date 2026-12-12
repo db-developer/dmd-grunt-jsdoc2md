@@ -62,7 +62,9 @@ plugin configuration with
 
 - the Handlebars helpers `equals` and `sort`; `equals` is deprecated: use
   the dmd helper `equal`, which does the same. `equals` will be removed in
-  4.0.0 at the earliest.
+  4.0.0 at the earliest. The helper `typeHref` returns the page of the
+  identifier a type names; the partials use it to link types in the
+  index to the pages of their modules.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
@@ -164,8 +166,8 @@ The public interface of the package is:
 
 - the entry module: a function that returns the dmd plugin configuration
   (`partial` and `helper`)
-- the names of the partials, especially `api`, and of the helpers `equals`
-  and `sort`, with their parameters
+- the names of the partials, especially `api`, and of the helpers
+  `equals`, `sort` and `typeHref`, with their parameters
 - the options `api-module-index-format` and `member-index-format` and
   their values documented in section [usage](#usage)
 - the supported Node.js and dmd versions (see [requirements](#requirements))

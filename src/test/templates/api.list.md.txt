@@ -11,3 +11,5 @@
 * [beta](lib/beta.md#module_beta)
     * [~add(a, b)](lib/beta.md#module_beta..add) ⇒ <code>number</code>
     * [~double(n)](lib/beta.md#module_beta..double) ⇒ <code>number</code>
+    * [~create(start)](lib/beta.md#module_beta..create) ⇒ [<code>Counter</code>](lib/alpha.md#module_alpha..Counter)
+    * [~createAll(starts)](lib/beta.md#module_beta..createAll) ⇒ [<code>Array.&lt;Counter&gt;</code>](lib/alpha.md#module_alpha..Counter)
