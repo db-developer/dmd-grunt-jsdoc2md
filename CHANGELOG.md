@@ -12,11 +12,30 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- The release workflow publishes to npm with npm trusted publishing (#89)
+- No changes yet
 
 ### Fixed
 
 - No fixes yet
+
+## [3.1.0] - \<date\>
+
+### Added
+
+- The helper `typeHref` and the partials `api-linked-type-list` and
+  `api-link`, derived from dmd's `linked-type-list` and `link`, link a
+  type in the API index to the page of its identifier (#92)
+
+### Changed
+
+- The release workflow publishes to npm with npm trusted publishing (#89)
+
+### Fixed
+
+- A type in the member index of the API index, such as the return type
+  `module:alpha~Counter`, links to the page of its identifier
+  (`lib/alpha.md#module_alpha..Counter`); before, it linked to an anchor
+  that the index does not contain (#92)
 
 ## [3.0.0] - 2026-12-12
 

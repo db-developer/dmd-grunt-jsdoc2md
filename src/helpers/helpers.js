@@ -44,6 +44,50 @@ module.exports.equals = function equals ( context1, context2, options ) {
 }
 
 /**
+ *  Returns the page of the identifier a type names, for links in the API
+ *  index (#92).
+ *
+ *  dmd's `link` partial links a type to the anchor of its identifier
+ *  only, which does not exist in the API index. The type partials of this
+ *  package put the page in front of that anchor. The identifier is looked
+ *  up as dmd's `link` helper does: for a type expression such as
+ *  `Array.<module:x>` the type in the angle brackets, first by `id`, then
+ *  by `longname`, without ignored identifiers and, unless the dmd option
+ *  `private` is set, without private ones. The page is `meta.href` of the
+ *  identifier, or of its parent if it has no `meta` (a class constructor).
+ *
+ *  @function typeHref
+ *  @memberof module:dmd-grunt-jsdoc2md/helpers/helpers
+ *  @param {string} type - The type, as dmd passes it to its `link` partial.
+ *  @param {Object} options - Handlebars options object.
+ *  @param {Object} options.data - Handlebars data; `root` holds the template data.
+ *  @returns {string} The page of the identifier; an empty string if `type`
+ *    is not a string, names no identifier of the template data, or neither
+ *    the identifier nor its parent has `meta.href`.
+ *  @throws {TypeError} If `options` or `options.data` is missing.
+ */
+module.exports.typeHref = function typeHref( type, options ) {
+  if ( ! options || ! options.data ) {
+       throw new TypeError( "typeHref: options.data is missing" );
+  }
+  if ( typeof type !== "string" ) { return ""; }
+
+  // a type expression such as Array.<module:x> names the type in the
+  // angle brackets, as in dmd's _link
+  const inner    = type.match( /.*?<(.*?)>/ );
+  const namepath = inner ? inner[ 1 ] : type;
+  const root     = Array.isArray( options.data.root ) ? options.data.root : [ ];
+  const all      = !!( root.options && root.options.private );
+  const visible  = root.filter(( element ) => ! element.ignore && ( all || element.access !== "private" ));
+  const target   = visible.find(( element ) => element.id       === namepath ) ||
+                   visible.find(( element ) => element.longname === namepath );
+  if ( ! target ) { return ""; }
+
+  const owner = target.meta ? target : root.find(( element ) => element.id === target.memberof );
+  return ( owner && owner.meta && owner.meta.href ) || "";
+}
+
+/**
  *  Sorts an array of objects by a specified property and passes the result
  *  to the Handlebars block function.
  *
