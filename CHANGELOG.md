@@ -58,6 +58,8 @@ All notable changes to this project will be documented in this file.
   logging it when a comparison fails, and a TypeError when `context` is no
   array or `options`, `options.fn` or `options.hash` is missing (#71)
 - The module index partials use the dmd helper `equal` instead of `equals` (#72)
+- The copyright in `LICENSE` covers 2020 - 2026; the file headers follow
+  the header convention and take the years from `LICENSE` (#81)
 
 ### Deprecated
 
