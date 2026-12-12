@@ -1,6 +1,6 @@
 {
   "name": "dmd-grunt-jsdoc2md",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "dmd plugin for grunt-jsdoc2md that renders a global API index across the generated Markdown files.",
   "author": "Dirk Brenckmann <db.developer@gmx.de>",
   "license": "MIT",
