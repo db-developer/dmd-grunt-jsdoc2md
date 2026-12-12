@@ -47,6 +47,16 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
         const result = helpers.equals( {}, {} );
         expect( result ).to.be( false );
     });
+
+    it( "Should return true for null and null, and for undefined and undefined", () => {
+        expect( helpers.equals( null, null )).to.be( true );
+        expect( helpers.equals( undefined, undefined )).to.be( true );
+    });
+
+    it( "Should return false for null and undefined", () => {
+        expect( helpers.equals( null, undefined )).to.be( false );
+        expect( helpers.equals( undefined, null )).to.be( false );
+    });
   });
 
   describe( "Testing function 'sort' of module 'helpers/helpers'", () => {
