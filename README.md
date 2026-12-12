@@ -37,6 +37,8 @@ all rendered files.
 ## requirements
 
 - Node.js \>= 24
+- dmd 7.x (`^7.1.1`), declared as peer dependency; `jsdoc-to-markdown` 9,
+  a dependency of `grunt-jsdoc2md`, brings it along
 - Grunt 1.x with `grunt-jsdoc2md`, which renders the documentation
 
 ## getting started
@@ -164,7 +166,7 @@ The public interface of the package is:
   and `sort`, with their parameters
 - the options `api-module-index-format` and `member-index-format` and
   their values documented in section [usage](#usage)
-- the supported Node.js versions (see [requirements](#requirements))
+- the supported Node.js and dmd versions (see [requirements](#requirements))
 
 Not part of the public interface:
 
@@ -175,7 +177,7 @@ Changes are classified as follows:
 
 - **Major:** removing or renaming a partial, a helper or an option value;
   changing a documented default or the documented behavior; raising the
-  minimum Node.js version.
+  minimum Node.js version or the minimum dmd version.
 - **Minor:** new partials, helpers or option values.
 - **Patch:** bug fixes that restore documented behavior; changes of the
   rendered Markdown text; documentation; changes to build and tests that

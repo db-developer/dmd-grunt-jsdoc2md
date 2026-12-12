@@ -37,6 +37,9 @@
     "url": "https://github.com/db-developer/dmd-grunt-jsdoc2md/issues"
   },
   "homepage": "https://slashlib.org/dmd-grunt-jsdoc2md",
+  "peerDependencies": {
+    "dmd": "^7.1.1"
+  },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@rollup/plugin-commonjs": "^29.1.1",
