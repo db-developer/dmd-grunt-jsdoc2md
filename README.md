@@ -62,7 +62,7 @@ plugin configuration with
 
 - the Handlebars helpers `equals` and `sort`; `equals` is deprecated: use
   the dmd helper `equal`, which does the same. `equals` will be removed in
-  the next major version.
+  4.0.0 at the earliest.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
