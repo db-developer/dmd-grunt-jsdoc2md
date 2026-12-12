@@ -10,7 +10,7 @@
   </thead>
   <tbody>
 {{/if~}}
-{{#if ( equals kind "module" )~}}
+{{#if ( equal kind "module" )~}}
     <tr>
     <td>{{>api-sig-link-html}}</td>
     <td>{{{md (inlineLinks description)}}}</td>
