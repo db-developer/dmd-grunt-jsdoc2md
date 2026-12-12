@@ -33,6 +33,8 @@
  *  @param {Object} options - Handlebars options object.
  *  @param {Function} options.fn - Block function provided by Handlebars.
  *  @returns {boolean} True if `context1` and `context2` are strictly equal, otherwise false.
+ *  @deprecated Use the dmd helper `equal`, which does the same; `equals`
+ *    will be removed in the next major version.
  */
 module.exports.equals = function equals ( context1, context2, options ) {
   return context1 === context2;

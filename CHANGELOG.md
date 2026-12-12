@@ -52,6 +52,12 @@ All notable changes to this project will be documented in this file.
 - **Breaking:** the helper `sort` throws an error with context instead of
   logging it when a comparison fails, and a TypeError when `context` is no
   array or `options`, `options.fn` or `options.hash` is missing (#71)
+- The module index partials use the dmd helper `equal` instead of `equals` (#72)
+
+### Deprecated
+
+- The helper `equals`: use the dmd helper `equal`, which does the same;
+  `equals` will be removed in the next major version (#72)
 
 ### Fixed
 

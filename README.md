@@ -60,7 +60,9 @@ a single entry point.
 `dmd-grunt-jsdoc2md` closes this gap. Its entry module returns the dmd
 plugin configuration with
 
-- the Handlebars helpers `equals` and `sort`
+- the Handlebars helpers `equals` and `sort`; `equals` is deprecated: use
+  the dmd helper `equal`, which does the same. `equals` will be removed in
+  the next major version.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
