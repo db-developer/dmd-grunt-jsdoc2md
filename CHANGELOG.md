@@ -59,7 +59,7 @@ All notable changes to this project will be documented in this file.
 ### Deprecated
 
 - The helper `equals`: use the dmd helper `equal`, which does the same;
-  `equals` will be removed in the next major version (#72)
+  `equals` will be removed in 4.0.0 at the earliest (#72, #77)
 
 ### Fixed
 
