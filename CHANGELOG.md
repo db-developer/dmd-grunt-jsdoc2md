@@ -32,6 +32,9 @@ All notable changes to this project will be documented in this file.
 - `docs/grunt.md` allows repeated subheadings (`Why`, `Consequences`)
   under different sections, as `CHANGELOG.md` does; the versioned
   Markdown files are markdownlint clean with the central configuration (#91)
+- The partial `api-member-index`, which `api` does not call, stays part of
+  the public interface; a render test covers it with a user template, in
+  the grouped and the list format (#87)
 
 ### Fixed
 
