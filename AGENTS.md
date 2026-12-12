@@ -50,7 +50,9 @@ It does not parse source code, collect JSDoc data or write files itself.
   into `dist/*.tgz`. No build results belong in the project root.
 - The package has no runtime dependencies. dmd loads the helpers and
   partials while jsdoc-to-markdown renders; the caller (`grunt-jsdoc2md`)
-  brings both.
+  brings both. dmd is declared as peer dependency with the tested range
+  (`^7.1.1`); a precondition test checks that the installed dmd satisfies
+  it.
 
 ---
 
@@ -294,12 +296,13 @@ in `.config/grunt/*.js`.
   only standing exception is the knowledge-base vault, read only except the
   project folder (see section 2).
 - Do not add, remove or upgrade dependencies (`npm install <package>`,
-  `npm uninstall`, edits to `dependencies` or `devDependencies`) without my
+  `npm uninstall`, edits to `dependencies`, `devDependencies` or
+  `peerDependencies`) without my
   approval. Prefer existing dependencies and native APIs.
 - Ignore vulnerabilities reported for build, test and development tools
   (`npm audit` or similar; Grunt, Rollup, ESLint, mocha, nyc, jsdoc2md and
   their dependencies). Do not report them. The package has no runtime
-  dependencies.
+  dependencies; its peer dependency dmd is brought by the caller.
 - Do not modify the following unless I explicitly ask:
   - everything in `.config/` (Grunt task configuration, ESLint,
     `strings.js`, `env.ps1`)

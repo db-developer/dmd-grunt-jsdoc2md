@@ -5,7 +5,8 @@
 This page lists the frameworks and tools that `dmd-grunt-jsdoc2md` uses.
 The package has no runtime dependencies: everything under
 [Build and test](#build-and-test) is a devDependency, and the
-[Runtime](#runtime) is provided by the caller.
+[Runtime](#runtime) is provided by the caller. dmd is declared as peer
+dependency with the tested range `^7.1.1`.
 
 ## Runtime
 

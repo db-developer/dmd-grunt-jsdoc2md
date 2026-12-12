@@ -34,6 +34,8 @@ All notable changes to this project will be documented in this file.
 - Integration test that renders the API index of example sources with
   jsdoc-to-markdown and dmd and compares it with the expected output;
   `jsdoc-to-markdown` is a new devDependency (#59)
+- dmd is declared as peer dependency with the tested range `^7.1.1`; a
+  precondition test checks the installed version (#69)
 
 ### Changed
 
