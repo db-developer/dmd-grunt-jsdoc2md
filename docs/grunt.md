@@ -149,3 +149,5 @@ Please file an issue on
 [GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
 
 [\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
