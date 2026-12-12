@@ -1,7 +1,16 @@
 /**
- *  © 2024, db-developer.
+ *  src/test/lib/01.00.helpers.spec.js: dmd-grunt-jsdoc2md
  *
  *  Tests of the Handlebars helpers in src/helpers/helpers.js.
+ *
+ *//*
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 const expect  = require( "expect.js" );
 const helpers = require( "../../helpers/helpers" );

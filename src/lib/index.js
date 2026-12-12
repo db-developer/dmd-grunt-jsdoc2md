@@ -1,5 +1,5 @@
 /**
- *  lib/index.js: dmd-grunt-jsdoc2md
+ *  src/lib/index.js: dmd-grunt-jsdoc2md
  * 
  *  Entry module for the dmd-grunt-jsdoc2md template package.
  *
@@ -14,7 +14,10 @@
  *  @module dmd-grunt-jsdoc2md
  *
  *//*
- *  © 2020, db-developer.
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
@@ -36,7 +39,6 @@
  *  It solely declares template assets to be consumed by dmd.
  *
  *  @function index
- *  @memberof module:dmd-grunt-jsdoc2md.index
  *  @returns {Object} dmd template configuration
  *  @returns {string} returns.partial - Glob pattern pointing to Handlebars partials
  *  @returns {string} returns.helper  - Glob pattern pointing to Handlebars helpers

@@ -1,7 +1,16 @@
 /**
- *  © 2024, db-developer.
+ *  src/test/lib/02.00.lib.spec.js: dmd-grunt-jsdoc2md
  *
  *  Tests of the dmd entry module src/lib/index.js.
+ *
+ *//*
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 const fs     = require( "node:fs"   );
 const path   = require( "node:path" );

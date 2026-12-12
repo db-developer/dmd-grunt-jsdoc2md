@@ -1,11 +1,19 @@
 /**
- *  © 2026, db-developer.
- *  Licensed under the MIT license.
+ *  src/test/lib/90.00.render.spec.js: dmd-grunt-jsdoc2md
  *
  *  Integration test of the package entry point src/lib/index.js: renders
  *  the API index of the example sources in src/test/templates/ with
  *  jsdoc-to-markdown and dmd, the way grunt-jsdoc2md does, and compares
  *  the output with the expected files next to the sources.
+ *
+ *//*
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 const fs       = require( "node:fs"   );
 const path     = require( "node:path" );
