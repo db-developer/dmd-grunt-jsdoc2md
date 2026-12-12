@@ -60,6 +60,8 @@ All notable changes to this project will be documented in this file.
 - The module index partials use the dmd helper `equal` instead of `equals` (#72)
 - The copyright in `LICENSE` covers 2020 - 2026; the file headers follow
   the header convention and take the years from `LICENSE` (#81)
+- Removed the unused GitLab CI configuration (`.gitlab/`); the GitHub
+  workflows install with `npm ci` (#83)
 
 ### Deprecated
 
