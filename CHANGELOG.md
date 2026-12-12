@@ -62,6 +62,8 @@ All notable changes to this project will be documented in this file.
   the header convention and take the years from `LICENSE` (#81)
 - Removed the unused GitLab CI configuration (`.gitlab/`); the GitHub
   workflows install with `npm ci` (#83)
+- Dependabot opens weekly version updates for the npm dependencies and the
+  GitHub Actions (#85)
 
 ### Deprecated
 
