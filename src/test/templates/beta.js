@@ -1,8 +1,15 @@
 /*
- *  © 2026, db-developer.
- *  Licensed under the MIT license.
+ *  src/test/templates/beta.js: dmd-grunt-jsdoc2md
  *
  *  Example source for the render test (90.00.render.spec.js).
+ *
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */
 /**
  *  Example module with two functions.

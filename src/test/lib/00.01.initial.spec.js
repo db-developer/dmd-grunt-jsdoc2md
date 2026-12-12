@@ -1,8 +1,16 @@
 /**
- *  © 2024, db-developer.
+ *  src/test/lib/00.01.initial.spec.js: dmd-grunt-jsdoc2md
  *
  *  Initial tests - to be run in advance to any other test.
  *
+ *//*
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
  */ // use nodes default assertions
 const assert = require( "node:assert" );
 const fs     = require( "node:fs"     );
@@ -38,6 +46,10 @@ describe( "00.01.initial.spec.js", () => {
             require( "expect.js" );
         }, undefined, "Missing assertion framework 'expect.js'" );
     });
+    // rollup is no direct devDependency: grunt-rollup installs it, and the
+    // devDependencies @rollup/plugin-commonjs and @rollup/plugin-terser
+    // need it as peer dependency. This checks a transitive prerequisite of
+    // grunt-rollup; remove it when grunt-rollup is no longer used.
     it( "Check for availability of bundling library 'rollup'", () => {
         assert.doesNotThrow(() => {
             require( "rollup" );
