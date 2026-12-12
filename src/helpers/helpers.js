@@ -1,5 +1,5 @@
 /**
- *  helpers/helpers.js: dmd-grunt-jsdoc2md
+ *  src/helpers/helpers.js: dmd-grunt-jsdoc2md
  * 
  *  Collection of custom Handlebars helper functions used by the
  *  dmd-grunt-jsdoc2md template during documentation rendering.
@@ -12,7 +12,10 @@
  *  @module dmd-grunt-jsdoc2md/helpers/helpers
  *
  *//*
- *  © 2020, db-developer.
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
  *
  *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
  *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
