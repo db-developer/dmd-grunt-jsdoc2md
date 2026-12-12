@@ -12,7 +12,7 @@ All notable changes to this project will be documented in this file.
 
 ### Changed
 
-- No changes yet
+- The release workflow publishes to npm with npm trusted publishing (#89)
 
 ### Fixed
 
