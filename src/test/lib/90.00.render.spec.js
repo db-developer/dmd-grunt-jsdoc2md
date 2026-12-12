@@ -45,6 +45,14 @@ const SOURCES     = [
 ];
 
 /**
+ *  A user template that renders the member index of each module with the
+ *  partial 'api-member-index'.
+ *
+ *  @type {string}
+ */
+const MEMBERINDEX = "{{#modules}}{{>api-member-index}}{{/modules}}";
+
+/**
  *  Collects the template data of the example sources the way
  *  grunt-jsdoc2md does: one call per source file, meta.href set to the
  *  rendered Markdown file, all data merged into one array.
@@ -67,12 +75,13 @@ async function collectData() {
  *  Renders the API index with this package as dmd plugin. Each call gets
  *  its own copy of the data, so the renders do not affect each other.
  *
- *  @param  {Array<Object>} data    the merged template data
- *  @param  {Object}        options additional dmd options
+ *  @param  {Array<Object>} data     the merged template data
+ *  @param  {Object}        options  additional dmd options
+ *  @param  {string}        template the template to render, default "{{>api}}"
  *  @returns {Promise<string>} the index, with LF line endings
  */
-async function renderIndex( data, options ) {
-  const output = await jsdoc2md.render({ ...options, data: structuredClone( data ), template: "{{>api}}", plugin: [ PLUGIN ]});
+async function renderIndex( data, options, template = "{{>api}}" ) {
+  const output = await jsdoc2md.render({ ...options, data: structuredClone( data ), template, plugin: [ PLUGIN ]});
   return output.replace( /\r\n/g, "\n" );
 }
 
@@ -111,6 +120,17 @@ describe( "90.00.render.spec.js - Rendering the API index with jsdoc-to-markdown
 
   it( "Member index format 'list' should match 'api.list.md.txt'", async () => {
     expect( await renderIndex( data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
+  });
+
+  // api.hbs does not call the partial 'api-member-index'; a user template
+  // can, because the partial names are part of the public interface (#87)
+  it( "Partial 'api-member-index' per module should match 'api-member-index.md.txt'", async () => {
+    expect( await renderIndex( data, { }, MEMBERINDEX )).to.be( expected( "api-member-index.md.txt" ));
+  });
+
+  it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", async () => {
+    expect( await renderIndex( data, { "member-index-format": "list" }, MEMBERINDEX ))
+      .to.be( expected( "api-member-index.list.md.txt" ));
   });
 
 });
