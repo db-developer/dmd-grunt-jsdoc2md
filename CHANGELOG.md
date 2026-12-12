@@ -18,7 +18,7 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
-## [2.0.2] - \<date\>
+## [3.0.0] - \<date\>
 
 ### Added
 
@@ -49,6 +49,9 @@ All notable changes to this project will be documented in this file.
   outside the repository; `all` now runs `test`, `build` and `dist` (#47)
 - The release workflow publishes with an npm provenance statement (#49)
 - `AGENTS.md` is no longer part of the npm package (#51)
+- **Breaking:** the helper `sort` throws an error with context instead of
+  logging it when a comparison fails, and a TypeError when `context` is no
+  array or `options`, `options.fn` or `options.hash` is missing (#71)
 
 ### Fixed
 

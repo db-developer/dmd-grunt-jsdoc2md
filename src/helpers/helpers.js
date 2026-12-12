@@ -55,21 +55,35 @@ module.exports.equals = function equals ( context1, context2, options ) {
  *  @param {string} [options.hash.by] - Property name to sort by (optional).
  *  @param {Function} options.fn - Handlebars block function to call with the sorted array.
  *  @returns {*} The result of calling `options.fn` with the sorted (or original) array.
+ *  @throws {TypeError} If `options`, `options.fn` or `options.hash` is missing,
+ *    or if `context` is not an array.
+ *  @throws {Error} If a comparison of the property fails; the original error
+ *    is passed on as `cause`.
  */
 module.exports.sort = function sort( context, options ) {
-  if ( options.hash.by ) {
-       const  property = options.hash.by;
-       const sorted    = [ ...context ].sort(( first, second ) => {
-                try {
-                  let result = undefined;
-                  if ( first[ property ] < second[ property]) { result = -1; }
-                  else if ( first[ property ] > second[ property]) { result = 1; }
-                  else result = 0;
-                  return result;
-                }
-                catch( error ) { console.log( error ); return 0; }
-              });
-       return options.fn( sorted );
+  if ( ! options || typeof options.fn !== "function" ) {
+       throw new TypeError( "sort must be used as block helper: options.fn is missing" );
   }
-  else return options.fn( context );
+  if ( ! options.hash ) {
+       throw new TypeError( "sort: options.hash is missing" );
+  }
+  if ( ! Array.isArray( context )) {
+       const type = context === null ? "null" : typeof context;
+       throw new TypeError( `sort: context must be an array, got ${ type }` );
+  }
+  if ( ! options.hash.by ) {
+       return options.fn( context );
+  }
+  const property = options.hash.by;
+  const sorted   = [ ...context ].sort(( first, second ) => {
+          try {
+            if ( first[ property ] < second[ property ]) { return -1; }
+            if ( first[ property ] > second[ property ]) { return  1; }
+            return 0;
+          }
+          catch ( error ) {
+            throw new Error( `sort: cannot compare property "${ property }"`, { cause: error });
+          }
+        });
+  return options.fn( sorted );
 }

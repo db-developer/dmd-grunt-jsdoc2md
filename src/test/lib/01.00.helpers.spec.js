@@ -108,11 +108,37 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
         expect( result.length ).to.be( 2 );
     });
 
-    it( "Should catch errors during sort, log them, and continue sorting", () => {
+    it( "Should sort elements whose property is null or undefined without throwing", () => {
+        const context = [
+          { id: 2 },
+          { id: null },
+          { id: undefined },
+          { id: 1 }
+        ];
+
+        const options = {
+          hash: { by: "id" },
+          fn: ( value ) => value
+        };
+
+        const result = helpers.sort( context, options );
+        expect( result.length ).to.be( 4 );
+    });
+
+    it( "Should pass the context through if 'by' is null or undefined", () => {
+        const context = [ 3, 1, 2 ];
+        for ( const by of [ null, undefined ]) {
+              const result = helpers.sort( context, { hash: { by }, fn: ( value ) => value });
+              expect( result ).to.be( context );
+        }
+    });
+
+    it( "Should throw an error with context if a comparison fails", () => {
         const throwingObject = {};
+        const cause          = new Error( "boom" );
         Object.defineProperty( throwingObject, "boom", {
           get() {
-            throw new Error( "boom" );
+            throw cause;
           }
         });
 
@@ -126,20 +152,39 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
           fn: ( value ) => value
         };
 
-        const originalLog = console.log;
-        let loggedError   = null;
+        expect(() => helpers.sort( context, options )).to.throwException(( error ) => {
+          expect( error ).to.be.an( Error );
+          expect( error.message ).to.contain( "sort: cannot compare property \"boom\"" );
+          expect( error.cause ).to.be( cause );
+        });
+    });
 
-        console.log = function ( error ) {
-          loggedError = error;
-        };
+    it( "Should throw a TypeError if the context is null, undefined or not an array", () => {
+        const options = { hash: { by: "id" }, fn: ( value ) => value };
+        for ( const [ context, type ] of [[ null, "null" ], [ undefined, "undefined" ], [{ }, "object" ], [ "abc", "string" ]]) {
+              expect(() => helpers.sort( context, options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( `sort: context must be an array, got ${ type }` );
+              });
+        }
+    });
 
-        const result = helpers.sort( context, options );
+    it( "Should throw a TypeError if options or options.fn is null or undefined", () => {
+        for ( const options of [ null, undefined, { hash: { }}, { hash: { }, fn: null }]) {
+              expect(() => helpers.sort([ ], options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "sort must be used as block helper: options.fn is missing" );
+              });
+        }
+    });
 
-        console.log = originalLog;
-
-        expect( loggedError ).to.be.an( Error );
-        expect( result ).to.be.an( "array" );
-        expect( result.length ).to.be( 2 );
+    it( "Should throw a TypeError if options.hash is null or undefined", () => {
+        for ( const hash of [ null, undefined ]) {
+              expect(() => helpers.sort([ ], { hash, fn: ( value ) => value })).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "sort: options.hash is missing" );
+              });
+        }
     });
   });
 });
