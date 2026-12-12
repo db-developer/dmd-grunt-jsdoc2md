@@ -21,6 +21,7 @@
   "keywords": [
     "dmd",
     "documentation",
+    "grunt",
     "jsdoc",
     "jsdoc2md",
     "markdown",

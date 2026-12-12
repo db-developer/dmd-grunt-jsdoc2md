@@ -98,10 +98,23 @@ helpers and partials are copied unchanged.
 
 ### Why
 
-The entry module imports nothing, so bundling gains nothing here. Rollup
-stays anyway: it is the common build pattern of the db-developer Grunt
-projects. The same build steps keep the projects alike, so a change to
-the build can be carried over from one project to the others.
+All Grunt packages of db-developer are built and packed by the same
+process:
+
+1. `eslint` lints the sources.
+2. `clean` and `mkdir` prepare an empty `build/`.
+3. `copy` copies the files of the package into `build/`.
+4. A `package.json` without `scripts` and `devDependencies` is written
+   into `build/`.
+5. Rollup bundles the entry module `lib/index.js` (CommonJS, minified,
+   inline source map).
+6. `dist` packs `build/` with `npm pack`.
+
+The process is kept simple and general; a package deviates from it only
+for a reason.
+
+npm lists the packages:
+[Grunt packages of db-developer](https://www.npmjs.com/search?q=keywords%3Agrunt%20maintainer%3Adb-developer).
 
 ### Consequences
 

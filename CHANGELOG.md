@@ -36,8 +36,11 @@ All notable changes to this project will be documented in this file.
   `jsdoc-to-markdown` is a new devDependency (#59)
 - dmd is declared as peer dependency with the tested range `^7.1.1`; a
   precondition test checks the installed version (#69)
-- `docs/grunt.md` explains why the build bundles the entry module with
-  Rollup (#75)
+- `docs/grunt.md` describes the common build process of the Grunt
+  packages of db-developer, which bundles the entry module with Rollup
+  (#75, #79)
+- Keyword `grunt` in `package.json`, so the npm search for the Grunt
+  packages of db-developer finds this package (#79)
 
 ### Changed
 
