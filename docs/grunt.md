@@ -90,6 +90,27 @@ checkoutdated: {
 - Do not use `ignore.devdependencies`: it turns the check off for all
   devDependencies at once.
 
+## The build bundles the entry module with Rollup
+
+`npx grunt build` bundles the entry module `src/lib/index.js` with Rollup
+into `build/lib/index.js` (CommonJS, minified, inline source map). The
+helpers and partials are copied unchanged.
+
+### Why
+
+The entry module imports nothing, so bundling gains nothing here. Rollup
+stays anyway: it is the common build pattern of the db-developer Grunt
+projects. The same build steps keep the projects alike, so a change to
+the build can be carried over from one project to the others.
+
+### Consequences
+
+- The published entry module is minified. Read the documented source in
+  `src/lib/index.js` of the repository; the inline source map maps the
+  bundle back to it.
+- Rollup and its plugins are devDependencies, and `check_outdated` checks
+  them like every other tool.
+
 ## Supported Node.js versions
 
 `engines.node` in `package.json` sets the minimum Node.js version. It
