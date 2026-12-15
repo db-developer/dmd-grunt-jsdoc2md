@@ -67,8 +67,9 @@ outdated.
    of a package before you update it to a new major version.
 4. Run `npx grunt test`, `npx grunt coverage` and `npx grunt build`, and fix
    what the new versions break.
-5. Commit `package.json` and `package-lock.json` together, add an entry to
-   `CHANGELOG.md` and merge the pull request.
+5. Commit `package.json` and `package-lock.json` together and merge the pull
+   request. Updates of devDependencies are not recorded in `CHANGELOG.md`;
+   updates of runtime dependencies are.
 
 ### When the latest version cannot be used
 
@@ -150,4 +151,4 @@ Please file an issue on
 
 [\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-15 22:21" } -->
