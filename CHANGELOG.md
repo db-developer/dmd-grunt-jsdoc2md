@@ -18,6 +18,12 @@ All notable changes to this project will be documented in this file.
 
 - No fixes yet
 
+## [3.1.1] - \<date\>
+
+### Changed
+
+- Updated the devDependency `@rollup/plugin-commonjs` to ^29.1.2 (#99)
+
 ## [3.1.0] - 2026-12-13
 
 ### Added
