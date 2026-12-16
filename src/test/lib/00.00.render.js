@@ -5,8 +5,9 @@
  *  example sources in src/test/templates/ with jsdoc-to-markdown and dmd,
  *  the way grunt-jsdoc2md does, and compare the output with the expected
  *  files next to the sources. The same cases run against the source tree
- *  (90.00.render.spec.js) and against the installed package
- *  (src/test/package/90.01.package.spec.js).
+ *  (90.00.render.spec.js), against the installed package
+ *  (src/test/package/90.01.package.spec.js) and with the minimum dmd
+ *  version of the peer dependency (src/test/dmd/90.02.dmd.spec.js).
  *
  *//*
  *  © 2020 - 2026, db-developer.
@@ -70,14 +71,16 @@ async function collectData() {
  *  Renders the API index with a dmd plugin. Each call gets its own copy of
  *  the data, so the renders do not affect each other.
  *
+ *  @param  {Function}      render   render function: jsdoc2md.render or a
+ *                                   function that passes the options to dmd
  *  @param  {string}        plugin   path of the dmd plugin under test
  *  @param  {Array<Object>} data     the merged template data
  *  @param  {Object}        options  additional dmd options
  *  @param  {string}        template the template to render, default "{{>api}}"
  *  @returns {Promise<string>} the index, with LF line endings
  */
-async function renderIndex( plugin, data, options, template = "{{>api}}" ) {
-  const output = await jsdoc2md.render({ ...options, data: structuredClone( data ), template, plugin: [ plugin ]});
+async function renderIndex( render, plugin, data, options, template = "{{>api}}" ) {
+  const output = await render({ ...options, data: structuredClone( data ), template, plugin: [ plugin ]});
   return output.replace( /\r\n/g, "\n" );
 }
 
@@ -94,11 +97,14 @@ function expected( name ) {
 /**
  *  Defines the render cases of the API index for a dmd plugin.
  *
- *  @param  {string} title  title of the mocha suite
- *  @param  {string} plugin path of the dmd plugin under test: the entry
- *                          module in the source tree or the installed package
+ *  @param  {string}   title  title of the mocha suite
+ *  @param  {string}   plugin path of the dmd plugin under test: the entry
+ *                            module in the source tree or the installed package
+ *  @param  {Function} render render function, default jsdoc2md.render (the
+ *                            dmd of jsdoc-to-markdown); the test of the minimum
+ *                            dmd version passes the options to that dmd
  */
-function describeRender( title, plugin ) {
+function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md )) {
 
   describe( title, function () {
 
@@ -112,29 +118,29 @@ function describeRender( title, plugin ) {
     });
 
     it( "Default layout should match 'api.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { })).to.be( expected( "api.md.txt" ));
+      expect( await renderIndex( render, plugin, data, { })).to.be( expected( "api.md.txt" ));
     });
 
     it( "Module index format 'dl' should match 'api.dl.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { "api-module-index-format": "dl" })).to.be( expected( "api.dl.md.txt" ));
+      expect( await renderIndex( render, plugin, data, { "api-module-index-format": "dl" })).to.be( expected( "api.dl.md.txt" ));
     });
 
     it( "Module index format 'table' should match 'api.table.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { "api-module-index-format": "table" })).to.be( expected( "api.table.md.txt" ));
+      expect( await renderIndex( render, plugin, data, { "api-module-index-format": "table" })).to.be( expected( "api.table.md.txt" ));
     });
 
     it( "Member index format 'list' should match 'api.list.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
+      expect( await renderIndex( render, plugin, data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
     });
 
     // api.hbs does not call the partial 'api-member-index'; a user template
     // can, because the partial names are part of the public interface (#87)
     it( "Partial 'api-member-index' per module should match 'api-member-index.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { }, MEMBERINDEX )).to.be( expected( "api-member-index.md.txt" ));
+      expect( await renderIndex( render, plugin, data, { }, MEMBERINDEX )).to.be( expected( "api-member-index.md.txt" ));
     });
 
     it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", async () => {
-      expect( await renderIndex( plugin, data, { "member-index-format": "list" }, MEMBERINDEX ))
+      expect( await renderIndex( render, plugin, data, { "member-index-format": "list" }, MEMBERINDEX ))
         .to.be( expected( "api-member-index.list.md.txt" ));
     });
 
