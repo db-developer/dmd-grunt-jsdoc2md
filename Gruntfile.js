@@ -15,6 +15,8 @@ const env = {
   CONFDIR:      `${ strings.DOT   }${ strings.CONFIG }`,
   COVERAGEDIR:  path.join( `${ strings.DIST }`, `${ strings.COVERAGE }` ),
   DISTDIR:      `${ strings.DIST  }`,
+  DMDDIR:       path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.DMD }` ),
+  DMDTESTDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.DMD }` ),
   LIBDIR:       path.join( `${ strings.SRC   }`, `${ strings.LIB }`     ),
   PACKAGEDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.PACKAGE }` ),
   PKGTESTDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.PACKAGE }` ),
@@ -32,8 +34,8 @@ module.exports = function( grunt ) {
   require( "load-grunt-config" )( grunt, { configPath: GRUNTCONFDIR, data: env });
   require( "load-grunt-tasks"  )( grunt );
 
-  // run test, build and test_package (which runs dist)
-  grunt.registerTask( strings.ALL,   [ strings.TEST, strings.BUILD, strings.TESTPACKAGE ]);
+  // run test, test_dmd, build and test_package (which runs dist)
+  grunt.registerTask( strings.ALL,   [ strings.TEST, strings.TESTDMD, strings.BUILD, strings.TESTPACKAGE ]);
 
   // run build: lint, fill build/, write build/package.json and bundle
   grunt.registerTask( strings.BUILD,  [ strings.ESLINT,      `${ strings.CLEAN }:build`,
@@ -56,6 +58,12 @@ module.exports = function( grunt ) {
   grunt.registerTask( strings.TEST,    [ strings.CHKOUTDATED, strings.ESLINT, `${ strings.CLEAN }:test`,
                                          strings.MKDIR,       `${ strings.COPY  }:test`,
                                          `${ strings.NYCMOCHA }:${ strings.TEST }` ]);
+
+  // run test_dmd: install the minimum dmd version of the peer dependency
+  // range into the test temp directory and render the API index with it
+  grunt.registerTask( strings.TESTDMD, [ `${ strings.CLEAN    }:${ strings.DMD }`,
+                                         `${ strings.CALL_NPM }:${ strings.DMD }`,
+                                         `${ strings.NYCMOCHA }:${ strings.DMD }` ]);
 
   // run test_package: pack build/ into dist/, install the tgz into the test
   // temp directory and test the installed package; run build first

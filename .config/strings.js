@@ -18,6 +18,7 @@ module.exports = {
   COVERAGE:     "coverage",
   DEFAULT:      "default",
   DIST:         "dist",
+  DMD:          "dmd",
   DOT:          ".",
   ESLINT:       "eslint",
   GRUNT:        "grunt",
@@ -31,6 +32,7 @@ module.exports = {
   SRC:          "src",
   TEMPLATES:    "templates",
   TEST:         "test",
+  TESTDMD:      "test_dmd",
   TESTPACKAGE:  "test_package",
   TMP:          "tmp"
 }

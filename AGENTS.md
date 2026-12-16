@@ -41,8 +41,9 @@ It does not parse source code, collect JSDoc data or write files itself.
 - Tests live in `src/test/lib/`. `grunt test` copies templates from
   `src/test/templates/` (if present) into `src/test/tmp/`, the folder for
   temporary working files. The tests of the packed package live in
-  `src/test/package/` and run only with `grunt test_package` (see
-  section 3).
+  `src/test/package/` and run only with `grunt test_package`, the render
+  tests with the minimum dmd version live in `src/test/dmd/` and run only
+  with `grunt test_dmd` (see section 3).
 - Every tool builds into `build/`: Rollup bundles `src/lib/index.js` into
   `build/lib/index.js` (CommonJS, minified, inline source map). The helpers
   are copied into `build/helpers/`, the partials flat into
@@ -55,7 +56,9 @@ It does not parse source code, collect JSDoc data or write files itself.
   partials while jsdoc-to-markdown renders; the caller (`grunt-jsdoc2md`)
   brings both. dmd is declared as peer dependency with the tested range
   (`^7.1.1`); a precondition test checks that the installed dmd satisfies
-  it.
+  it. The partials use dmd helpers and partials that are no documented
+  dmd API; this is a deliberate risk (`docs/design-decisions.md`), covered
+  by `grunt test_dmd`.
 
 ---
 
@@ -116,6 +119,11 @@ in `.config/grunt/*.js`.
   then `nyc_mocha:package` runs `src/test/package/**/*.spec.js` against
   it, without coverage). Run `build` first. CI and the release workflow
   run it after `build`.
+- Minimum dmd test: `npx grunt test_dmd` (`clean:dmd`, `call_npm:dmd`
+  installs the lower bound of the dmd peer range into `src/test/tmp/dmd/`,
+  needs network access, then `nyc_mocha:dmd` runs
+  `src/test/dmd/**/*.spec.js` with it, without coverage). CI and the
+  release workflow run it after `test`.
 - Run `npx grunt all` and `npx grunt` without a task (default: `all`) only
   when I ask for it explicitly.
 - Markdown is linted with markdownlint, which runs outside the project (it
@@ -129,8 +137,9 @@ in `.config/grunt/*.js`.
 - If a task does not exist, check `Gruntfile.js` and `.config/grunt/`, and
   tell me; do not invent a replacement.
 - A task is done only when `npx grunt test` and `npx grunt coverage` pass,
-  and `npx grunt build` and `npx grunt test_package` when the build or the
-  package is affected.
+  `npx grunt test_dmd` when the partials, the helpers or the render tests
+  are affected, and `npx grunt build` and `npx grunt test_package` when the
+  build or the package is affected.
 
 ---
 
@@ -197,8 +206,9 @@ in `.config/grunt/*.js`.
 - Tests use mocha and expect.js, and live in `src/test/lib/` as
   `*.spec.js`. proxyquire is not a dependency here. The render cases of
   the API index are shared in `src/test/lib/00.00.render.js`; they run
-  against `src/lib` (`90.00.render.spec.js`) and against the installed
-  package (`src/test/package/90.01.package.spec.js`).
+  against `src/lib` (`90.00.render.spec.js`), against the installed
+  package (`src/test/package/90.01.package.spec.js`) and with the minimum
+  dmd version (`src/test/dmd/90.02.dmd.spec.js`).
 - Test input files belong in `src/test/templates/`.
 - Coverage must stay at 100 % for lines, statements, functions and branches
   (`npx grunt coverage`). Exclude code from coverage
