@@ -38,7 +38,7 @@
   "bugs": {
     "url": "https://github.com/db-developer/dmd-grunt-jsdoc2md/issues"
   },
-  "homepage": "https://slashlib.org/dmd-grunt-jsdoc2md",
+  "homepage": "https://www.slashlib.org/dmd-grunt-jsdoc2md",
   "peerDependencies": {
     "dmd": "^7.1.1"
   },
