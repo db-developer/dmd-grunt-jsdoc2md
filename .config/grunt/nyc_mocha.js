@@ -2,15 +2,22 @@
  *  © 2020, db-developer.
  *  Licensed under the MIT license.
  *
- *  Grunt configuration of the task "nyc_mocha": runs the mocha tests with
- *  nyc coverage (100 % thresholds per file).
+ *  Grunt configuration of the task "nyc_mocha": runs the mocha tests of the
+ *  source tree with nyc coverage (100 % thresholds per file), and the tests
+ *  of the installed package (see task "test_package"), without coverage.
  */
 
 // Note: This is used for running tests only!
 module.exports = function ( grunt, options ) {
+  const { PACKAGE, TEST } = options.STRINGS;
+  // posix separators: the test directories are globbed
+  const testdir           = options.TESTDIR.replace( /\\/g, "/" );
+  const pkgtestdir        = options.PKGTESTDIR.replace( /\\/g, "/" );
+  const tmpdir            = options.TMPDIR.replace( /\\/g, "/" );
+
   return {
-    test_and_coverage: {
-      src: `./src/test/**/*.spec.js`,                 // test suite to run...
+    [ TEST ]: {
+      src: `./${ testdir }/**/*.spec.js`,             // test suite to run...
       options: {
         nyc: {
           coverage: {                                 // report nyc coverage results
@@ -29,6 +36,21 @@ module.exports = function ( grunt, options ) {
           // don't measure coverage here
           excludes:       [ ".config/**/*.js", "src/test/**/*.js" ],
           requires:       [ "grunt-nyc-mocha/scripts/sourcemapsupport" ]
+        },
+        mocha: {
+          color:          true                        // force colored output
+        }
+      }
+    },
+    [ PACKAGE ]: {
+      src: `./${ pkgtestdir }/**/*.spec.js`,          // tests of the installed package
+      options: {
+        nyc: {
+          coverage: {                                 // no thresholds: the installed
+            dir:          `${ tmpdir }/coverage`,     // ... package is not measured;
+            reporter:     [ "text-summary" ]          // keep dist/coverage/ untouched
+          },
+          excludes:       [ ".config/**/*.js", "src/test/**/*.js" ]
         },
         mocha: {
           color:          true                        // force colored output
