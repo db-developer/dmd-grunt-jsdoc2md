@@ -33,7 +33,8 @@ all rendered files.
 [Frameworks](docs/frameworks.md)\
 [Contributing](docs/contributing.md)\
 [Obsidian vault](docs/obsidian.md)\
-[Design decisions](docs/design-decisions.md)
+[Design decisions](docs/design-decisions.md)\
+[Roadmap](docs/roadmap.md)
 
 ## requirements
 
