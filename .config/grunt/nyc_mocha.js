@@ -3,17 +3,19 @@
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "nyc_mocha": runs the mocha tests of the
- *  source tree with nyc coverage (100 % thresholds per file), and the tests
- *  of the installed package (see task "test_package"), without coverage.
+ *  source tree with nyc coverage (100 % thresholds per file), the tests of
+ *  the installed package (see task "test_package") and the tests with the
+ *  minimum dmd version (see task "test_dmd"), both without coverage.
  */
 
 // Note: This is used for running tests only!
 module.exports = function ( grunt, options ) {
-  const { PACKAGE, TEST } = options.STRINGS;
+  const { DMD, PACKAGE, TEST } = options.STRINGS;
   // posix separators: the test directories are globbed
-  const testdir           = options.TESTDIR.replace( /\\/g, "/" );
-  const pkgtestdir        = options.PKGTESTDIR.replace( /\\/g, "/" );
-  const tmpdir            = options.TMPDIR.replace( /\\/g, "/" );
+  const testdir                = options.TESTDIR.replace( /\\/g, "/" );
+  const pkgtestdir             = options.PKGTESTDIR.replace( /\\/g, "/" );
+  const dmdtestdir             = options.DMDTESTDIR.replace( /\\/g, "/" );
+  const tmpdir                 = options.TMPDIR.replace( /\\/g, "/" );
 
   return {
     [ TEST ]: {
@@ -48,6 +50,21 @@ module.exports = function ( grunt, options ) {
         nyc: {
           coverage: {                                 // no thresholds: the installed
             dir:          `${ tmpdir }/coverage`,     // ... package is not measured;
+            reporter:     [ "text-summary" ]          // keep dist/coverage/ untouched
+          },
+          excludes:       [ ".config/**/*.js", "src/test/**/*.js" ]
+        },
+        mocha: {
+          color:          true                        // force colored output
+        }
+      }
+    },
+    [ DMD ]: {
+      src: `./${ dmdtestdir }/**/*.spec.js`,          // tests with the minimum dmd version
+      options: {
+        nyc: {
+          coverage: {                                 // no thresholds: only the
+            dir:          `${ tmpdir }/coverage`,     // ... render cases run;
             reporter:     [ "text-summary" ]          // keep dist/coverage/ untouched
           },
           excludes:       [ ".config/**/*.js", "src/test/**/*.js" ]

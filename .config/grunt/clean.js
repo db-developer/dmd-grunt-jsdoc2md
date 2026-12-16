@@ -3,12 +3,13 @@
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "clean": removes build/, the packed tgz
- *  in dist/, the coverage report, the test temp directory and the package
- *  installed by the task "test_package".
+ *  in dist/, the coverage report, the test temp directory, the package
+ *  installed by the task "test_package" and the dmd installed by the task
+ *  "test_dmd".
  */
 
 module.exports = function ( grunt, options ) {
-  const { PACKAGE } = options.STRINGS;
+  const { DMD, PACKAGE } = options.STRINGS;
 
   return {
     build: {
@@ -19,6 +20,9 @@ module.exports = function ( grunt, options ) {
     },
     dist: {
       src: [ `${ options.DISTDIR }/*.tgz` ]
+    },
+    [ DMD ]: {
+      src: [ `${ options.DMDDIR }/` ]
     },
     [ PACKAGE ]: {
       src: [ `${ options.PACKAGEDIR }/` ]
