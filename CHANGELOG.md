@@ -30,7 +30,7 @@ This file records every change that affects users of the package. Changes to fil
 
 - No security fixes yet
 
-## [3.1.1] - \<date\>
+## [3.1.1] - 2026-12-16
 
 ### Changed
 
