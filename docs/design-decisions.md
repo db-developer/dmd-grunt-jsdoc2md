@@ -99,7 +99,22 @@ for the agents.
 
 <!-- addendum begin -->
 
-None.
+### The packed package is tested
+
+**Context:** The tests of the Grunt packages run against the source tree
+`src/`. npm gets the packed `build/`, which differs from it: a bundled
+entry module, the partials copied flat into one folder, a generated
+`package.json`.
+
+**Decision:** This package also tests the packed tgz: the Grunt task
+`test_package` installs it into `src/test/tmp/package/` and runs the
+tests in `src/test/package/` against it. CI runs it, and the release
+publishes only the tested tgz.
+
+**Reason:** The helpers and partials are no Node.js modules. dmd finds
+them only through the globs of the entry module, so whether they find
+each other is decided by the layout of the package, not of `src/`.
+Details: [docs/grunt.md](grunt.md#deviations).
 
 <!-- addendum end -->
 

@@ -2,8 +2,9 @@
 # Runs when a GitHub release is published. It fails when the version in
 # package.json does not match the release tag, or when this version is
 # already on npm. It then runs the tests (including ESLint and the
-# coverage thresholds of 100 %) and the build, packs build/ into dist/ and
-# publishes exactly this package to npm with npm trusted publishing.
+# coverage thresholds of 100 %) and the build, packs build/ into dist/,
+# tests the installed package and publishes exactly this package to npm
+# with npm trusted publishing.
 
 name: Release
 
@@ -51,8 +52,8 @@ jobs:
       - name: Build
         run: npx grunt build
 
-      - name: Pack build/ into dist/
-        run: npx grunt dist
+      - name: Pack build/ into dist/ and test the installed package
+        run: npx grunt test_package
 
       - name: Publish to npm
         run: |

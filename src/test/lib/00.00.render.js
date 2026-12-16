@@ -1,0 +1,144 @@
+/**
+ *  src/test/lib/00.00.render.js: dmd-grunt-jsdoc2md
+ *
+ *  Shared test helper: the render cases of the API index. They render the
+ *  example sources in src/test/templates/ with jsdoc-to-markdown and dmd,
+ *  the way grunt-jsdoc2md does, and compare the output with the expected
+ *  files next to the sources. The same cases run against the source tree
+ *  (90.00.render.spec.js) and against the installed package
+ *  (src/test/package/90.01.package.spec.js).
+ *
+ *//*
+ *  © 2020 - 2026, db-developer.
+ *  Licensed under the MIT license.
+ *
+ *  Contributors: db-developer
+ *
+ *  Distributed  WITHOUT  ANY WARRANTY;  without  even the  implied
+ *  warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+ */
+const fs       = require( "node:fs"   );
+const path     = require( "node:path" );
+const expect   = require( "expect.js" );
+const jsdoc2md = require( "jsdoc-to-markdown" );
+
+/**
+ *  Directory of the example sources and the expected output.
+ *
+ *  @type {string}
+ */
+const TEMPLATEDIR = path.resolve( __dirname, "../templates" );
+
+/**
+ *  Example sources, each with the path of its rendered Markdown file.
+ *
+ *  @type {Array<{ file: string, href: string }>}
+ */
+const SOURCES     = [
+  { file: "alpha.js", href: "lib/alpha.md" },
+  { file: "beta.js",  href: "lib/beta.md"  }
+];
+
+/**
+ *  A user template that renders the member index of each module with the
+ *  partial 'api-member-index'.
+ *
+ *  @type {string}
+ */
+const MEMBERINDEX = "{{#modules}}{{>api-member-index}}{{/modules}}";
+
+/**
+ *  Collects the template data of the example sources the way
+ *  grunt-jsdoc2md does: one call per source file, meta.href set to the
+ *  rendered Markdown file, all data merged into one array.
+ *
+ *  @returns {Promise<Array<Object>>} the merged template data
+ */
+async function collectData() {
+  const data = [ ];
+  for ( const source of SOURCES ) {
+        const elements = await jsdoc2md.getTemplateData({ files: path.join( TEMPLATEDIR, source.file ) });
+        for ( const element of elements ) {
+              if ( element.meta ) { element.meta.href = source.href; }
+        }
+        data.push( ...elements );
+  }
+  return data;
+}
+
+/**
+ *  Renders the API index with a dmd plugin. Each call gets its own copy of
+ *  the data, so the renders do not affect each other.
+ *
+ *  @param  {string}        plugin   path of the dmd plugin under test
+ *  @param  {Array<Object>} data     the merged template data
+ *  @param  {Object}        options  additional dmd options
+ *  @param  {string}        template the template to render, default "{{>api}}"
+ *  @returns {Promise<string>} the index, with LF line endings
+ */
+async function renderIndex( plugin, data, options, template = "{{>api}}" ) {
+  const output = await jsdoc2md.render({ ...options, data: structuredClone( data ), template, plugin: [ plugin ]});
+  return output.replace( /\r\n/g, "\n" );
+}
+
+/**
+ *  Reads an expected output file from the templates directory.
+ *
+ *  @param  {string} name file name
+ *  @returns {string} its content, with LF line endings
+ */
+function expected( name ) {
+  return fs.readFileSync( path.join( TEMPLATEDIR, name ), "utf8" ).replace( /\r\n/g, "\n" );
+}
+
+/**
+ *  Defines the render cases of the API index for a dmd plugin.
+ *
+ *  @param  {string} title  title of the mocha suite
+ *  @param  {string} plugin path of the dmd plugin under test: the entry
+ *                          module in the source tree or the installed package
+ */
+function describeRender( title, plugin ) {
+
+  describe( title, function () {
+
+    // jsdoc runs in a child process per source file
+    this.timeout( 30000 );
+
+    let data;
+
+    before( async () => {
+      data = await collectData();
+    });
+
+    it( "Default layout should match 'api.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { })).to.be( expected( "api.md.txt" ));
+    });
+
+    it( "Module index format 'dl' should match 'api.dl.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { "api-module-index-format": "dl" })).to.be( expected( "api.dl.md.txt" ));
+    });
+
+    it( "Module index format 'table' should match 'api.table.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { "api-module-index-format": "table" })).to.be( expected( "api.table.md.txt" ));
+    });
+
+    it( "Member index format 'list' should match 'api.list.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
+    });
+
+    // api.hbs does not call the partial 'api-member-index'; a user template
+    // can, because the partial names are part of the public interface (#87)
+    it( "Partial 'api-member-index' per module should match 'api-member-index.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { }, MEMBERINDEX )).to.be( expected( "api-member-index.md.txt" ));
+    });
+
+    it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", async () => {
+      expect( await renderIndex( plugin, data, { "member-index-format": "list" }, MEMBERINDEX ))
+        .to.be( expected( "api-member-index.list.md.txt" ));
+    });
+
+  });
+}
+
+module.exports = { describeRender };

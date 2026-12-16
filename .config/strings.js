@@ -21,13 +21,16 @@ module.exports = {
   DOT:          ".",
   ESLINT:       "eslint",
   GRUNT:        "grunt",
+  INSTALL:      "install",
   JSONFILE:     "jsonfile",
   LIB:          "lib",
   MKDIR:        "mkdir",
   NYCMOCHA:     "nyc_mocha",
+  PACKAGE:      "package",
   ROLLUP:       "rollup",
   SRC:          "src",
   TEMPLATES:    "templates",
   TEST:         "test",
+  TESTPACKAGE:  "test_package",
   TMP:          "tmp"
 }

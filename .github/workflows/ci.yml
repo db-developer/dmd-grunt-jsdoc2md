@@ -1,8 +1,9 @@
 # CI workflow.
 # Runs on every push and pull request to main/master, and by hand
 # (workflow_dispatch). It installs the dependencies and runs ESLint, the
-# tests with coverage (100 % thresholds, grunt test) and the build, and uploads the
-# coverage report to Codecov. It never publishes anything.
+# tests with coverage (100 % thresholds, grunt test), the build and the tests
+# of the packed package (grunt test_package), and uploads the coverage report
+# to Codecov. It never publishes anything.
 
 name: CI
 
@@ -37,6 +38,9 @@ jobs:
 
       - name: Build
         run: npx grunt build
+
+      - name: Pack build/ into dist/ and test the installed package
+        run: npx grunt test_package
 
       - name: Upload coverage reports to Codecov
         uses: codecov/codecov-action@v7
