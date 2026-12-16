@@ -24,11 +24,12 @@ call the Grunt tasks of the same name.
 
 | Task | Steps | Result |
 | --- | --- | --- |
-| `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
-| `coverage` | `eslint`, `clean`, `mkdir`, `nyc_mocha` | Lint and tests with coverage, without `check_outdated`; `clean` removes `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz` |
+| `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha:test` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
+| `coverage` | `eslint`, `clean`, `mkdir`, `nyc_mocha:test` | Lint and tests with coverage, without `check_outdated`; `clean` removes `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz` |
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, helpers, partials, documents and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/dmd-grunt-jsdoc2md-<version>.tgz`; run `build` first |
-| `all` | `test`, `build`, `dist` | Everything above; also the default task (`npx grunt`) |
+| `test_package` | `dist`, `clean:package`, `call_npm:install`, `nyc_mocha:package` | Installs the tgz into `src/test/tmp/package/` and runs the tests in `src/test/package/` against it; run `build` first |
+| `all` | `test`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
 
 ## Tests fail on outdated dependencies
 
@@ -116,6 +117,14 @@ for a reason.
 
 npm lists the packages:
 [Grunt packages of db-developer](https://www.npmjs.com/search?q=keywords%3Agrunt%20maintainer%3Adb-developer).
+
+### Deviations
+
+- `test_package` tests the packed package. The helpers and partials are
+  no Node.js modules: dmd finds them only through the globs of the entry
+  module, so the tests check in the installed tgz, not only in `src/`,
+  that they find each other. CI and the release workflow run it after
+  `build`; the release publishes the tested tgz.
 
 ### Consequences
 

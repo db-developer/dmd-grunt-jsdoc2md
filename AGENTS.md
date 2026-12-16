@@ -40,7 +40,9 @@ It does not parse source code, collect JSDoc data or write files itself.
     of the module index, member index and signatures).
 - Tests live in `src/test/lib/`. `grunt test` copies templates from
   `src/test/templates/` (if present) into `src/test/tmp/`, the folder for
-  temporary working files.
+  temporary working files. The tests of the packed package live in
+  `src/test/package/` and run only with `grunt test_package` (see
+  section 3).
 - Every tool builds into `build/`: Rollup bundles `src/lib/index.js` into
   `build/lib/index.js` (CommonJS, minified, inline source map). The helpers
   are copied into `build/helpers/`, the partials flat into
@@ -92,7 +94,7 @@ in `.config/grunt/*.js`.
   fails while a devDependency is outdated), ESLint, `clean` (removes
   `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz`), `mkdir`
   (`build/`, `dist/`), `copy:test` (templates, see section 1), then
-  `nyc_mocha` on `src/test/**/*.spec.js`. Tests and coverage run in one
+  `nyc_mocha:test` on `src/test/lib/**/*.spec.js`. Tests and coverage run in one
   pass (see Coverage). Use it instead of `npm test`.
 - Coverage: `npx grunt coverage` (nyc with mocha; thresholds of 100 % for
   lines, statements, functions and branches, per file; reports in
@@ -109,6 +111,11 @@ in `.config/grunt/*.js`.
   Run `build` first: it creates `dist/`, which `npm pack` does not
   create. It produces the `.tgz` locally for inspection or local
   installation; it is not a release.
+- Package test: `npx grunt test_package` (`dist`, `clean:package`,
+  `call_npm:install` installs the `.tgz` into `src/test/tmp/package/`,
+  then `nyc_mocha:package` runs `src/test/package/**/*.spec.js` against
+  it, without coverage). Run `build` first. CI and the release workflow
+  run it after `build`.
 - Run `npx grunt all` and `npx grunt` without a task (default: `all`) only
   when I ask for it explicitly.
 - Markdown is linted with markdownlint, which runs outside the project (it
@@ -122,7 +129,8 @@ in `.config/grunt/*.js`.
 - If a task does not exist, check `Gruntfile.js` and `.config/grunt/`, and
   tell me; do not invent a replacement.
 - A task is done only when `npx grunt test` and `npx grunt coverage` pass,
-  and `npx grunt build` when the build is affected.
+  and `npx grunt build` and `npx grunt test_package` when the build or the
+  package is affected.
 
 ---
 
@@ -187,7 +195,10 @@ in `.config/grunt/*.js`.
 - Never change a test only to make it pass. Change a test only if the
   description changed or the test itself is wrong, and say so.
 - Tests use mocha and expect.js, and live in `src/test/lib/` as
-  `*.spec.js`. proxyquire is not a dependency here.
+  `*.spec.js`. proxyquire is not a dependency here. The render cases of
+  the API index are shared in `src/test/lib/00.00.render.js`; they run
+  against `src/lib` (`90.00.render.spec.js`) and against the installed
+  package (`src/test/package/90.01.package.spec.js`).
 - Test input files belong in `src/test/templates/`.
 - Coverage must stay at 100 % for lines, statements, functions and branches
   (`npx grunt coverage`). Exclude code from coverage
