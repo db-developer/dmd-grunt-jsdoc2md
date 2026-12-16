@@ -48,7 +48,9 @@ It does not parse source code, collect JSDoc data or write files itself.
   `build/lib/index.js` (CommonJS, minified, inline source map). The helpers
   are copied into `build/helpers/`, the partials flat into
   `build/partials/` (the entry module expects them there), together with
-  the root Markdown files and `LICENSE`. `grunt-jsonfile` writes
+  the root Markdown files and `LICENSE`. The notice for the partials
+  derived from dmd lives in `THIRD-PARTY-NOTICES.md` (listed in `files`),
+  not in `LICENSE`. `grunt-jsonfile` writes
   `build/package.json` from the root `package.json` without `scripts` and
   `devDependencies`. `build/` is the package root. `grunt dist` packs it
   into `dist/*.tgz`. No build results belong in the project root.

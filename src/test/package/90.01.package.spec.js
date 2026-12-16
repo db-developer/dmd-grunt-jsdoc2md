@@ -3,9 +3,10 @@
  *
  *  Test of the packed package: 'grunt test_package' packs build/ into
  *  dist/ and installs the tgz into src/test/tmp/package/. This test checks
- *  that the installed package finds its partials and helpers, and renders
- *  the API index with the render cases of the source tree
- *  (src/test/lib/00.00.render.js). It does not run with 'grunt test'.
+ *  that the installed package finds its partials and helpers, ships its
+ *  license and the third-party notice for dmd, and renders the API index
+ *  with the render cases of the source tree (src/test/lib/00.00.render.js).
+ *  It does not run with 'grunt test'.
  *
  *//*
  *  © 2020 - 2026, db-developer.
@@ -80,6 +81,19 @@ describe( "90.01.package.spec.js - Testing the installed package", () => {
     const files = expand( require( PLUGIN )().helper );
     expect( files.every(( file ) => file.startsWith( PLUGIN + path.sep ))).to.be( true );
     expect( files.map(( file ) => path.basename( file )).sort()).to.eql( listNames( helpers, ".js" ));
+  });
+
+  it( "Package should ship 'LICENSE' with the MIT license of this package only", () => {
+    const license = fs.readFileSync( path.join( PLUGIN, "LICENSE" ), "utf8" );
+    expect( license.startsWith( "MIT License" )).to.be( true );
+    expect( license ).not.to.contain( "Third-party notice" );
+    expect( license ).not.to.contain( "Lloyd Brookes" );
+  });
+
+  it( "Package should ship the third-party notice for dmd in 'THIRD-PARTY-NOTICES.md'", () => {
+    const notice = fs.readFileSync( path.join( PLUGIN, "THIRD-PARTY-NOTICES.md" ), "utf8" );
+    expect( notice ).to.contain( "https://github.com/jsdoc2md/dmd" );
+    expect( notice ).to.contain( "Copyright (c) 2014-2024 Lloyd Brookes" );
   });
 
 });

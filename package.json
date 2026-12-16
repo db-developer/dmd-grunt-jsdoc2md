@@ -32,7 +32,8 @@
     "CHANGELOG.md",
     "helpers",
     "lib",
-    "partials"
+    "partials",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "bugs": {
     "url": "https://github.com/db-developer/dmd-grunt-jsdoc2md/issues"
