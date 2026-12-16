@@ -12,7 +12,9 @@ This file records every change that affects users of the package. Changes to fil
 
 ### Changed
 
-- No changes yet
+- The notice for dmd moved from `LICENSE` to `THIRD-PARTY-NOTICES.md`,
+  which the package ships; `LICENSE` holds only the MIT license of this
+  package, so GitHub detects it again (#117)
 
 ### Deprecated
 

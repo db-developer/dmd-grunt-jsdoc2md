@@ -63,7 +63,8 @@ dmd itself renders one document at a time. Its own index partials
 (`main-index`, `module-index-*`, `global-index-*`, `member-index-*`)
 link only within that document; they cannot link to elements
 documented in other files. The partials of this package are derived
-from them (see the notice for dmd in [LICENSE](LICENSE)) and link
+from them (see the notice for dmd in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)) and link
 every element to the file it is documented in.
 
 `dmd-grunt-jsdoc2md` closes this gap. Its entry module returns the dmd
