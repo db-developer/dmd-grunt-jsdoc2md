@@ -2,7 +2,7 @@
 
 [\[BOTTOM\]](#100---2021-07-28) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
-All notable changes to this project will be documented in this file.
+This file records every change that affects users of the package. Changes to files that only concern the repository, updates of devDependencies and pure revisions of the documentation (typos, style, rewording) are not recorded. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), with the deviations listed in [docs/design-decisions.md](docs/design-decisions.md); versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased] - \<date\>
 
@@ -14,15 +14,28 @@ All notable changes to this project will be documented in this file.
 
 - No changes yet
 
+### Deprecated
+
+- No deprecations yet
+
+### Removed
+
+- No removals yet
+
 ### Fixed
 
 - No fixes yet
+
+### Security
+
+- No security fixes yet
 
 ## [3.1.1] - \<date\>
 
 ### Changed
 
-- Updated the devDependency `@rollup/plugin-commonjs` to ^29.1.2 (#99)
+- `CHANGELOG.md` says what it records and follows Keep a Changelog and
+  Semantic Versioning; `[Unreleased]` lists all six change types (#102)
 
 ## [3.1.0] - 2026-12-13
 
@@ -195,4 +208,4 @@ Switched to a stable major release number. No breaking changes.
 
 [\[TOP\]](#changelog) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true } } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-15 20:15" } -->
