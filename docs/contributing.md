@@ -42,7 +42,7 @@ before making a change.
 2. Create a branch for the issue and base your pull request on `master`.
 3. Make sure that `npx grunt test` and `npx grunt coverage` pass (see
    [Grunt tasks](grunt.md)). Coverage must stay at 100 %.
-4. Add an entry to `CHANGELOG.md` that references the issue.
+4. If the issue says so (section "Changelog"), add an entry to `CHANGELOG.md` that references the issue.
 5. Update `README.md` if the change affects the helpers or partials.
 6. Leave the version alone: the project owner sets the version, merges
    accepted pull requests and publishes releases.
@@ -54,3 +54,5 @@ typo? Please file an issue on
 [GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
 
 [\[TOP\]](#contributing-guidelines) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+<!-- template version: 2026-12-16 09:49 -->

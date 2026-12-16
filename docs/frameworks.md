@@ -65,6 +65,12 @@ Lets Rollup bundle the CommonJS sources.
 
 Minifies the bundle.
 
+### [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown)
+
+Renders the API index of example sources in the render tests, the way
+`grunt-jsdoc2md` does. It brings dmd along, the peer dependency of this
+package.
+
 ## Feedback
 
 Do you feel this page is missing essential information? Found a typo?
@@ -72,3 +78,5 @@ Please file an issue on
 [GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
 
 [\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+
+<!-- template version: 2026-12-16 09:49 -->
