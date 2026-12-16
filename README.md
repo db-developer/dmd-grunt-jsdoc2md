@@ -59,6 +59,13 @@ npm install grunt-jsdoc2md --save-dev
 well for larger code bases, but leaves the generated documentation without
 a single entry point.
 
+dmd itself renders one document at a time. Its own index partials
+(`main-index`, `module-index-*`, `global-index-*`, `member-index-*`)
+link only within that document; they cannot link to elements
+documented in other files. The partials of this package are derived
+from them (see the notice for dmd in [LICENSE](LICENSE)) and link
+every element to the file it is documented in.
+
 `dmd-grunt-jsdoc2md` closes this gap. Its entry module returns the dmd
 plugin configuration with
 
