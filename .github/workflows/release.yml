@@ -2,7 +2,8 @@
 # Runs when a GitHub release is published. It fails when the version in
 # package.json does not match the release tag, or when this version is
 # already on npm. It then runs the tests (including ESLint and the
-# coverage thresholds of 100 %) and the build, packs build/ into dist/,
+# coverage thresholds of 100 %), the render tests with the minimum dmd
+# version and the build, packs build/ into dist/,
 # tests the installed package and publishes exactly this package to npm
 # with npm trusted publishing.
 
@@ -48,6 +49,9 @@ jobs:
 
       - name: Run tests (ESLint, mocha)
         run: npx grunt test
+
+      - name: Run the render tests with the minimum dmd version
+        run: npx grunt test_dmd
 
       - name: Build
         run: npx grunt build
