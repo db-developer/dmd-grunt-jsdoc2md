@@ -32,7 +32,8 @@ all rendered files.
 [Grunt tasks and test policy](docs/grunt.md)\
 [Frameworks](docs/frameworks.md)\
 [Contributing](docs/contributing.md)\
-[Obsidian vault](docs/obsidian.md)
+[Obsidian vault](docs/obsidian.md)\
+[Design decisions](docs/design-decisions.md)
 
 ## requirements
 
