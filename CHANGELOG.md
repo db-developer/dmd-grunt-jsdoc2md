@@ -36,6 +36,8 @@ This file records every change that affects users of the package. Changes to fil
 
 - `CHANGELOG.md` says what it records and follows Keep a Changelog and
   Semantic Versioning; `[Unreleased]` lists all six change types (#102)
+- The README explains what the index of dmd covers and what this
+  package adds (#106)
 
 ## [3.1.0] - 2026-12-13
 
