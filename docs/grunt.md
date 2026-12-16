@@ -29,7 +29,8 @@ call the Grunt tasks of the same name.
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, helpers, partials, documents and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/dmd-grunt-jsdoc2md-<version>.tgz`; run `build` first |
 | `test_package` | `dist`, `clean:package`, `call_npm:install`, `nyc_mocha:package` | Installs the tgz into `src/test/tmp/package/` and runs the tests in `src/test/package/` against it; run `build` first |
-| `all` | `test`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
+| `test_dmd` | `clean:dmd`, `call_npm:dmd`, `nyc_mocha:dmd` | Installs the minimum dmd version of the peer dependency range into `src/test/tmp/dmd/` (needs network access) and runs the tests in `src/test/dmd/` with it |
+| `all` | `test`, `test_dmd`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
 
 ## Tests fail on outdated dependencies
 
@@ -125,6 +126,12 @@ npm lists the packages:
   module, so the tests check in the installed tgz, not only in `src/`,
   that they find each other. CI and the release workflow run it after
   `build`; the release publishes the tested tgz.
+- `test_dmd` renders the API index with the minimum dmd version of the
+  peer dependency range. `test` renders with the installed dmd; once a
+  newer dmd is installed, `test` alone no longer tests the lower bound.
+  CI and the release workflow run it after `test`. Why
+  the lower bound needs its own test:
+  [design decisions](design-decisions.md#the-partials-use-internals-of-dmd).
 
 ### Consequences
 

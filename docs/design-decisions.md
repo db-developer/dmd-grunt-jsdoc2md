@@ -116,6 +116,33 @@ them only through the globs of the entry module, so whether they find
 each other is decided by the layout of the package, not of `src/`.
 Details: [docs/grunt.md](grunt.md#deviations).
 
+### The partials use internals of dmd
+
+**Context:** The partials call helpers and partials of dmd, e.g. the
+helpers `sig`, `anchorName`, `link`, `setLevel`, `indexChildren` and
+`parentObject` and the partials `heading-indent` and `index-indent`.
+dmd does not document them as an interface for plugins; a minor or patch
+release of dmd may change them. The peer dependency `^7.1.1` promises
+every dmd 7.x nevertheless.
+
+**Decision:** The dependency on these internals is a deliberate risk.
+The peer dependency range stays `^7.1.1`. The render tests run with the
+installed, latest dmd (`test`) and with the minimum version of the range
+(`test_dmd`); CI and the release workflow run both.
+
+**Reason:** dmd has no index across files. The partials of this package
+are derived from dmd's own index partials and need the same helpers;
+copying them would duplicate dmd's link and anchor rules and let them
+drift apart. A narrower range (`~7.1.1`) would need a release of this
+package for every minor release of dmd, while the tests already show
+whether a new dmd breaks the index.
+
+**Consequences:** A new dmd can break the index. Once it is installed,
+`test` renders with it and `test_dmd` still renders with the minimum
+version. If one of them fails, the partials are fixed or the peer
+dependency range is changed (a major change, see the README, section
+"versioning").
+
 <!-- addendum end -->
 
 ## Feedback
