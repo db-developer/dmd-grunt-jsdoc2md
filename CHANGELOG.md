@@ -12,9 +12,7 @@ This file records every change that affects users of the package. Changes to fil
 
 ### Changed
 
-- The notice for dmd moved from `LICENSE` to `THIRD-PARTY-NOTICES.md`,
-  which the package ships; `LICENSE` holds only the MIT license of this
-  package, so GitHub detects it again (#117)
+- No changes yet
 
 ### Deprecated
 
@@ -40,6 +38,10 @@ This file records every change that affects users of the package. Changes to fil
   Semantic Versioning; `[Unreleased]` lists all six change types (#102)
 - The README explains what the index of dmd covers and what this
   package adds (#106)
+- The notice for dmd moved from `LICENSE` to `THIRD-PARTY-NOTICES.md`,
+  which the package ships; `LICENSE` holds only the MIT license of this
+  package, so GitHub detects it again (#117)
+- The homepage is `https://www.slashlib.org/dmd-grunt-jsdoc2md` (#119)
 
 ## [3.1.0] - 2026-12-13
 
