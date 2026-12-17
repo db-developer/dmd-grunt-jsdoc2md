@@ -86,10 +86,8 @@ the Environment section, never with file tools or direct file edits.
 
 ## 3. Commands
 
-Node.js is not on the PATH by default. Every command below must be prefixed
-with the environment setup, in the same line, from the project root:
-
-`. .\.config\env.ps1 6>$null; <command>`
+Run every command below from the project root, with Node.js 24 or later
+(`engines` in `package.json`) on the PATH.
 
 Grunt is the build runner (see section 1). Run tasks with `npx grunt <task>`;
 the npm scripts `test`, `coverage`, `build` and `all` only call Grunt. The task chains are defined in `Gruntfile.js`, their configuration
@@ -329,7 +327,7 @@ in `.config/grunt/*.js`.
   dependencies; its peer dependency dmd is brought by the caller.
 - Do not modify the following unless I explicitly ask:
   - everything in `.config/` (Grunt task configuration, ESLint,
-    `strings.js`, `env.ps1`)
+    `strings.js`)
   - `Gruntfile.js`
   - `.github/`, especially `workflows/release.yml`, and `.gitlab/`
   - `package.json`, especially `version`, `files`, `main`, `engines` and
