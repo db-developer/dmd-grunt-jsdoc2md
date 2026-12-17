@@ -1,35 +1,44 @@
 ---
 name: Bug report
-about: Create a report to help us improve
+about: Report a problem with this dmd plugin
 title: ''
-labels: ''
+labels: bug
 assignees: ''
 
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## What happened
 
-**To Reproduce**
-Steps to reproduce the behavior:
+What went wrong, and what did you expect instead?
 
-1. Source file with the JSDoc comments '...'
-2. `grunt-jsdoc2md` configuration '...'
-3. Run `grunt jsdoc2md`
-4. See the rendered index or error
+## Input
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+The doc comment(s) that cause the problem:
 
-**Rendered output**
-If applicable, add the rendered Markdown or the error message.
+```js
+```
 
-**Environment (please complete the following information):**
+## Output
 
-- OS: [e.g. Windows 11, Ubuntu 24.04]
-- Node.js: [e.g. 24.11.0]
-- dmd-grunt-jsdoc2md: [e.g. 2.0.1]
-- grunt-jsdoc2md: [e.g. 2.0.0]
+The generated markdown, and what you expected instead:
 
-**Additional context**
-Add any other context about the problem here.
+```md
+```
+
+## How the plugin is used
+
+Through `grunt-jsdoc2md` (the target from your Gruntfile) or directly with
+`jsdoc-to-markdown` (the options you pass):
+
+```js
+```
+
+## Environment
+
+- dmd-grunt-jsdoc2md version:
+- grunt-jsdoc2md version (if used):
+- jsdoc-to-markdown version:
+- Node.js version (`node --version`):
+- Operating system:
+
+## Additional context
