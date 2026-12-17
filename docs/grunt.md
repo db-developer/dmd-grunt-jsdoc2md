@@ -141,6 +141,13 @@ npm lists the packages:
 - Rollup and its plugins are devDependencies, and `check_outdated` checks
   them like every other tool.
 
+## Tested platforms
+
+The package is developed on Windows, and its tests pass there before
+every commit. The CI runs them again on Linux. It has no Windows job,
+because a change reaches the repository only after its tests passed on
+Windows. Other platforms are not tested.
+
 ## Supported Node.js versions
 
 `engines.node` in `package.json` sets the minimum Node.js version. It
@@ -167,4 +174,4 @@ Please file an issue on
 
 [\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-16 09:33" } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-17 22:03" } -->

@@ -32,6 +32,11 @@ This file records every change that affects users of the package, including chan
 
 ## [3.1.2] - \<date\>
 
+### Added
+
+- `docs/grunt.md` states the tested platforms and why the CI has no
+  Windows job (#138)
+
 ### Changed
 
 - `CHANGELOG.md` says that it records changes to what the documentation
