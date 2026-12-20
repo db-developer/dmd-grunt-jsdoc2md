@@ -41,6 +41,8 @@ This file records every change that affects users of the package, including chan
 
 - `CHANGELOG.md` says that it records changes to what the documentation
   says (#136)
+- `AI.md` follows the current template: it lists GitHub Copilot and Ollama
+  among the AI tools and plugins used (#151)
 
 ## [3.1.1] - 2026-12-16
 
