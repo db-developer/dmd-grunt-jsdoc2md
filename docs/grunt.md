@@ -158,6 +158,9 @@ follows two rules:
 - It promises only what is tested. CI runs the tests on the Node.js
   versions of its matrix, and the minimum does not go below them.
 
+Newer Node.js versions are allowed, but the CI does not test them. It runs
+on the minimum version only, on purpose.
+
 As with outdated dependencies, the project does not build on outdated
 tools: when a Node.js version reaches its end of life, the minimum may
 be raised.
