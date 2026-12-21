@@ -37,7 +37,9 @@ const TEMPLATEDIR = path.resolve( __dirname, "../templates" );
  */
 const SOURCES     = [
   { file: "alpha.js", href: "lib/alpha.md" },
-  { file: "beta.js",  href: "lib/beta.md"  }
+  { file: "beta.js",  href: "lib/beta.md"  },
+  { file: "delta.js", href: "lib/delta.md" },
+  { file: "gamma.js", href: "lib/gamma.md" }
 ];
 
 /**
@@ -47,6 +49,14 @@ const SOURCES     = [
  *  @type {string}
  */
 const MEMBERINDEX = "{{#modules}}{{>api-member-index}}{{/modules}}";
+
+/**
+ *  A user template that renders the HTML signature link of each function
+ *  with the partial 'api-sig-link-html', one per line.
+ *
+ *  @type {string}
+ */
+const SIGLINKHTML = "{{#functions}}{{>api-sig-link-html}}\n{{/functions}}";
 
 /**
  *  Collects the template data of the example sources the way
@@ -142,6 +152,13 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
     it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", async () => {
       expect( await renderIndex( render, plugin, data, { "member-index-format": "list" }, MEMBERINDEX ))
         .to.be( expected( "api-member-index.list.md.txt" ));
+    });
+
+    // api.hbs reaches the html branch of 'api-link' only through modules,
+    // which have no return types; a user template reaches it through the
+    // partial 'api-sig-link-html'
+    it( "Partial 'api-sig-link-html' per function should match 'api-sig-link-html.md.txt'", async () => {
+      expect( await renderIndex( render, plugin, data, { }, SIGLINKHTML )).to.be( expected( "api-sig-link-html.md.txt" ));
     });
 
   });

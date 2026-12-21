@@ -18,6 +18,17 @@
     <td><p>Example module with two functions.</p>
 </td>
     </tr>
+<tr>
+    <td><a href="lib/delta.md#module_delta">delta</a></td>
+    <td><p>Example module that exports a class.</p>
+</td>
+    </tr>
+<tr>
+    <td><a href="lib/gamma.md#module_gamma">gamma</a></td>
+    <td><p>Example module with a typedef, an enum, a namespace, a deprecated
+ function and a class with abstract, static and event members.</p>
+</td>
+    </tr>
 </tbody>
 </table>
 

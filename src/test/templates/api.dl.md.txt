@@ -8,5 +8,12 @@
 <dt><a href="lib/beta.md#module_beta">beta</a></dt>
 <dd><p>Example module with two functions.</p>
 </dd>
+<dt><a href="lib/delta.md#module_delta">delta</a></dt>
+<dd><p>Example module that exports a class.</p>
+</dd>
+<dt><a href="lib/gamma.md#module_gamma">gamma</a></dt>
+<dd><p>Example module with a typedef, an enum, a namespace, a deprecated
+ function and a class with abstract, static and event members.</p>
+</dd>
 </dl>
 
