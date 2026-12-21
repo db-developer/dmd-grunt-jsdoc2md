@@ -1,0 +1,12 @@
+<a href="lib/alpha.md#module_alpha..Counter+increment">.increment()</a> ⇒ <code>number</code>
+<a href="lib/alpha.md#module_alpha..greet">~greet(name)</a> ⇒ <code>string</code>
+<a href="lib/beta.md#module_beta..add">~add(a, b)</a> ⇒ <code>number</code>
+<a href="lib/beta.md#module_beta..double">~double(n)</a> ⇒ <code>number</code>
+<a href="lib/beta.md#module_beta..create">~create(start)</a> ⇒ <code><a href="lib/alpha.md#module_alpha..Counter">Counter</a></code>
+<a href="lib/beta.md#module_beta..createAll">~createAll(starts)</a> ⇒ <code><a href="lib/alpha.md#module_alpha..Counter">Array.&lt;Counter&gt;</a></code>
+<a href="lib/delta.md#module_delta--Timer+start">.start(now)</a>
+<a href="lib/delta.md#module_delta--Timer+stop">.stop(now)</a> ⇒ <code>number</code>
+<a href="lib/gamma.md#module_gamma..Shape+area">.area()</a> ⇒ <code>number</code>
+<a href="lib/gamma.md#module_gamma..tools.move">.move(p)</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Point">Point</a></code>
+<a href="lib/gamma.md#module_gamma..Shape.of">.of()</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Shape">Shape</a></code>
+<del><a href="lib/gamma.md#module_gamma..hello">~hello()</a> ⇒ <code>string</code></del>

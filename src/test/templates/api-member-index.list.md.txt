@@ -14,3 +14,21 @@
     * [~create(start)](lib/beta.md#module_beta..create) ⇒ [<code>Counter</code>](lib/alpha.md#module_alpha..Counter)
     * [~createAll(starts)](lib/beta.md#module_beta..createAll) ⇒ [<code>Array.&lt;Counter&gt;</code>](lib/alpha.md#module_alpha..Counter)
 
+
+* [delta](lib/delta.md#module_delta)
+    * [Timer](lib/delta.md#exp_module_delta--Timer) ⏏
+        * [timer.start(now)](lib/delta.md#module_delta--Timer+start)
+        * [timer.stop(now)](lib/delta.md#module_delta--Timer+stop) ⇒ <code>number</code>
+
+
+* [gamma](lib/gamma.md#module_gamma)
+    * [~Shape](lib/gamma.md#module_gamma..Shape)
+        * [shape.area()](lib/gamma.md#module_gamma..Shape+area) ⇒ <code>number</code>
+        * ["change"](lib/gamma.md#module_gamma..Shape+event_change)
+        * [Shape.of()](lib/gamma.md#module_gamma..Shape.of) ⇒ [<code>Shape</code>](lib/gamma.md#module_gamma..Shape)
+    * [~tools](lib/gamma.md#module_gamma..tools) : <code>object</code>
+        * [.move(p)](lib/gamma.md#module_gamma..tools.move) ⇒ [<code>Point</code>](lib/gamma.md#module_gamma..Point)
+    * [~Color](lib/gamma.md#module_gamma..Color) : <code>enum</code>
+    * ~~[~hello()](lib/gamma.md#module_gamma..hello) ⇒ <code>string</code>~~
+    * [~Point](lib/gamma.md#module_gamma..Point) : <code>Object</code>
+
