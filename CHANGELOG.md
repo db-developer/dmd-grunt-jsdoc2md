@@ -54,6 +54,8 @@ This file records every change that affects users of the package, including chan
   says (#136)
 - `AI.md` follows the current template: it lists GitHub Copilot and Ollama
   among the AI tools and plugins used (#151)
+- `FLOWCHART.md` shows all helpers and partials, among them the global
+  index, and marks `equals` as deprecated (#176)
 
 ### Removed
 
