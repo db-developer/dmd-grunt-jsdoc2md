@@ -97,8 +97,8 @@ Node.js 24 or later is required.
   (`90.00.render.spec.js`), against the installed package
   (`src/test/package/90.01.package.spec.js`) and with the minimum dmd
   version (`src/test/dmd/90.02.dmd.spec.js`).
-- Test the helpers and the entry module directly. A system boundary that
-  needs a stub is e.g. `console`, as in the test of the error path of `sort`.
+- Test the helpers and the entry module directly. They have no system
+  boundary that needs a stub.
 
 ## Knowledge Expansion & Persistent Memory
 
