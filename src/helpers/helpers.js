@@ -1,6 +1,10 @@
 /**
  *  src/helpers/helpers.js: dmd-grunt-jsdoc2md
- * 
+ *
+ *  Public interface: the exported Handlebars helpers, registered by dmd
+ *  through the glob of the entry module; deprecated helpers until their
+ *  removal.
+ *
  *  Collection of custom Handlebars helper functions used by the
  *  dmd-grunt-jsdoc2md template during documentation rendering.
  *
