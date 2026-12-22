@@ -247,7 +247,10 @@ dependency `^7.1.1` promises every dmd 7.x nevertheless.
 **Decision:** The dependency on these internals is a deliberate risk.
 The peer dependency range stays `^7.1.1`. The render tests run with the
 installed, latest dmd (`test`) and with the minimum version of the range
-(`test_dmd`); CI and the release workflow run both.
+(`test_dmd`); CI and the release workflow run both. The installed dmd is
+the latest because `check_outdated`, the first step of `test`, checks the
+peer dependency as well and fails while the locked dmd is outdated
+([docs/grunt.md](grunt.md#deviations)).
 
 **Reason:** dmd has no index across files. The partials of this package
 are derived from dmd's own index partials and need the same helpers;
@@ -260,7 +263,10 @@ whether a new dmd breaks the index.
 `test` renders with it and `test_dmd` still renders with the minimum
 version. If one of them fails, the partials are fixed or the peer
 dependency range is changed (a major change, see the README, section
-"versioning").
+"versioning"). CI runs on push, on pull requests and by hand, not on a
+schedule: a new dmd reaches the users of `grunt-jsdoc2md` through the
+range at once, while this repository notices it only at its next CI run.
+No release passes `test` before.
 
 ### Helpers take dmd's rules from dmd, not from copies
 

@@ -131,6 +131,16 @@ npm lists the packages:
   CI and the release workflow run it after `test`. Why
   the lower bound needs its own test:
   [design decisions](design-decisions.md#the-partials-use-internals-of-dmd).
+- `check_outdated` also checks the peer dependency dmd: npm installs it
+  from the range in `peerDependencies`, and `package-lock.json` locks its
+  version. A new dmd makes `test` fail until the lockfile is updated, so
+  `test` renders with the latest dmd. Update it with `npm update dmd`, not
+  with `npm install dmd@latest --save-dev` (step 3 of
+  [How to resolve it](#how-to-resolve-it)), which would turn the peer
+  dependency into a devDependency: `npm update` raises the locked version
+  within the range and leaves `peerDependencies` unchanged. A dmd outside
+  the range (a new major version) needs a decision about the range, see
+  the [design decisions](design-decisions.md#the-partials-use-internals-of-dmd).
 
 ### Consequences
 
