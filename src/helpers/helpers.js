@@ -125,6 +125,47 @@ module.exports.linkPages = function linkPages( text, options ) {
 }
 
 /**
+ *  Returns the identifiers of a list that the API index shows, for the
+ *  module and global sections of the API index (#168).
+ *
+ *  dmd's selectors (`modules`, `globals`) always read the unsorted
+ *  template data. This helper selects from the list it gets, e.g. the
+ *  template data sorted by the helper `sort`, so that the order is kept,
+ *  and an `#each` over its result knows its first and last entry:
+ *  `{{#each (select this kind="module")}}`. Like dmd's selectors, it
+ *  returns the identifiers that match every property of the hash, without
+ *  ignored identifiers, without private ones unless the dmd option
+ *  `private` is set, and without externals that have no description.
+ *
+ *  @function select
+ *  @memberof module:dmd-grunt-jsdoc2md/helpers/helpers
+ *  @param {Array<Object>} context - The identifiers to select from.
+ *  @param {Object} options - Handlebars options object.
+ *  @param {Object} options.hash - The properties the identifiers must have.
+ *  @param {Object} options.data - Handlebars data; `root` holds the template data.
+ *  @returns {Array<Object>} A new array with the selected identifiers, in
+ *    the order of `context`.
+ *  @throws {TypeError} If `options`, `options.data` or `options.hash` is
+ *    missing, or if `context` is not an array.
+ */
+module.exports.select = function select( context, options ) {
+  if ( ! options || ! options.data ) {
+       throw new TypeError( "select: options.data is missing" );
+  }
+  if ( ! options.hash ) {
+       throw new TypeError( "select: options.hash is missing" );
+  }
+  if ( ! Array.isArray( context )) {
+       const type = context === null ? "null" : typeof context;
+       throw new TypeError( `select: context must be an array, got ${ type }` );
+  }
+  const query = Object.entries( options.hash );
+  return visibleIdentifiers( context, templateData( options ))
+           .filter(( element ) => query.every(([ property, value ]) => element[ property ] === value ))
+           .filter(( element ) => element.kind !== "external" || !! element.description );
+}
+
+/**
  *  Returns the template data of a helper call.
  *
  *  @param  {Object} options Handlebars options object with `data`
@@ -139,12 +180,14 @@ function templateData( options ) {
  *  Returns the identifiers dmd links to: without ignored identifiers and,
  *  unless the dmd option `private` is set, without private ones.
  *
- *  @param  {Array<Object>} root the template data
+ *  @param  {Array<Object>} list the identifiers, default the template data
+ *  @param  {Array<Object>} root the template data, which holds the dmd
+ *                               options
  *  @returns {Array<Object>} the visible identifiers
  */
-function visibleIdentifiers( root ) {
+function visibleIdentifiers( list, root = list ) {
   const all = !!( root.options && root.options.private );
-  return root.filter(( element ) => ! element.ignore && ( all || element.access !== "private" ));
+  return list.filter(( element ) => ! element.ignore && ( all || element.access !== "private" ));
 }
 
 /**

@@ -21,8 +21,9 @@ an index.
 ### [Handlebars](https://handlebarsjs.com/)
 
 The template engine of dmd. The partials in `src/partials/` are
-Handlebars templates, and the helpers `equals`, `sort`, `typeHref` and
-`linkPages` in `src/helpers/helpers.js` are Handlebars helpers.
+Handlebars templates, and the helpers `equals`, `sort`, `typeHref`,
+`linkPages` and `select` in `src/helpers/helpers.js` are Handlebars
+helpers.
 
 ## Build and test
 

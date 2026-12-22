@@ -75,7 +75,8 @@ plugin configuration with
   4.0.0 at the earliest. The helper `typeHref` returns the page of the
   identifier a type names; the partials use it to link types in the
   index to the pages of their modules. The helper `linkPages` does the
-  same for the inline links (`{@link}`) in module descriptions.
+  same for the inline links (`{@link}`) in module descriptions. The
+  helper `select` picks the modules and global symbols the index lists.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
@@ -83,9 +84,14 @@ it passes the JSDoc data of all rendered files at once, so the partial
 `api` can render a global API index that links all generated Markdown
 files.
 
-The index is symbol based (modules and their members), not file based. It
-uses only the data and link targets that dmd and jsdoc-to-markdown
-provide.
+The index is symbol based (modules and their members, and global
+symbols), not file based. It uses only the data and link targets that
+dmd and jsdoc-to-markdown provide. Global symbols, documented without
+`@module`, follow the modules in one section per kind (`Classes`,
+`Constants`, `Functions`, `Typedefs` and so on), as in dmd's global
+index. A section without entries is left out. Like dmd, the index skips
+ignored identifiers, private ones unless the dmd option `private` is
+set, and externals without description.
 
 ## usage
 
@@ -147,7 +153,7 @@ During the render process:
 3. It renders the index with the template `{{>api}}` and the JSDoc data of
    all rendered files.
 4. The resulting `api.md` links to all documented modules and their
-   members.
+   members, and to all global symbols.
 
 The format of the index is selected with options of the task, which
 `grunt-jsdoc2md` passes on to dmd:
@@ -156,6 +162,9 @@ The format of the index is selected with options of the task, which
 | --- | --- | --- |
 | `api-module-index-format` | `dl`, `table`, any other value: grouped | grouped |
 | `member-index-format` | `list`, any other value: grouped | grouped |
+
+`api-module-index-format` also selects the format of the sections of
+global symbols.
 
 ## what this package does not do
 
@@ -178,7 +187,8 @@ The public interface of the package is:
 - the entry module: a function that returns the dmd plugin configuration
   (`partial` and `helper`)
 - the names of the partials, especially `api`, and of the helpers
-  `equals`, `sort`, `typeHref` and `linkPages`, with their parameters
+  `equals`, `sort`, `typeHref`, `linkPages` and `select`, with their
+  parameters
 - the options `api-module-index-format` and `member-index-format` and
   their values documented in section [usage](#usage)
 - the supported Node.js and dmd versions (see [requirements](#requirements))

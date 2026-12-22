@@ -6,7 +6,10 @@
 <a href="lib/beta.md#module_beta..createAll">~createAll(starts)</a> ⇒ <code><a href="lib/alpha.md#module_alpha..Counter">Array.&lt;Counter&gt;</a></code>
 <a href="lib/delta.md#module_delta--Timer+start">.start(now)</a>
 <a href="lib/delta.md#module_delta--Timer+stop">.stop(now)</a> ⇒ <code>number</code>
+<a href="lib/epsilon.md#makeBox">makeBox()</a> ⇒ <code><a href="lib/epsilon.md#Box">Box</a></code>
+<a href="lib/epsilon.md#Box+area">.area()</a> ⇒ <code>number</code>
 <a href="lib/gamma.md#module_gamma..Shape+area">.area()</a> ⇒ <code>number</code>
 <a href="lib/gamma.md#module_gamma..tools.move">.move(p)</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Point">Point</a></code>
 <a href="lib/gamma.md#module_gamma..Shape.of">.of()</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Shape">Shape</a></code>
 <del><a href="lib/gamma.md#module_gamma..hello">~hello()</a> ⇒ <code>string</code></del>
+<a href="lib/zeta.md#module_zeta..zero">~zero()</a> ⇒ <code>number</code>

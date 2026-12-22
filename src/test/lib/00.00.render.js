@@ -38,8 +38,19 @@ const TEMPLATEDIR = path.resolve( __dirname, "../templates" );
 const SOURCES     = [
   { file: "alpha.js", href: "lib/alpha.md" },
   { file: "beta.js",  href: "lib/beta.md"  },
-  { file: "delta.js", href: "lib/delta.md" },
-  { file: "gamma.js", href: "lib/gamma.md" }
+  { file: "delta.js",   href: "lib/delta.md"   },
+  { file: "epsilon.js", href: "lib/epsilon.md" },
+  { file: "gamma.js",   href: "lib/gamma.md"   },
+  { file: "zeta.js",    href: "lib/zeta.md"    }
+];
+
+/**
+ *  An example source without modules: global symbols only (#168).
+ *
+ *  @type {Array<{ file: string, href: string }>}
+ */
+const GLOBALS     = [
+  { file: "epsilon.js", href: "lib/epsilon.md" }
 ];
 
 /**
@@ -63,11 +74,13 @@ const SIGLINKHTML = "{{#functions}}{{>api-sig-link-html}}\n{{/functions}}";
  *  grunt-jsdoc2md does: one call per source file, meta.href set to the
  *  rendered Markdown file, all data merged into one array.
  *
+ *  @param  {Array<{ file: string, href: string }>} sources the example
+ *          sources, default SOURCES
  *  @returns {Promise<Array<Object>>} the merged template data
  */
-async function collectData() {
+async function collectData( sources = SOURCES ) {
   const data = [ ];
-  for ( const source of SOURCES ) {
+  for ( const source of sources ) {
         const elements = await jsdoc2md.getTemplateData({ files: path.join( TEMPLATEDIR, source.file ) });
         for ( const element of elements ) {
               if ( element.meta ) { element.meta.href = source.href; }
@@ -159,6 +172,36 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
     // partial 'api-sig-link-html'
     it( "Partial 'api-sig-link-html' per function should match 'api-sig-link-html.md.txt'", async () => {
       expect( await renderIndex( render, plugin, data, { }, SIGLINKHTML )).to.be( expected( "api-sig-link-html.md.txt" ));
+    });
+
+    // without modules, the index has no section 'Modules' (#168)
+    describe( "Without modules", function () {
+
+      let globals;
+
+      before( async () => {
+        globals = await collectData( GLOBALS );
+      });
+
+      it( "Default layout should match 'api.globals.md.txt'", async () => {
+        expect( await renderIndex( render, plugin, globals, { })).to.be( expected( "api.globals.md.txt" ));
+      });
+
+      it( "Module index format 'dl' should match 'api.globals.dl.md.txt'", async () => {
+        expect( await renderIndex( render, plugin, globals, { "api-module-index-format": "dl" }))
+          .to.be( expected( "api.globals.dl.md.txt" ));
+      });
+
+      it( "Module index format 'table' should match 'api.globals.table.md.txt'", async () => {
+        expect( await renderIndex( render, plugin, globals, { "api-module-index-format": "table" }))
+          .to.be( expected( "api.globals.table.md.txt" ));
+      });
+
+      it( "Member index format 'list' should match 'api.globals.list.md.txt'", async () => {
+        expect( await renderIndex( render, plugin, globals, { "member-index-format": "list" }))
+          .to.be( expected( "api.globals.list.md.txt" ));
+      });
+
     });
 
   });

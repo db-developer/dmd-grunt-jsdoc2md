@@ -35,6 +35,94 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
     it( "Function 'linkPages' should exist", () => {
         expect( helpers.linkPages ).to.be.a( "function" );
     });
+
+    it( "Function 'select' should exist", () => {
+        expect( helpers.select ).to.be.a( "function" );
+    });
+  });
+
+  describe( "Testing function 'select' of module 'helpers/helpers' (#168)", () => {
+
+    // the template data is the root; the context is a list of identifiers,
+    // e.g. the template data sorted by the helper 'sort'
+    function optionsFor( hash, dmdOptions ) {
+      const root = [ ];
+      if ( dmdOptions ) { root.options = dmdOptions; }
+      return { hash, data: { root }};
+    }
+    const ELEMENTS = [
+      { id: "module:alpha",       kind: "module"                                         },
+      { id: "Box",                kind: "class",    scope: "global"                      },
+      { id: "makeBox",            kind: "function", scope: "global"                      },
+      { id: "module:alpha~greet", kind: "function", scope: "inner"                       },
+      { id: "module:zeta",        kind: "module",   ignore: true                         },
+      { id: "privateBox",         kind: "function", scope: "global", access: "private"   },
+      { id: "external:Plain",     kind: "external", scope: "global"                      },
+      { id: "external:Told",      kind: "external", scope: "global", description: "Told" }
+    ];
+    const ids = ( elements ) => elements.map(( element ) => element.id );
+
+    it( "Should return the identifiers that match every property of the hash", () => {
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ kind: "function", scope: "global" }))))
+          .to.eql([ "makeBox" ]);
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ kind: "module" })))).to.eql([ "module:alpha" ]);
+    });
+
+    it( "Should return all visible identifiers, in the order of the context, for an empty hash", () => {
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ }))))
+          .to.eql([ "module:alpha", "Box", "makeBox", "module:alpha~greet", "external:Told" ]);
+    });
+
+    it( "Should skip ignored identifiers, and private ones unless option 'private' is set", () => {
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ scope: "global", kind: "function" }, { private: true }))))
+          .to.eql([ "makeBox", "privateBox" ]);
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ ignore: true })))).to.eql([ ]);
+    });
+
+    it( "Should skip externals without description, as dmd's 'globals' does", () => {
+        expect( ids( helpers.select( ELEMENTS, optionsFor({ kind: "external" })))).to.eql([ "external:Told" ]);
+    });
+
+    it( "Should return a new array and leave the context unchanged", () => {
+        const context = [ ...ELEMENTS ];
+        const result  = helpers.select( context, optionsFor({ }));
+        expect( result ).not.to.be( context );
+        expect( context ).to.eql( ELEMENTS );
+    });
+
+    it( "Should skip private identifiers if the template data are missing", () => {
+        [ null, undefined, { }].forEach(( root ) => {
+              const result = helpers.select( ELEMENTS, { hash: { kind: "function" }, data: { root }});
+              expect( ids( result )).to.eql([ "makeBox", "module:alpha~greet" ]);
+        });
+    });
+
+    it( "Should throw a TypeError if the context is null, undefined or not an array", () => {
+        [[ null, "null" ], [ undefined, "undefined" ], [ { }, "object" ], [ "Box", "string" ]].forEach(([ context, type ]) => {
+              expect(() => helpers.select( context, optionsFor({ }))).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( `select: context must be an array, got ${ type }` );
+              });
+        });
+    });
+
+    it( "Should throw a TypeError if options or options.data is null or undefined", () => {
+        [ null, undefined, { hash: { }}, { hash: { }, data: null }].forEach(( options ) => {
+              expect(() => helpers.select( ELEMENTS, options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "select: options.data is missing" );
+              });
+        });
+    });
+
+    it( "Should throw a TypeError if options.hash is null or undefined", () => {
+        [ null, undefined ].forEach(( hash ) => {
+              expect(() => helpers.select( ELEMENTS, { hash, data: { root: [ ] }})).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "select: options.hash is missing" );
+              });
+        });
+    });
   });
 
   describe( "Testing function 'linkPages' of module 'helpers/helpers' (#166)", () => {
