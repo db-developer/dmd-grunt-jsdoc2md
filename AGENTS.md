@@ -63,7 +63,8 @@ Node.js 24 or later is required.
 - `npx grunt coverage`: the same chain without `check_outdated` and without
   `copy:test`. The thresholds apply per file.
 - `npx grunt build`: ESLint, cleans `build/`, `mkdir`, copies, `jsonfile`
-  writes `build/package.json`, then Rollup.
+  writes `build/package.json`, then `call_rollup:build` runs Rollup with
+  `.config/rollup/rollup.config.js`.
 - `npx grunt dist`: `clean:dist` removes `dist/*.tgz`, then `call_npm:pack`
   runs `npm pack ./build --pack-destination ./dist`. Run `build` first: it
   creates `dist/`, which `npm pack` does not create.

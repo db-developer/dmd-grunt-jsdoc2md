@@ -42,7 +42,7 @@ module.exports = function( grunt ) {
                                          strings.MKDIR,       `${ strings.COPY  }:build`,
                                          strings.JSONFILE,    strings.BUILDRO ]);
 
-  grunt.registerTask( strings.BUILDRO, [ strings.ROLLUP  ]);
+  grunt.registerTask( strings.BUILDRO, [ `${ strings.CALL_ROLLUP }:${ strings.BUILD }` ]);
 
   // run coverage: lint and tests with coverage
   grunt.registerTask( strings.COVERAGE, [ strings.ESLINT,     strings.CLEAN, strings.MKDIR,
