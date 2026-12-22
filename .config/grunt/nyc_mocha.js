@@ -11,11 +11,10 @@
 // Note: This is used for running tests only!
 module.exports = function ( grunt, options ) {
   const { DMD, PACKAGE, TEST } = options.STRINGS;
-  // posix separators: the test directories are globbed
-  const testdir                = options.TESTDIR.replace( /\\/g, "/" );
-  const pkgtestdir             = options.PKGTESTDIR.replace( /\\/g, "/" );
-  const dmdtestdir             = options.DMDTESTDIR.replace( /\\/g, "/" );
-  const tmpdir                 = options.TMPDIR.replace( /\\/g, "/" );
+  const testdir                = options.TESTDIR;
+  const pkgtestdir             = options.PKGTESTDIR;
+  const dmdtestdir             = options.DMDTESTDIR;
+  const tmpdir                 = options.TMPDIR;
 
   return {
     [ TEST ]: {
