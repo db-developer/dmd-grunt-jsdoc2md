@@ -56,7 +56,9 @@ lines, statements, functions and branches, per file.
 ### [rollup.js](https://rollupjs.org/)
 
 Bundles the entry module `src/lib/index.js` into `build/lib/index.js`
-(CommonJS).
+(CommonJS). The Grunt task `call_rollup` of
+[grunt-call-rollup](https://github.com/db-developer/grunt-call-rollup)
+runs it with `.config/rollup/rollup.config.js`.
 
 ### [@rollup/plugin-commonjs](https://github.com/rollup/plugins/tree/master/packages/commonjs)
 
