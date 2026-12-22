@@ -1,11 +1,11 @@
-{{! usage: api-link to="namepath" href="page" html=true/false~}}
+{{! usage: api-link to="namepath" [href="page"] html=true/false; without href, indexLinks puts the page of the target in front (#191)~}}
 
 {{~#if html~}}
 <code>
 
 {{~#link to~}}
 {{#if url~}}
-<a href="{{{../href}}}{{{url}}}">{{name}}</a>
+<a href="{{#if ../href}}{{{../href}}}{{{url}}}{{else}}{{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}{{/if}}">{{name}}</a>
 {{~else~}}
 {{name~}}
 {{/if~}}
@@ -16,7 +16,7 @@
 
 {{#link to~}}
 {{#if url~}}
-[<code>{{escape name}}</code>]({{{../href}}}{{{url}}})
+[<code>{{escape name}}</code>]({{#if ../href}}{{{../href}}}{{{url}}}{{else}}{{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}{{/if}})
 {{~else~}}
 <code>{{escape name~}}</code>
 {{~/if~}}

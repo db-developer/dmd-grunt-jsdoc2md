@@ -40,6 +40,7 @@ const SOURCES     = [
   { file: "beta.js",  href: "lib/beta.md"  },
   { file: "delta.js",   href: "lib/delta.md"   },
   { file: "epsilon.js", href: "lib/epsilon.md" },
+  { file: "eta.js",     href: "lib/eta.md"     },
   { file: "gamma.js",   href: "lib/gamma.md"   },
   { file: "zeta.js",    href: "lib/zeta.md"    }
 ];
@@ -68,6 +69,44 @@ const MEMBERINDEX = "{{#modules}}{{>api-member-index}}{{/modules}}";
  *  @type {string}
  */
 const SIGLINKHTML = "{{#functions}}{{>api-sig-link-html}}\n{{/functions}}";
+
+/**
+ *  README example of the helper 'indexLinks' (#191): the inline links of
+ *  a module description, with the page in front of each anchor.
+ *
+ *  @type {string}
+ */
+const INDEXLINKS  = "{{#module name=\"eta\"}}" +
+                    "{{#indexLinks (inlineLinks description)}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}" +
+                    "{{/module}}";
+
+/**
+ *  README example of the helper 'indexLinks' (#191): the url of dmd's
+ *  'link' block, with the page in front of the anchor.
+ *
+ *  @type {string}
+ */
+const INDEXURL    = "{{#link \"module:delta--Timer\"}}" +
+                    "[{{name}}]({{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}})" +
+                    "{{/link}}";
+
+/**
+ *  README example of the helper 'indexLinks' (#191): without the
+ *  {{else}} block, the helper throws.
+ *
+ *  @type {string}
+ */
+const INDEXNOELSE = "{{#module name=\"eta\"}}" +
+                    "{{#indexLinks (inlineLinks description)}}{{{this}}}{{/indexLinks}}" +
+                    "{{/module}}";
+
+/**
+ *  The address of the README section of the helper 'indexLinks', as its
+ *  error messages give it.
+ *
+ *  @type {string}
+ */
+const README      = "https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks";
 
 /**
  *  Collects the template data of the example sources the way
@@ -220,6 +259,85 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
         })
         .then(( output ) => {
           expect( output ).to.be( "<code><a href=\"lib/alpha.md#module_alpha\">alpha</a></code>" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    // without 'href', 'api-link' takes the page from 'indexLinks' (#191)
+    it( "Partial 'api-link' without 'href' should put the page of the target in front of the anchor", ( done ) => {
+      const link = "{{>api-link to=\"module:delta--Timer\"}}";
+      const html = "{{>api-link to=\"Box#area\" html=true}}";
+      renderIndex( render, plugin, data, { }, link )
+        .then(( output ) => {
+          expect( output ).to.be( "[<code>Timer</code>](lib/delta.md#exp_module_delta--Timer)" );
+          return renderIndex( render, plugin, data, { }, html );
+        })
+        .then(( output ) => {
+          expect( output ).to.be( "<code><a href=\"lib/epsilon.md#Box+area\">area</a></code>" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    it( "Partial 'api-link' should render types that name no identifier as code", ( done ) => {
+      renderIndex( render, plugin, data, { }, "{{>api-link to=\"string\"}} {{>api-link to=\"module:gone\"}}" )
+        .then(( output ) => {
+          expect( output ).to.be( "<code>string</code> <code>module:gone</code>" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    // the examples of the README section "the helper indexLinks" (#191)
+    it( "README example: 'indexLinks' should put the page in front of the inline links of a description", ( done ) => {
+      renderIndex( render, plugin, data, { }, INDEXLINKS )
+        .then(( output ) => {
+          // jsdoc keeps the leading space of the continued lines
+          expect( output ).to.be( "Uses [Timer](lib/delta.md#exp_module_delta--Timer), its method\n" +
+                                  " [start](lib/delta.md#module_delta--Timer+start), the constructor\n" +
+                                  " [Counter](lib/alpha.md#new_module_alpha..Counter_new) and the global " +
+                                  "[area](lib/epsilon.md#Box+area)." );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    it( "README example: 'indexLinks' should put the page in front of the url of dmd's link block", ( done ) => {
+      renderIndex( render, plugin, data, { }, INDEXURL )
+        .then(( output ) => {
+          expect( output ).to.be( "[Timer](lib/delta.md#exp_module_delta--Timer)" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    it( "README example: 'indexLinks' without {{else}} block should throw", ( done ) => {
+      renderIndex( render, plugin, data, { }, INDEXNOELSE )
+        .then(() => { done( new Error( "the render did not throw" )); })
+        .catch(( error ) => {
+          expect( error.message ).to.be( `indexLinks: the {{else}} block must render {{anchorName}}, see ${ README }` );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    it( "'indexLinks' in a subexpression should throw", ( done ) => {
+      renderIndex( render, plugin, data, { }, "{{#module name=\"eta\"}}{{{md (indexLinks description)}}}{{/module}}" )
+        .then(() => { done( new Error( "the render did not throw" )); })
+        .catch(( error ) => {
+          expect( error.message ).to.be( `indexLinks must be used as block helper, see ${ README }` );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
+    });
+
+    // the dmd option 'private' reaches the helpers through the template
+    // data (root.options); the index then lists private identifiers too
+    it( "Default layout with option 'private' should match 'api.private.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { private: true })
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api.private.md.txt" ));
           done();
         })
         .catch(( error ) => { done( error ); });

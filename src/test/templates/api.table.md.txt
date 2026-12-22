@@ -25,6 +25,13 @@
 </td>
     </tr>
 <tr>
+    <td><a href="lib/eta.md#module_eta">eta</a></td>
+    <td><p>Uses <a href="lib/delta.md#exp_module_delta--Timer">Timer</a>, its method
+ <a href="lib/delta.md#module_delta--Timer+start">start</a>, the constructor
+ <a href="lib/alpha.md#new_module_alpha..Counter_new">Counter</a> and the global <a href="lib/epsilon.md#Box+area">area</a>.</p>
+</td>
+    </tr>
+<tr>
     <td><a href="lib/gamma.md#module_gamma">gamma</a></td>
     <td><p>Example module with a typedef, an enum, a namespace, a deprecated
  function and a class with abstract, static and event members. See

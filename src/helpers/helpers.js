@@ -23,6 +23,14 @@
 "use strict";
 
 /**
+ *  The README section of the helper `indexLinks`, named by its error
+ *  messages (#191).
+ *
+ *  @constant {string}
+ */
+const INDEXLINKS_README = "https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks";
+
+/**
  *  Compares two values for strict equality.
  *
  *  This helper is intended for use in Handlebars templates during the
@@ -65,6 +73,9 @@ module.exports.equals = function equals ( context1, context2, options ) {
  *    is not a string, names no identifier of the template data, or neither
  *    the identifier nor its parent has `meta.href`.
  *  @throws {TypeError} If `options` or `options.data` is missing.
+ *  @deprecated Use the block helper `indexLinks` on the `url` of dmd's
+ *    `link` block, which takes the lookup from dmd instead of repeating it
+ *    (#191); `typeHref` will be removed in 4.0.0 at the earliest.
  */
 module.exports.typeHref = function typeHref( type, options ) {
   if ( ! options || ! options.data ) {
@@ -108,6 +119,9 @@ module.exports.typeHref = function typeHref( type, options ) {
  *    that names an identifier with a page; `text` itself if it is not a
  *    string (a module without description).
  *  @throws {TypeError} If `options` or `options.data` is missing.
+ *  @deprecated Use the block helper `indexLinks`, which takes the anchors
+ *    from dmd instead of repeating its rules (#191); `linkPages` will be
+ *    removed in 4.0.0 at the earliest.
  */
 module.exports.linkPages = function linkPages( text, options ) {
   if ( ! options || ! options.data ) {
@@ -122,6 +136,81 @@ module.exports.linkPages = function linkPages( text, options ) {
     const page   = target ? pageOf( target, root ) : "";
     return page ? `](${ page }#${ anchor })` : link;
   });
+}
+
+/**
+ *  Puts the page of the target in front of anchor links, for links in the
+ *  API index (#191).
+ *
+ *  dmd links an identifier to its anchor only (`#anchor`), which does not
+ *  exist in the API index. This block helper puts the page of the
+ *  identifier in front of the anchor, in two inputs:
+ *
+ *  - a Markdown text, as dmd's `inlineLinks` returns it: every link
+ *    `[caption](#anchor)` gets the page:
+ *    `{{#indexLinks (inlineLinks description)}}{{{md this}}}{{else}}{{anchorName}}{{/indexLinks}}`
+ *  - a bare `url`, as dmd's `link` block gives it:
+ *    `{{#link to}}[{{name}}]({{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}){{/link}}`
+ *
+ *  The anchors come from dmd: the helper renders the `{{else}}` block,
+ *  which must be `{{anchorName}}`, for every identifier of the template
+ *  data, and matches the anchor of the link against them. Identifiers
+ *  without `id` are skipped, as dmd's `anchorName` needs one, and so are
+ *  inherited identifiers, which have the anchor of their original. Which
+ *  identifiers are linked at all is decided by dmd as well. The page is
+ *  `meta.href` of the identifier, or of its parent if it has no `meta` (a
+ *  class constructor). Other links stay unchanged. The main block is
+ *  rendered with the result.
+ *
+ *  @function indexLinks
+ *  @memberof module:dmd-grunt-jsdoc2md/helpers/helpers
+ *  @param {string} text - A Markdown text, as dmd's `inlineLinks` returns
+ *    it, or a `url` of dmd's `link` block.
+ *  @param {Object} options - Handlebars options object.
+ *  @param {Object} options.data - Handlebars data; `root` holds the template data.
+ *  @param {Function} options.fn - The main block, rendered with the result.
+ *  @param {Function} options.inverse - The `{{else}}` block, rendered with
+ *    an identifier; it must render its anchor (`{{anchorName}}`).
+ *  @returns {string} The main block, rendered with the text with the page in
+ *    front of every anchor link that names an identifier with a page; with
+ *    `text` itself if it is not a string (a module without description).
+ *  @throws {TypeError} If `options` or `options.data` is missing, if the
+ *    helper is not used as block helper (in a subexpression), or if the
+ *    `{{else}}` block renders no anchor.
+ */
+module.exports.indexLinks = function indexLinks( text, options ) {
+  if ( ! options || ! options.data ) {
+       throw new TypeError( "indexLinks: options.data is missing" );
+  }
+  if ( typeof options.fn !== "function" || typeof options.inverse !== "function" ) {
+       throw new TypeError( `indexLinks must be used as block helper, see ${ INDEXLINKS_README }` );
+  }
+  const root        = templateData( options );
+  const identifiers = root.filter(( element ) => element.id && ! element.inherited );
+  const anchorOf    = ( element ) => {
+          const anchor = options.inverse( element, { data: options.data });
+          return anchor === undefined || anchor === null ? "" : String( anchor ).trim();
+        };
+  // without {{else}} block, Handlebars renders an empty string
+  if ( identifiers.length > 0 && ! anchorOf( identifiers[ 0 ])) {
+       throw new TypeError( `indexLinks: the {{else}} block must render {{anchorName}}, see ${ INDEXLINKS_README }` );
+  }
+  if ( typeof text !== "string" ) { return options.fn( text ); }
+
+  let anchors;
+  const pageFor = ( anchor ) => {
+          // the first identifier with an anchor wins
+          anchors = anchors || new Map( identifiers.map(( element ) => [ anchorOf( element ), element ]).reverse());
+          const target = anchors.get( anchor );
+          return target ? pageOf( target, root ) : "";
+        };
+  const bare    = text.match( /^#(\S+)$/ );
+  const linked  = bare ? pageFor( bare[ 1 ]) + text
+                       : text.replace( /\]\(#([^)\s]+)\)/g, ( link, anchor ) => {
+                           const page = pageFor( anchor );
+                           return page ? `](${ page }#${ anchor })` : link;
+                         });
+  return options.fn( linked );
 }
 
 /**

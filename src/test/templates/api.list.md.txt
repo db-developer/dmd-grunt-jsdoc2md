@@ -18,6 +18,8 @@
     * [Timer](lib/delta.md#exp_module_delta--Timer) ⏏
         * [timer.start(now)](lib/delta.md#module_delta--Timer+start)
         * [timer.stop(now)](lib/delta.md#module_delta--Timer+stop) ⇒ <code>number</code>
+* [eta](lib/eta.md#module_eta)
+    * [~startTimer(now)](lib/eta.md#module_eta..startTimer) ⇒ [<code>Timer</code>](lib/delta.md#exp_module_delta--Timer)
 * [gamma](lib/gamma.md#module_gamma)
     * [~Shape](lib/gamma.md#module_gamma..Shape)
         * [shape.area()](lib/gamma.md#module_gamma..Shape+area) ⇒ <code>number</code>

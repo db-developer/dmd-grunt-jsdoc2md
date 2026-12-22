@@ -8,6 +8,7 @@
 <a href="lib/delta.md#module_delta--Timer+stop">.stop(now)</a> ⇒ <code>number</code>
 <a href="lib/epsilon.md#makeBox">makeBox()</a> ⇒ <code><a href="lib/epsilon.md#Box">Box</a></code>
 <a href="lib/epsilon.md#Box+area">.area()</a> ⇒ <code>number</code>
+<a href="lib/eta.md#module_eta..startTimer">~startTimer(now)</a> ⇒ <code><a href="lib/delta.md#exp_module_delta--Timer">Timer</a></code>
 <a href="lib/gamma.md#module_gamma..Shape+area">.area()</a> ⇒ <code>number</code>
 <a href="lib/gamma.md#module_gamma..tools.move">.move(p)</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Point">Point</a></code>
 <a href="lib/gamma.md#module_gamma..Shape.of">.of()</a> ⇒ <code><a href="lib/gamma.md#module_gamma..Shape">Shape</a></code>
