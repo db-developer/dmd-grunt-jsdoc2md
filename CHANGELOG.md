@@ -55,6 +55,12 @@ This file records every change that affects users of the package, including chan
 - `AI.md` follows the current template: it lists GitHub Copilot and Ollama
   among the AI tools and plugins used (#151)
 
+### Removed
+
+- The parameter `caption` of the partial `api-link`, which its usage
+  comment named but which never had an effect; the output is unchanged
+  (#172)
+
 ### Fixed
 
 - Inline links (`{@link}`) in the module descriptions of the `dl` and

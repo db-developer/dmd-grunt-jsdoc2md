@@ -1,13 +1,13 @@
-{{! usage: api-link to="namepath" href="page" html=true/false caption="optional caption"~}}
+{{! usage: api-link to="namepath" href="page" html=true/false~}}
 
 {{~#if html~}}
 <code>
 
 {{~#link to~}}
 {{#if url~}}
-<a href="{{{../href}}}{{{url}}}">{{#if ../../caption}}{{../../../caption}}{{else}}{{name}}{{/if}}</a>
+<a href="{{{../href}}}{{{url}}}">{{name}}</a>
 {{~else~}}
-{{#if ../../caption}}{{../../../caption}}{{else}}{{name}}{{/if~}}
+{{name~}}
 {{/if~}}
 {{/link~}}
 
@@ -16,9 +16,9 @@
 
 {{#link to~}}
 {{#if url~}}
-[<code>{{#if ../../caption}}{{escape ../../../caption}}{{else}}{{escape name}}{{/if}}</code>]({{{../href}}}{{{url}}})
+[<code>{{escape name}}</code>]({{{../href}}}{{{url}}})
 {{~else~}}
-<code>{{#if ../../caption}}{{escape ../../../caption}}{{else}}{{escape name}}{{/if~}}</code>
+<code>{{escape name~}}</code>
 {{~/if~}}
 {{/link~}}
 
