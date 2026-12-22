@@ -174,6 +174,15 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
       expect( await renderIndex( render, plugin, data, { }, SIGLINKHTML )).to.be( expected( "api-sig-link-html.md.txt" ));
     });
 
+    // 'api-link' has no parameter 'caption'; it renders the name of the
+    // target, whatever a user template passes (#172)
+    it( "Partial 'api-link' should render the name of the target, also if 'caption' is passed", async () => {
+      const link = "{{>api-link to=\"module:alpha\" href=\"lib/alpha.md\" caption=\"CAP\"}}";
+      const html = "{{>api-link to=\"module:alpha\" href=\"lib/alpha.md\" html=true caption=\"CAP\"}}";
+      expect( await renderIndex( render, plugin, data, { }, link )).to.be( "[<code>alpha</code>](lib/alpha.md#module_alpha)" );
+      expect( await renderIndex( render, plugin, data, { }, html )).to.be( "<code><a href=\"lib/alpha.md#module_alpha\">alpha</a></code>" );
+    });
+
     // without modules, the index has no section 'Modules' (#168)
     describe( "Without modules", function () {
 
