@@ -5,7 +5,7 @@
 {{/if~}}
 {{#if ( equal kind "module" )~}}
 <dt>{{>api-sig-link-html}}</dt>
-<dd>{{{md (inlineLinks description)}}}</dd>
+<dd>{{{md (linkPages (inlineLinks description))}}}</dd>
 {{/if~}}
 {{#if @last~}}</dl>
 

@@ -76,15 +76,104 @@ module.exports.typeHref = function typeHref( type, options ) {
   // angle brackets, as in dmd's _link
   const inner    = type.match( /.*?<(.*?)>/ );
   const namepath = inner ? inner[ 1 ] : type;
-  const root     = Array.isArray( options.data.root ) ? options.data.root : [ ];
-  const all      = !!( root.options && root.options.private );
-  const visible  = root.filter(( element ) => ! element.ignore && ( all || element.access !== "private" ));
+  const root     = templateData( options );
+  const visible  = visibleIdentifiers( root );
   const target   = visible.find(( element ) => element.id       === namepath ) ||
                    visible.find(( element ) => element.longname === namepath );
   if ( ! target ) { return ""; }
+  return pageOf( target, root );
+}
 
+/**
+ *  Puts the page of the target in front of every anchor link of a
+ *  Markdown text, for inline links in the API index (#166).
+ *
+ *  dmd's `inlineLinks` helper turns `{@link <namepath>}` into a Markdown
+ *  link to the anchor of its identifier only (`[name](#anchor)`), which
+ *  does not exist in the API index. Use it on the result of `inlineLinks`:
+ *  `{{{md (linkPages (inlineLinks description))}}}`. The anchor is matched
+ *  against the anchors dmd's `anchorName` helper gives the identifiers of
+ *  the template data, without ignored identifiers and, unless the dmd
+ *  option `private` is set, without private ones; inherited identifiers
+ *  have the anchor of their original and are skipped. The page is
+ *  `meta.href` of the identifier, or of its parent if it has no `meta` (a
+ *  class constructor). Other links stay unchanged.
+ *
+ *  @function linkPages
+ *  @memberof module:dmd-grunt-jsdoc2md/helpers/helpers
+ *  @param {string} text - Markdown text, as dmd's `inlineLinks` returns it.
+ *  @param {Object} options - Handlebars options object.
+ *  @param {Object} options.data - Handlebars data; `root` holds the template data.
+ *  @returns {string} The text with the page in front of every anchor link
+ *    that names an identifier with a page; `text` itself if it is not a
+ *    string (a module without description).
+ *  @throws {TypeError} If `options` or `options.data` is missing.
+ */
+module.exports.linkPages = function linkPages( text, options ) {
+  if ( ! options || ! options.data ) {
+       throw new TypeError( "linkPages: options.data is missing" );
+  }
+  if ( typeof text !== "string" ) { return text; }
+
+  const root    = templateData( options );
+  const visible = visibleIdentifiers( root ).filter(( element ) => element.id && ! element.inherited );
+  return text.replace( /\]\(#([^)\s]+)\)/g, ( link, anchor ) => {
+    const target = visible.find(( element ) => anchorName( element ) === anchor );
+    const page   = target ? pageOf( target, root ) : "";
+    return page ? `](${ page }#${ anchor })` : link;
+  });
+}
+
+/**
+ *  Returns the template data of a helper call.
+ *
+ *  @param  {Object} options Handlebars options object with `data`
+ *  @returns {Array<Object>} `options.data.root`, or an empty array if it
+ *    is not an array
+ */
+function templateData( options ) {
+  return Array.isArray( options.data.root ) ? options.data.root : [ ];
+}
+
+/**
+ *  Returns the identifiers dmd links to: without ignored identifiers and,
+ *  unless the dmd option `private` is set, without private ones.
+ *
+ *  @param  {Array<Object>} root the template data
+ *  @returns {Array<Object>} the visible identifiers
+ */
+function visibleIdentifiers( root ) {
+  const all = !!( root.options && root.options.private );
+  return root.filter(( element ) => ! element.ignore && ( all || element.access !== "private" ));
+}
+
+/**
+ *  Returns the page of an identifier: `meta.href` of the identifier, or of
+ *  its parent if it has no `meta` (a class constructor).
+ *
+ *  @param  {Object}        target the identifier
+ *  @param  {Array<Object>} root   the template data
+ *  @returns {string} the page; an empty string if neither has `meta.href`
+ */
+function pageOf( target, root ) {
   const owner = target.meta ? target : root.find(( element ) => element.id === target.memberof );
   return ( owner && owner.meta && owner.meta.href ) || "";
+}
+
+/**
+ *  Returns the anchor of an identifier as dmd's `anchorName` helper builds
+ *  it for identifiers that are not inherited.
+ *
+ *  @param  {Object} element the identifier, with `id`
+ *  @returns {string} the anchor, without `#`
+ */
+function anchorName( element ) {
+  return ( element.isExported ? "exp_" : "" ) +
+         ( element.kind === "constructor" ? "new_" : "" ) +
+         element.id.replace( /:/g,     "_"    )
+                   .replace( /~/g,     ".."   )
+                   .replace( /\(\)/g,  "_new" )
+                   .replace( /#/g,     "+"    );
 }
 
 /**

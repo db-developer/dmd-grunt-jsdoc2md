@@ -26,8 +26,8 @@ It does not parse source code, collect JSDoc data or write files itself.
     returns the dmd template configuration: the globs of the partials
     (`partial`) and helpers (`helper`), built from its own directory
     (`__dirname`).
-  - `src/helpers/helpers.js`: the Handlebars helpers `equals`, `sort` and
-    `typeHref`.
+  - `src/helpers/helpers.js`: the Handlebars helpers `equals`, `sort`,
+    `typeHref` and `linkPages`.
   - `src/partials/`: the Handlebars partials (`api.hbs` and the partials
     of the module index, member index and signatures).
 - Tests live in `src/test/lib/`. The tests of the packed package live in

@@ -13,7 +13,7 @@
 {{#if ( equal kind "module" )~}}
     <tr>
     <td>{{>api-sig-link-html}}</td>
-    <td>{{{md (inlineLinks description)}}}</td>
+    <td>{{{md (linkPages (inlineLinks description))}}}</td>
     </tr>
 {{/if~}}
 {{#if @last~}}

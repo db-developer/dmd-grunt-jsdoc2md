@@ -13,7 +13,9 @@
  */
 /**
  *  Example module with a typedef, an enum, a namespace, a deprecated
- *  function and a class with abstract, static and event members.
+ *  function and a class with abstract, static and event members. See
+ *  {@link module:alpha~greet}, {@link module:beta} and
+ *  {@link https://jsdoc.app JSDoc}.
  *
  *  @module gamma
  */
