@@ -30,6 +30,39 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.3.0] - \<date\>
+
+### Added
+
+- The block helper `indexLinks` puts the page of the target in front of
+  the anchor links that dmd's `inlineLinks` creates and in front of the
+  `url` of dmd's `{{#link}}`; it takes the anchors from dmd's helper
+  `anchorName` (#191)
+
+### Changed
+
+- The partials of the `dl` and `table` layouts and the partial
+  `api-linked-type-list` use `indexLinks` instead of `linkPages` and
+  `typeHref`; the parameter `href` of the partial `api-link` is optional
+  (#191)
+
+### Deprecated
+
+- The helpers `linkPages` and `typeHref`: use the block helper
+  `indexLinks`; both will be removed in 4.0.0 at the earliest (#191)
+
+### Removed
+
+- No removals yet
+
+### Fixed
+
+- No fixes yet
+
+### Security
+
+- No security fixes yet
+
 ## [3.2.0] - 2026-12-22
 
 ### Added

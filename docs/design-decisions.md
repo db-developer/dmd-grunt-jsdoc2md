@@ -236,11 +236,13 @@ Details: [docs/grunt.md](grunt.md#deviations).
 ### The partials use internals of dmd
 
 **Context:** The partials call helpers and partials of dmd, e.g. the
-helpers `sig`, `anchorName`, `link`, `setLevel`, `indexChildren` and
-`parentObject` and the partials `heading-indent` and `index-indent`.
-dmd does not document them as an interface for plugins; a minor or patch
-release of dmd may change them. The peer dependency `^7.1.1` promises
-every dmd 7.x nevertheless.
+helpers `sig`, `anchorName`, `link`, `inlineLinks`, `md`, `setLevel`,
+`indexChildren` and `parentObject` and the partials `heading-indent` and
+`index-indent`. The helpers of this package read the dmd options from
+the template data (`options.data.root.options`), where dmd puts them for
+all helpers. dmd does not document any of this as an interface for
+plugins; a minor or patch release of dmd may change it. The peer
+dependency `^7.1.1` promises every dmd 7.x nevertheless.
 
 **Decision:** The dependency on these internals is a deliberate risk.
 The peer dependency range stays `^7.1.1`. The render tests run with the
@@ -259,6 +261,44 @@ whether a new dmd breaks the index.
 version. If one of them fails, the partials are fixed or the peer
 dependency range is changed (a major change, see the README, section
 "versioning").
+
+### Helpers take dmd's rules from dmd, not from copies
+
+**Context:** The API index needs the page of an identifier in front of
+the anchor dmd links it with. To find the identifier of an anchor, a
+helper needs the anchor of every identifier. dmd builds anchors with its
+helper `anchorName`, but exports only `index.js`, so a helper of this
+package cannot require it. The helpers `linkPages` (#166) and `typeHref`
+(#92) therefore repeated dmd's anchor rules and its lookup of a
+namepath.
+
+**Decision:** The block helper `indexLinks` (#191) renders its `{{else}}`
+block, which must be `{{anchorName}}`, for every identifier of the
+template data, and so gets each anchor from the dmd that renders. The
+lookup of a namepath stays with dmd's `inlineLinks` and `link`;
+`indexLinks` only puts the page in front of the anchors they give. The
+partials use it in this form:
+
+```handlebars
+{{#indexLinks (inlineLinks description)}}{{{md this}}}{{else}}{{anchorName}}{{/indexLinks}}
+```
+
+Without the `{{else}}` block or in a subexpression, it throws an error
+that refers to its README section. `linkPages` and `typeHref` are
+deprecated.
+
+**Reason:** A copy of a dmd rule can drift apart from dmd without any
+test failing, as the unit tests follow the copy. Rendered by dmd, the
+anchor is the one dmd gives, with the installed dmd and with the minimum
+version in `test_dmd` alike. A review of all helpers dmd registers found
+none that puts a page in front of a link.
+
+**Consequences:** The template syntax is unusual: the `{{else}}` block
+is no alternative output but the way the helper asks dmd for an anchor,
+and `md` moves into the main block, as a block helper cannot be part of
+a subexpression. The `{{else}}` block is rendered up to once per
+identifier and call. Do not turn `indexLinks` back into a subexpression
+helper with its own anchor rules.
 
 <!-- addendum end -->
 
