@@ -1,5 +1,5 @@
 /**
- *  © 2021, db-developer.
+ *  © 2020 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "check_outdated": fails when a

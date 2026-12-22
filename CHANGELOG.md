@@ -79,6 +79,9 @@ This file records every change that affects users of the package, including chan
   `# API Index` instead of the closed `# API Index #`, every section
   heading has a blank line before it, and the index ends with a single
   newline. The list, emphasis and HTML format of dmd is unchanged (#174)
+- The file headers of `Gruntfile.js` and the files in `.config/` take the
+  copyright years from `LICENSE` (`2020 - 2026`), as #81 said of all file
+  headers (#178)
 
 ## [3.1.1] - 2026-12-16
 

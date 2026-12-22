@@ -1,5 +1,5 @@
 /**
- *  © 2019, db-developer.
+ *  © 2020 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Gruntfile: directories passed to the task configurations in

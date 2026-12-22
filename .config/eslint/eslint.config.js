@@ -1,5 +1,5 @@
 /**
- *  © 2026, db-developer.
+ *  © 2020 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  ESLint flat config of the whole code base: every file is CommonJS;
