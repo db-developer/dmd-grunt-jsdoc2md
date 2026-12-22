@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Classes
 
 <table>
@@ -66,4 +67,3 @@
     </tr>
 </tbody>
 </table>
-

@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Classes
 
 * [Box](lib/epsilon.md#Box)
@@ -16,4 +17,3 @@
 ## Typedefs
 
 * [Size](lib/epsilon.md#Size) : <code>Object</code>
-

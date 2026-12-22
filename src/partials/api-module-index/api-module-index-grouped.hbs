@@ -1,9 +1,8 @@
 {{#each (select this kind="module")~}}
-{{#if @first~}}{{>heading-indent}}Modules
+{{#if @first}}
+
+{{>heading-indent}}Modules
 
 {{/if~}}
 {{#if (optionEquals "member-index-format" "list")~}}{{>api-member-index-list~}}{{else~}}{{>api-member-index-grouped~}}{{/if~}}
-{{#if @last}}
-
-{{/if~}}
 {{/each}}

@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Modules
 
 * [alpha](lib/alpha.md#module_alpha)
@@ -47,4 +48,3 @@
 ## Typedefs
 
 * [Size](lib/epsilon.md#Size) : <code>Object</code>
-

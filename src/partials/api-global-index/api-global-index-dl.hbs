@@ -1,11 +1,12 @@
 {{#each (select items scope="global" kind=kind)~}}
-{{#if @first~}}{{>heading-indent}}{{../title}}
+{{#if @first}}
+
+{{>heading-indent}}{{../title}}
 
 <dl>
 {{/if~}}
 <dt>{{>api-sig-link-html}}</dt>
 <dd>{{{md (linkPages (inlineLinks description))}}}</dd>
 {{#if @last~}}</dl>
-
 {{/if~}}
 {{/each~}}
