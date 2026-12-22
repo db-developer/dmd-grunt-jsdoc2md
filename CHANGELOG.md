@@ -30,6 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
+## [3.3.1] - \<date\>
+
+### Fixed
+
+- The doc comment of `src/helpers/helpers.js` describes what the helpers
+  do; it called them stateless utilities without rendering control or
+  dmd logic (#202)
+
 ## [3.3.0] - 2026-12-22
 
 ### Added
