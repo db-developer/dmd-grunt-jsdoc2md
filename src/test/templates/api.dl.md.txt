@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Modules
 
 <dl>
@@ -50,4 +51,3 @@
 <dd><p>A size in pixels.</p>
 </dd>
 </dl>
-

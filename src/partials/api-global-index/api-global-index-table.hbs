@@ -1,5 +1,6 @@
 {{#each (select items scope="global" kind=kind)~}}
-{{#if @first~}}
+{{#if @first}}
+
 {{>heading-indent}}{{../title}}
 
 <table>
@@ -17,6 +18,5 @@
 {{#if @last~}}
   </tbody>
 </table>
-
 {{/if~}}
 {{/each}}

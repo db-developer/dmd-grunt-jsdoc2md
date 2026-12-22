@@ -1,11 +1,12 @@
 {{#each (select this kind="module")~}}
-{{#if @first~}}{{>heading-indent}}Modules
+{{#if @first}}
+
+{{>heading-indent}}Modules
 
 <dl>
 {{/if~}}
 <dt>{{>api-sig-link-html}}</dt>
 <dd>{{{md (linkPages (inlineLinks description))}}}</dd>
 {{#if @last~}}</dl>
-
 {{/if~}}
 {{/each~}}

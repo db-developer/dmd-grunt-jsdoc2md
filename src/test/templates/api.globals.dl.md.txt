@@ -1,4 +1,5 @@
-# API Index #
+# API Index
+
 ## Classes
 
 <dl>
@@ -30,4 +31,3 @@
 <dd><p>A size in pixels.</p>
 </dd>
 </dl>
-

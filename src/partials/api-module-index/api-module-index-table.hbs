@@ -1,5 +1,6 @@
 {{#each (select this kind="module")~}}
-{{#if @first~}}
+{{#if @first}}
+
 {{>heading-indent}}Modules
 
 <table>
@@ -17,6 +18,5 @@
 {{#if @last~}}
   </tbody>
 </table>
-
 {{/if~}}
 {{/each}}

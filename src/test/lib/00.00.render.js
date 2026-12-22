@@ -183,6 +183,12 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
       expect( await renderIndex( render, plugin, data, { }, html )).to.be( "<code><a href=\"lib/alpha.md#module_alpha\">alpha</a></code>" );
     });
 
+    // without identifiers, the index is its heading only, with a single
+    // newline at the end (#174)
+    it( "Without identifiers, the index should be its heading only", async () => {
+      expect( await renderIndex( render, plugin, [ ], { })).to.be( "# API Index\n" );
+    });
+
     // without modules, the index has no section 'Modules' (#168)
     describe( "Without modules", function () {
 

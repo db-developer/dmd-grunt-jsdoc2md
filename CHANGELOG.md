@@ -73,6 +73,10 @@ This file records every change that affects users of the package, including chan
 - The helper `sort` puts elements whose property is `null` or
   `undefined` at the end, in their original order; before, they could
   end up anywhere and leave the other elements unsorted (#170)
+- The structure of the API index is markdownlint-clean: the heading is
+  `# API Index` instead of the closed `# API Index #`, every section
+  heading has a blank line before it, and the index ends with a single
+  newline. The list, emphasis and HTML format of dmd is unchanged (#174)
 
 ## [3.1.1] - 2026-12-16
 
