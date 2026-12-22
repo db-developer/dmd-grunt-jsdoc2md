@@ -39,6 +39,175 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
     it( "Function 'select' should exist", () => {
         expect( helpers.select ).to.be.a( "function" );
     });
+
+    it( "Function 'indexLinks' should exist", () => {
+        expect( helpers.indexLinks ).to.be.a( "function" );
+    });
+  });
+
+  describe( "Testing function 'indexLinks' of module 'helpers/helpers' (#191)", () => {
+
+    const README = "https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks";
+
+    // template data as grunt-jsdoc2md passes it: meta.href per element
+    // with meta; the constructor element of a class has no meta
+    const ELEMENTS = [
+      { id: "module:alpha",               kind: "module",      meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~greet",         kind: "function",    meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~Counter()",     kind: "constructor", memberof: "module:alpha~Counter" },
+      { id: "module:alpha~Counter",       kind: "class",       meta: { href: "lib/alpha.md" }},
+      { id: "module:beta",                kind: "module",      meta: { href: "lib/beta.md"  }},
+      { id: "module:beta~Sub#value",      kind: "member",      meta: { href: "lib/beta.md"  }, inherited: true,
+        inherits: "module:alpha~Counter#value" },
+      { id: "module:beta~orphan()",       kind: "constructor", memberof: "module:beta~gone" },
+      { kind: "member",                                        meta: { href: "lib/beta.md"  }},
+      { id: "module:delta--Timer",        kind: "class",       meta: { href: "lib/delta.md" }, isExported: true }
+    ];
+
+    // stands in for the {{else}} block {{anchorName}}: the anchors dmd
+    // gives these identifiers, as a table, not as a copy of dmd's rules
+    const ANCHORS = {
+      "module:alpha":           "module_alpha",
+      "module:alpha~greet":     "module_alpha..greet",
+      "module:alpha~Counter()": "new_module_alpha..Counter_new",
+      "module:alpha~Counter":   "module_alpha..Counter",
+      "module:beta":            "module_beta",
+      "module:beta~Sub#value":  "module_alpha..Counter+value",
+      "module:beta~orphan()":   "new_module_beta..orphan_new",
+      "module:delta--Timer":    "exp_module_delta--Timer"
+    };
+
+    // Handlebars options of a block helper: fn renders the main block with
+    // the linked text, inverse the {{else}} block with an identifier
+    function optionsFor( elements, inverse ) {
+      const calls = [ ];
+      return {
+        calls,
+        data:    { root: elements === undefined ? [ ...ELEMENTS ] : elements },
+        fn:      ( value ) => value,
+        inverse: inverse || (( element, frame ) => {
+          calls.push({ element, frame });
+          return ANCHORS[ element.id ];
+        })
+      };
+    }
+
+    it( "Should put the page in front of the anchor link of a module member", () => {
+        expect( helpers.indexLinks( "See [greet](#module_alpha..greet).", optionsFor()))
+          .to.be( "See [greet](lib/alpha.md#module_alpha..greet)." );
+    });
+
+    it( "Should put the page in front of every anchor link of the text", () => {
+        expect( helpers.indexLinks( "[greet](#module_alpha..greet) and [beta](#module_beta)", optionsFor()))
+          .to.be( "[greet](lib/alpha.md#module_alpha..greet) and [beta](lib/beta.md#module_beta)" );
+    });
+
+    it( "Should put the page in front of a bare url, as dmd's link block gives it", () => {
+        expect( helpers.indexLinks( "#module_alpha..Counter", optionsFor())).to.be( "lib/alpha.md#module_alpha..Counter" );
+        expect( helpers.indexLinks( "#exp_module_delta--Timer", optionsFor())).to.be( "lib/delta.md#exp_module_delta--Timer" );
+    });
+
+    it( "Should take the page of the parent for the anchor of a constructor", () => {
+        expect( helpers.indexLinks( "[new Counter()](#new_module_alpha..Counter_new)", optionsFor()))
+          .to.be( "[new Counter()](lib/alpha.md#new_module_alpha..Counter_new)" );
+        expect( helpers.indexLinks( "#new_module_alpha..Counter_new", optionsFor()))
+          .to.be( "lib/alpha.md#new_module_alpha..Counter_new" );
+    });
+
+    it( "Should leave external links, unresolved links and unknown anchors unchanged", () => {
+        const text = "[jsdoc](https://jsdoc.app) [gone](module:gamma~Gone) [unknown](#module_gamma..Gone) [x]( #module_beta )";
+        expect( helpers.indexLinks( text, optionsFor())).to.be( text );
+        for ( const url of [ "#module_gamma..Gone", "https://jsdoc.app", "module:alpha", "#", "# module_alpha" ]) {
+              expect( helpers.indexLinks( url, optionsFor())).to.be( url );
+        }
+    });
+
+    it( "Should leave an anchor unchanged if neither the identifier nor its parent has meta", () => {
+        expect( helpers.indexLinks( "[orphan](#new_module_beta..orphan_new)", optionsFor()))
+          .to.be( "[orphan](#new_module_beta..orphan_new)" );
+        expect( helpers.indexLinks( "#new_module_beta..orphan_new", optionsFor())).to.be( "#new_module_beta..orphan_new" );
+    });
+
+    it( "Should not render the anchor of inherited identifiers and identifiers without id", () => {
+        const options = optionsFor();
+        // the anchor of an inherited identifier is the one of its original
+        expect( helpers.indexLinks( "[v](#module_alpha..Counter+value)", options )).to.be( "[v](#module_alpha..Counter+value)" );
+        const rendered = options.calls.map(( call ) => call.element.id );
+        expect( rendered ).not.to.contain( "module:beta~Sub#value" );
+        expect( rendered ).not.to.contain( undefined );
+    });
+
+    it( "Should render the {{else}} block with the identifier and the Handlebars data", () => {
+        const options = optionsFor();
+        helpers.indexLinks( "#module_beta", options );
+        expect( options.calls.length ).to.be.greaterThan( 0 );
+        for ( const call of options.calls ) {
+              expect( call.frame ).to.eql({ data: options.data });
+              expect( call.frame.data ).to.be( options.data );
+        }
+    });
+
+    it( "Should trim the rendered anchor", () => {
+        const options = optionsFor( undefined, ( element ) => `\n ${ ANCHORS[ element.id ] } \n` );
+        expect( helpers.indexLinks( "#module_beta", options )).to.be( "lib/beta.md#module_beta" );
+    });
+
+    it( "Should render the main block with the linked text and return its result", () => {
+        const options = optionsFor();
+        options.fn    = ( value ) => `<p>${ value }</p>`;
+        expect( helpers.indexLinks( "[beta](#module_beta)", options )).to.be( "<p>[beta](lib/beta.md#module_beta)</p>" );
+    });
+
+    it( "Should pass the text unchanged to the main block if it is null, undefined or not a string", () => {
+        for ( const text of [ null, undefined, 42 ]) {
+              expect( helpers.indexLinks( text, optionsFor())).to.be( text );
+        }
+    });
+
+    it( "Should pass the text unchanged to the main block if the template data are missing or empty", () => {
+        for ( const root of [ null, undefined, { }, [ ]]) {
+              const options = optionsFor();
+              options.data  = { root };
+              expect( helpers.indexLinks( "[beta](#module_beta)", options )).to.be( "[beta](#module_beta)" );
+              expect( options.calls ).to.eql([ ]);
+        }
+    });
+
+    it( "Should throw a TypeError if options or options.data is null or undefined", () => {
+        for ( const options of [ null, undefined, { data: null }, { data: undefined }]) {
+              expect(() => helpers.indexLinks( "[beta](#module_beta)", options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "indexLinks: options.data is missing" );
+              });
+        }
+    });
+
+    it( "Should throw a TypeError if it is not used as block helper", () => {
+        // in a subexpression, Handlebars passes neither fn nor inverse
+        for ( const block of [{ fn: undefined }, { inverse: undefined }, { fn: null, inverse: null }]) {
+              const options = Object.assign( optionsFor(), block );
+              expect(() => helpers.indexLinks( "[beta](#module_beta)", options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( `indexLinks must be used as block helper, see ${ README }` );
+              });
+        }
+    });
+
+    it( "Should throw a TypeError if the {{else}} block renders no anchor", () => {
+        // without {{else}}, Handlebars passes a block that renders ""
+        for ( const inverse of [() => "", () => "  \n", () => undefined ]) {
+              expect(() => helpers.indexLinks( "[beta](#module_beta)", optionsFor( undefined, inverse ))).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( `indexLinks: the {{else}} block must render {{anchorName}}, see ${ README }` );
+              });
+        }
+    });
+
+    it( "Should throw a TypeError if the {{else}} block renders no anchor, also for a text without links", () => {
+        expect(() => helpers.indexLinks( "no links", optionsFor( undefined, () => "" ))).to.throwException(( error ) => {
+          expect( error ).to.be.a( TypeError );
+        });
+    });
   });
 
   describe( "Testing function 'select' of module 'helpers/helpers' (#168)", () => {

@@ -13,8 +13,9 @@ flowchart TD
         H1["equals (deprecated)"]
         H2[sort]
         H3[select]
-        H4[typeHref]
-        H5[linkPages]
+        H4["typeHref (deprecated)"]
+        H5["linkPages (deprecated)"]
+        H6[indexLinks]
     end
     subgraph "Partials"
         P0[api.hbs]
@@ -30,6 +31,7 @@ flowchart TD
     P --> H3
     P --> H4
     P --> H5
+    P --> H6
     P --> P0
     P --> P1
     P --> P4
@@ -60,9 +62,14 @@ flowchart TD
      block with the sorted array; without `by`, with the array as is.
    - `select`: picks the modules and global symbols the index lists, in
      the order of the sorted array.
-   - `typeHref`: returns the page of the identifier a type names.
+   - `indexLinks`: block helper that puts the page in front of the
+     anchors dmd links with, in the inline links (`{@link}`) of
+     descriptions and in the `url` of a type link; its `{{else}}` block
+     renders dmd's `anchorName`.
+   - `typeHref`: returns the page of the identifier a type names;
+     deprecated, use `indexLinks`.
    - `linkPages`: puts the page in front of the inline links (`{@link}`)
-     in descriptions.
+     in descriptions; deprecated, use `indexLinks`.
 5. Partials
    - `api`: the main partial of the index. It sorts the JSDoc data by `id`
      and renders the module section, then the global section.
@@ -75,7 +82,7 @@ flowchart TD
    - `api-sig-link*`: member signatures that link to the member in the
      Markdown file generated for its source file.
    - `api-linked-type-list`, `api-link`: the return types of a signature,
-     each linked to the page of the identifier it names (`typeHref`).
+     each linked to the page of the identifier it names (`indexLinks`).
 6. Output
    - `api.md`, the global API index that links all Markdown files
      generated per source file.

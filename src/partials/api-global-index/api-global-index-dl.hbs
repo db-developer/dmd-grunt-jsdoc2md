@@ -6,7 +6,7 @@
 <dl>
 {{/if~}}
 <dt>{{>api-sig-link-html}}</dt>
-<dd>{{{md (linkPages (inlineLinks description))}}}</dd>
+<dd>{{#indexLinks (inlineLinks description)}}{{{md this}}}{{else}}{{anchorName}}{{/indexLinks}}</dd>
 {{#if @last~}}</dl>
 {{/if~}}
 {{/each~}}

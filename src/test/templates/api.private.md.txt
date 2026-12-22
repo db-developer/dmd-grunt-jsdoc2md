@@ -1,0 +1,53 @@
+# API Index
+
+## Modules
+
+* [alpha](lib/alpha.md#module_alpha)
+    * [~Counter](lib/alpha.md#module_alpha..Counter)
+        * [new Counter(start)](lib/alpha.md#new_module_alpha..Counter_new)
+        * [.value](lib/alpha.md#module_alpha..Counter+value) : <code>number</code>
+        * [.increment()](lib/alpha.md#module_alpha..Counter+increment) ⇒ <code>number</code>
+    * [~GREETING](lib/alpha.md#module_alpha..GREETING) : <code>string</code>
+    * [~greet(name)](lib/alpha.md#module_alpha..greet) ⇒ <code>string</code>
+* [beta](lib/beta.md#module_beta)
+    * [~add(a, b)](lib/beta.md#module_beta..add) ⇒ <code>number</code>
+    * [~double(n)](lib/beta.md#module_beta..double) ⇒ <code>number</code>
+    * [~create(start)](lib/beta.md#module_beta..create) ⇒ [<code>Counter</code>](lib/alpha.md#module_alpha..Counter)
+    * [~createAll(starts)](lib/beta.md#module_beta..createAll) ⇒ [<code>Array.&lt;Counter&gt;</code>](lib/alpha.md#module_alpha..Counter)
+* [delta](lib/delta.md#module_delta)
+    * [Timer](lib/delta.md#exp_module_delta--Timer) ⏏
+        * [.start(now)](lib/delta.md#module_delta--Timer+start)
+        * [.stop(now)](lib/delta.md#module_delta--Timer+stop) ⇒ <code>number</code>
+* [eta](lib/eta.md#module_eta)
+    * [~startTimer(now)](lib/eta.md#module_eta..startTimer) ⇒ [<code>Timer</code>](lib/delta.md#exp_module_delta--Timer)
+* [gamma](lib/gamma.md#module_gamma)
+    * [~Shape](lib/gamma.md#module_gamma..Shape)
+        * _instance_
+            * *[.area()](lib/gamma.md#module_gamma..Shape+area) ⇒ <code>number</code>*
+            * ["change"](lib/gamma.md#module_gamma..Shape+event_change)
+        * _static_
+            * [.of()](lib/gamma.md#module_gamma..Shape.of) ⇒ [<code>Shape</code>](lib/gamma.md#module_gamma..Shape)
+    * [~tools](lib/gamma.md#module_gamma..tools) : <code>object</code>
+        * [.move(p)](lib/gamma.md#module_gamma..tools.move) ⇒ [<code>Point</code>](lib/gamma.md#module_gamma..Point)
+    * [~Color](lib/gamma.md#module_gamma..Color) : <code>enum</code>
+    * ~~[~hello()](lib/gamma.md#module_gamma..hello) ⇒ <code>string</code>~~
+    * [~Point](lib/gamma.md#module_gamma..Point) : <code>Object</code>
+
+## Classes
+
+* [Box](lib/epsilon.md#Box)
+    * [new Box(size)](lib/epsilon.md#new_Box_new)
+    * [.area()](lib/epsilon.md#Box+area) ⇒ <code>number</code>
+
+## Constants
+
+* [DEFAULT_SIZE](lib/epsilon.md#DEFAULT_SIZE) : [<code>Size</code>](lib/epsilon.md#Size)
+
+## Functions
+
+* [makeBox()](lib/epsilon.md#makeBox) ⇒ [<code>Box</code>](lib/epsilon.md#Box)
+* [privateBox()](lib/epsilon.md#privateBox) ℗
+
+## Typedefs
+
+* [Size](lib/epsilon.md#Size) : <code>Object</code>

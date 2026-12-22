@@ -23,6 +23,7 @@ all rendered files.
 - [Getting started](#getting-started)
 - [Concept and scope](#concept-and-scope)
 - [Usage](#usage)
+- [The helper indexLinks](#the-helper-indexlinks)
 - [What this package does not do](#what-this-package-does-not-do)
 - [Versioning](#versioning)
 
@@ -70,13 +71,16 @@ every element to the file it is documented in.
 `dmd-grunt-jsdoc2md` closes this gap. Its entry module returns the dmd
 plugin configuration with
 
-- the Handlebars helpers `equals` and `sort`; `equals` is deprecated: use
-  the dmd helper `equal`, which does the same. `equals` will be removed in
-  4.0.0 at the earliest. The helper `typeHref` returns the page of the
-  identifier a type names; the partials use it to link types in the
-  index to the pages of their modules. The helper `linkPages` does the
-  same for the inline links (`{@link}`) in module descriptions. The
-  helper `select` picks the modules and global symbols the index lists.
+- the Handlebars helpers `sort`, `select` and `indexLinks`. The helper
+  `select` picks the modules and global symbols the index lists. The
+  block helper `indexLinks` puts the page of an identifier in front of
+  the anchor dmd links it with; the partials use it for the inline links
+  (`{@link}`) of descriptions and for the types of signatures (see
+  [the helper indexLinks](#the-helper-indexlinks)).
+- the deprecated helpers `equals`, `typeHref` and `linkPages`, which will
+  be removed in 4.0.0 at the earliest. Instead of `equals`, use the dmd
+  helper `equal`, which does the same; instead of `typeHref` and
+  `linkPages`, use `indexLinks`.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
@@ -166,6 +170,89 @@ The format of the index is selected with options of the task, which
 `api-module-index-format` also selects the format of the sections of
 global symbols.
 
+## the helper indexLinks
+
+dmd links an identifier to its anchor only (`#anchor`). The API index
+has no such anchor: it is on the page that `grunt-jsdoc2md` rendered for
+the source file of the identifier. The block helper `indexLinks` puts
+that page (`meta.href`) in front of the anchor. The partials of this
+package use it, and a template of your own can use it as well.
+
+`indexLinks` needs an `{{else}}` block that renders dmd's helper
+`anchorName`. The helper renders it for the identifiers of the JSDoc data
+and so takes every anchor from dmd. Its main block is rendered with the
+result. Links to identifiers without page, external links and links
+that dmd could not resolve stay unchanged.
+
+The examples below are render tests of this package
+(`src/test/lib/00.00.render.js`), with `delta.js`, `alpha.js` and
+`epsilon.js` rendered to `lib/delta.md`, `lib/alpha.md` and
+`lib/epsilon.md`.
+
+### inline links of a description
+
+A module documented as
+
+```js
+/**
+ *  Uses {@link module:delta--Timer}, its method
+ *  {@link module:delta--Timer#start}, the constructor
+ *  {@link module:alpha~Counter()} and the global {@link Box#area}.
+ *
+ *  @module eta
+ */
+```
+
+renders with the template
+
+```handlebars
+{{#module name="eta"}}{{#indexLinks (inlineLinks description)}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}{{/module}}
+```
+
+as
+
+```markdown
+Uses [Timer](lib/delta.md#exp_module_delta--Timer), its method
+ [start](lib/delta.md#module_delta--Timer+start), the constructor
+ [Counter](lib/alpha.md#new_module_alpha..Counter_new) and the global [area](lib/epsilon.md#Box+area).
+```
+
+To render HTML, as the `dl` and `table` layouts do, use dmd's helper `md`
+in the main block: `{{{md this}}}`.
+
+### the url of a link
+
+dmd's block helper `link` gives the anchor of an identifier as `url`. The
+template
+
+```handlebars
+{{#link "module:delta--Timer"}}[{{name}}]({{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}){{/link}}
+```
+
+renders as
+
+```markdown
+[Timer](lib/delta.md#exp_module_delta--Timer)
+```
+
+The partial `api-link` does the same for the types of signatures, unless
+its caller passes the page as parameter `href`.
+
+### errors
+
+Without the `{{else}}` block, the helper throws:
+
+```text
+indexLinks: the {{else}} block must render {{anchorName}}, see https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks
+```
+
+A block helper cannot be used in a subexpression. In one, such as
+`{{{md (indexLinks description)}}}`, the helper throws:
+
+```text
+indexLinks must be used as block helper, see https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks
+```
+
 ## what this package does not do
 
 This package intentionally does not:
@@ -187,8 +274,8 @@ The public interface of the package is:
 - the entry module: a function that returns the dmd plugin configuration
   (`partial` and `helper`)
 - the names of the partials, especially `api`, and of the helpers
-  `equals`, `sort`, `typeHref`, `linkPages` and `select`, with their
-  parameters
+  `equals`, `sort`, `typeHref`, `linkPages`, `select` and `indexLinks`,
+  with their parameters
 - the options `api-module-index-format` and `member-index-format` and
   their values documented in section [usage](#usage)
 - the supported Node.js and dmd versions (see [requirements](#requirements))

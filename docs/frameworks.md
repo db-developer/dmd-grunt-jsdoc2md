@@ -22,8 +22,10 @@ an index.
 
 The template engine of dmd. The partials in `src/partials/` are
 Handlebars templates, and the helpers `equals`, `sort`, `typeHref`,
-`linkPages` and `select` in `src/helpers/helpers.js` are Handlebars
-helpers.
+`linkPages`, `select` and `indexLinks` in `src/helpers/helpers.js` are
+Handlebars helpers. `indexLinks` is a block helper: it renders its
+`{{else}}` block to get anchors from dmd (see
+[design decisions](design-decisions.md)).
 
 ## Build and test
 

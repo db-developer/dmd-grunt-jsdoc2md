@@ -13,7 +13,7 @@
 {{/if~}}
     <tr>
     <td>{{>api-sig-link-html}}</td>
-    <td>{{{md (linkPages (inlineLinks description))}}}</td>
+    <td>{{#indexLinks (inlineLinks description)}}{{{md this}}}{{else}}{{anchorName}}{{/indexLinks}}</td>
     </tr>
 {{#if @last~}}
   </tbody>
