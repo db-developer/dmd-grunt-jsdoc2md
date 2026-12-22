@@ -226,7 +226,8 @@ function anchorName( element ) {
  *  This helper is intended for use in Handlebars templates during the
  *  dmd-grunt-jsdoc2md render process. If the `by` property is provided in
  *  `options.hash`, the array is sorted by that property; otherwise, the
- *  original array is passed through.
+ *  original array is passed through. Elements whose property is `null` or
+ *  `undefined` go to the end, in their original order (#170).
  *
  *  @function sort
  *  @memberof module:dmd-grunt-jsdoc2md/helpers/helpers
@@ -258,6 +259,11 @@ module.exports.sort = function sort( context, options ) {
   const property = options.hash.by;
   const sorted   = [ ...context ].sort(( first, second ) => {
           try {
+            // missing values go to the end; the sort is stable, so they
+            // keep their order (#170)
+            const firstMissing  = first[ property ]  === null || first[ property ]  === undefined;
+            const secondMissing = second[ property ] === null || second[ property ] === undefined;
+            if ( firstMissing || secondMissing ) { return firstMissing - secondMissing; }
             if ( first[ property ] < second[ property ]) { return -1; }
             if ( first[ property ] > second[ property ]) { return  1; }
             return 0;

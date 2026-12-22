@@ -64,6 +64,9 @@ This file records every change that affects users of the package, including chan
 - The API index no longer lists ignored modules, and private ones only
   with the dmd option `private`; dmd does not document them, so their
   links had no target (#168)
+- The helper `sort` puts elements whose property is `null` or
+  `undefined` at the end, in their original order; before, they could
+  end up anywhere and leave the other elements unsorted (#170)
 
 ## [3.1.1] - 2026-12-16
 

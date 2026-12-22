@@ -359,6 +359,18 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
         expect( result.map( v => v.name ) ).to.eql( [ "a", "b", "c" ] );
     });
 
+    it( "Should keep the order of elements with equal values", () => {
+        const context = [
+          { name: "b", index: 0 },
+          { name: "a", index: 1 },
+          { name: "b", index: 2 },
+          { name: "a", index: 3 }
+        ];
+
+        const result = helpers.sort( context, { hash: { by: "name" }, fn: ( value ) => value });
+        expect( result.map( v => v.index )).to.eql([ 1, 3, 0, 2 ]);
+    });
+
     it( "Should not mutate the original context array", () => {
         const context = [
           { id: 2 },
@@ -387,6 +399,8 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
 
         const result = helpers.sort( context, options );
         expect( result.length ).to.be( 2 );
+        expect( result[ 0 ]).to.be( context[ 0 ]);
+        expect( result[ 1 ]).to.be( context[ 1 ]);
     });
 
     it( "Should sort elements whose property is null or undefined without throwing", () => {
@@ -404,6 +418,40 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
 
         const result = helpers.sort( context, options );
         expect( result.length ).to.be( 4 );
+        expect( result.map( v => v.id )).to.eql([ 1, 2, null, undefined ]);
+    });
+
+    describe( "Elements whose property is null or undefined (#170)", () => {
+
+      const by = ( context ) => helpers.sort( context, { hash: { by: "id" }, fn: ( value ) => value });
+      const of = ( ids )     => ids.map(( id, index ) => ({ id, index }));
+
+      it( "Should put them at the end, wherever they are", () => {
+          for ( const missing of [ null, undefined ]) {
+                for ( const ids of [[ missing, "b", "a" ], [ "b", missing, "a" ], [ "b", "a", missing ],
+                                    [ "d", "c", missing, "b", "a" ]]) {
+                      const sorted = ids.filter(( id ) => id !== missing ).sort();
+                      expect( by( of( ids )).map( v => v.id )).to.eql([ ...sorted, missing ]);
+                }
+          }
+      });
+
+      it( "Should keep their original order, null and undefined alike", () => {
+          const result = by( of([ undefined, "c", null, "a", undefined, "b", null ]));
+          expect( result.map( v => v.id    )).to.eql([ "a", "b", "c", undefined, null, undefined, null ]);
+          expect( result.map( v => v.index )).to.eql([ 3, 5, 1, 0, 2, 4, 6 ]);
+      });
+
+      it( "Should keep the order of the context if no element has a value", () => {
+          const result = by( of([ null, undefined, null ]));
+          expect( result.map( v => v.index )).to.eql([ 0, 1, 2 ]);
+      });
+
+      it( "Should put elements without the property at the end", () => {
+          const result = by([ { }, { id: "b" }, { id: "a" } ]);
+          expect( result.map( v => v.id )).to.eql([ "a", "b", undefined ]);
+      });
+
     });
 
     it( "Should pass the context through if 'by' is null or undefined", () => {
