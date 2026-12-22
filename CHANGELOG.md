@@ -30,12 +30,14 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
-## [3.1.2] - \<date\>
+## [3.2.0] - \<date\>
 
 ### Added
 
 - `docs/grunt.md` states the tested platforms and why the CI has no
   Windows job (#138)
+- The helper `linkPages` puts the page of the target in front of the
+  anchor links that dmd's `inlineLinks` creates (#166)
 
 ### Changed
 
@@ -43,6 +45,12 @@ This file records every change that affects users of the package, including chan
   says (#136)
 - `AI.md` follows the current template: it lists GitHub Copilot and Ollama
   among the AI tools and plugins used (#151)
+
+### Fixed
+
+- Inline links (`{@link}`) in the module descriptions of the `dl` and
+  `table` layouts link to the page of their target instead of an anchor
+  that does not exist in the API index (#166)
 
 ## [3.1.1] - 2026-12-16
 

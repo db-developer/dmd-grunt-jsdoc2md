@@ -74,7 +74,8 @@ plugin configuration with
   the dmd helper `equal`, which does the same. `equals` will be removed in
   4.0.0 at the earliest. The helper `typeHref` returns the page of the
   identifier a type names; the partials use it to link types in the
-  index to the pages of their modules.
+  index to the pages of their modules. The helper `linkPages` does the
+  same for the inline links (`{@link}`) in module descriptions.
 - the Handlebars partials of the index, the main partial being `api`
 
 dmd loads them before rendering. When `grunt-jsdoc2md` renders the index,
@@ -177,7 +178,7 @@ The public interface of the package is:
 - the entry module: a function that returns the dmd plugin configuration
   (`partial` and `helper`)
 - the names of the partials, especially `api`, and of the helpers
-  `equals`, `sort` and `typeHref`, with their parameters
+  `equals`, `sort`, `typeHref` and `linkPages`, with their parameters
 - the options `api-module-index-format` and `member-index-format` and
   their values documented in section [usage](#usage)
 - the supported Node.js and dmd versions (see [requirements](#requirements))

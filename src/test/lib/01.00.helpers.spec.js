@@ -31,6 +31,98 @@ describe( "01.00.helpers.spec.js - Testing module 'helpers/helpers.js'", () => {
     it( "Function 'typeHref' should exist", () => {
         expect( helpers.typeHref ).to.be.a( "function" );
     });
+
+    it( "Function 'linkPages' should exist", () => {
+        expect( helpers.linkPages ).to.be.a( "function" );
+    });
+  });
+
+  describe( "Testing function 'linkPages' of module 'helpers/helpers' (#166)", () => {
+
+    // template data as grunt-jsdoc2md passes it: meta.href per element
+    // with meta; the constructor element of a class has no meta
+    function optionsFor( elements, dmdOptions ) {
+      const root = [ ...elements ];
+      if ( dmdOptions ) { root.options = dmdOptions; }
+      return { data: { root }};
+    }
+    const ELEMENTS = [
+      { id: "module:alpha",               kind: "module",      meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~greet",         kind: "function",    meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~Counter",       kind: "class",       meta: { href: "lib/alpha.md" }},
+      { id: "module:alpha~Counter()",     kind: "constructor", memberof: "module:alpha~Counter" },
+      { id: "module:alpha~Counter#value", kind: "member",      meta: { href: "lib/alpha.md" }},
+      { id: "module:beta",                kind: "module",      meta: { href: "lib/beta.md"  }},
+      { id: "module:beta~hidden",         kind: "function",    meta: { href: "lib/beta.md"  }, ignore: true },
+      { id: "module:beta~secret",         kind: "function",    meta: { href: "lib/beta.md"  }, access: "private" },
+      { id: "module:beta~Sub#value",      kind: "member",      meta: { href: "lib/beta.md"  }, inherited: true,
+        inherits: "module:alpha~Counter#value" },
+      { id: "module:beta~orphan()",       kind: "constructor", memberof: "module:beta~gone" },
+      { kind: "member",                                        meta: { href: "lib/beta.md"  }},
+      { id: "module:delta--Timer",        kind: "class",       meta: { href: "lib/delta.md" }, isExported: true }
+    ];
+
+    it( "Should put the page in front of the anchor of a module member", () => {
+        expect( helpers.linkPages( "See [greet](#module_alpha..greet).", optionsFor( ELEMENTS )))
+          .to.be( "See [greet](lib/alpha.md#module_alpha..greet)." );
+    });
+
+    it( "Should put the page in front of every anchor link of the text", () => {
+        expect( helpers.linkPages( "[greet](#module_alpha..greet) and [beta](#module_beta)", optionsFor( ELEMENTS )))
+          .to.be( "[greet](lib/alpha.md#module_alpha..greet) and [beta](lib/beta.md#module_beta)" );
+    });
+
+    it( "Should take the page of the parent for the anchor of a constructor", () => {
+        expect( helpers.linkPages( "[new Counter()](#new_module_alpha..Counter_new)", optionsFor( ELEMENTS )))
+          .to.be( "[new Counter()](lib/alpha.md#new_module_alpha..Counter_new)" );
+    });
+
+    it( "Should find the anchors of instance members and exported identifiers", () => {
+        expect( helpers.linkPages( "[value](#module_alpha..Counter+value) [Timer](#exp_module_delta--Timer)", optionsFor( ELEMENTS )))
+          .to.be( "[value](lib/alpha.md#module_alpha..Counter+value) [Timer](lib/delta.md#exp_module_delta--Timer)" );
+    });
+
+    it( "Should leave external links, unresolved links and unknown anchors unchanged", () => {
+        const text = "[jsdoc](https://jsdoc.app) [gone](module:gamma~Gone) [unknown](#module_gamma..Gone) [x]( #module_beta )";
+        expect( helpers.linkPages( text, optionsFor( ELEMENTS ))).to.be( text );
+    });
+
+    it( "Should leave an anchor unchanged if neither the identifier nor its parent has meta", () => {
+        const text = "[orphan](#new_module_beta..orphan_new)";
+        expect( helpers.linkPages( text, optionsFor( ELEMENTS ))).to.be( text );
+    });
+
+    it( "Should skip ignored identifiers, and private ones unless option 'private' is set", () => {
+        expect( helpers.linkPages( "[h](#module_beta..hidden)", optionsFor( ELEMENTS ))).to.be( "[h](#module_beta..hidden)" );
+        expect( helpers.linkPages( "[s](#module_beta..secret)", optionsFor( ELEMENTS ))).to.be( "[s](#module_beta..secret)" );
+        expect( helpers.linkPages( "[s](#module_beta..secret)", optionsFor( ELEMENTS, { private: true })))
+          .to.be( "[s](lib/beta.md#module_beta..secret)" );
+    });
+
+    it( "Should skip inherited identifiers, whose anchor is the one of the original", () => {
+        expect( helpers.linkPages( "[v](#module_beta..Sub+value)", optionsFor( ELEMENTS ))).to.be( "[v](#module_beta..Sub+value)" );
+    });
+
+    it( "Should return the text unchanged if it is null, undefined or not a string", () => {
+        for ( const text of [ null, undefined, 42 ]) {
+              expect( helpers.linkPages( text, optionsFor( ELEMENTS ))).to.be( text );
+        }
+    });
+
+    it( "Should throw a TypeError if options or options.data is null or undefined", () => {
+        for ( const options of [ null, undefined, { data: null }, { data: undefined }]) {
+              expect(() => helpers.linkPages( "[beta](#module_beta)", options )).to.throwException(( error ) => {
+                expect( error ).to.be.a( TypeError );
+                expect( error.message ).to.be( "linkPages: options.data is missing" );
+              });
+        }
+    });
+
+    it( "Should return the text unchanged if the template data are missing", () => {
+        for ( const root of [ null, undefined ]) {
+              expect( helpers.linkPages( "[beta](#module_beta)", { data: { root }})).to.be( "[beta](#module_beta)" );
+        }
+    });
   });
 
   describe( "Testing function 'typeHref' of module 'helpers/helpers' (#92)", () => {

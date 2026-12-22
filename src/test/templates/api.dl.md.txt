@@ -13,7 +13,9 @@
 </dd>
 <dt><a href="lib/gamma.md#module_gamma">gamma</a></dt>
 <dd><p>Example module with a typedef, an enum, a namespace, a deprecated
- function and a class with abstract, static and event members.</p>
+ function and a class with abstract, static and event members. See
+ <a href="lib/alpha.md#module_alpha..greet">greet</a>, <a href="lib/beta.md#module_beta">beta</a> and
+ <a href="https://jsdoc.app">JSDoc</a>.</p>
 </dd>
 </dl>
 
