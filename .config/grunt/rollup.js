@@ -6,7 +6,6 @@
  *  src/lib/index.js into build/lib/.
  */
 const path      = require( "path" );
-const terser    = require( "@rollup/plugin-terser" );
 const commonjs  = require( "@rollup/plugin-commonjs" );
 
 module.exports  = function ( grunt, options ) {
@@ -17,8 +16,7 @@ module.exports  = function ( grunt, options ) {
   return {
     options: {
       format:     "cjs",
-      plugins:    function() { return [ commonjs(), terser()]; },
-      sourcemap:  "inline"
+      plugins:    function() { return [ commonjs()]; }
     },
     build:  { src, dest }
   }

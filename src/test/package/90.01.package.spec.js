@@ -3,8 +3,9 @@
  *
  *  Test of the packed package: 'grunt test_package' packs build/ into
  *  dist/ and installs the tgz into src/test/tmp/package/. This test checks
- *  that the installed package finds its partials and helpers, ships its
- *  license and the third-party notice for dmd, and renders the API index
+ *  that the installed package finds its partials and helpers, ships a
+ *  readable entry module, its license and the third-party notice for dmd,
+ *  and renders the API index
  *  with the render cases of the source tree (src/test/lib/00.00.render.js).
  *  It does not run with 'grunt test'.
  *
@@ -69,6 +70,12 @@ describe( "90.01.package.spec.js - Testing the installed package", () => {
 
   it( "Package should resolve its entry module through 'main'", () => {
     expect( require.resolve( PLUGIN )).to.be( path.join( PLUGIN, "lib", "index.js" ));
+  });
+
+  it( "Entry module should be readable: not minified, no source map, with its doc comments (#160)", () => {
+    const code = fs.readFileSync( path.join( PLUGIN, "lib", "index.js" ), "utf8" );
+    expect( code ).not.to.contain( "sourceMappingURL" );
+    expect( code ).to.contain( "/**" );
   });
 
   it( "Partial glob should match every partial of the source tree inside the package", () => {
