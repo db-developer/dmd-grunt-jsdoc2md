@@ -5,13 +5,11 @@
  *  through the glob of the entry module; deprecated helpers until their
  *  removal.
  *
- *  Collection of custom Handlebars helper functions used by the
- *  dmd-grunt-jsdoc2md template during documentation rendering.
- *
- *  This module provides small, stateless utility helpers intended
- *  for use inside Handlebars partials (e.g. comparisons, sorting).
- *  It does not perform data aggregation, rendering control, or I/O
- *  operations and contains no dmd or Grunt integration logic itself.
+ *  Handlebars helpers of the API index: `sort` and `select` order and
+ *  pick the identifiers the index lists; the block helper `indexLinks`
+ *  puts the page of an identifier in front of the anchor dmd links it
+ *  with. The deprecated helpers `equals`, `typeHref` and `linkPages`
+ *  stay until 4.0.0 at the earliest. The module does no I/O.
  * 
  *  @module dmd-grunt-jsdoc2md/helpers/helpers
  *

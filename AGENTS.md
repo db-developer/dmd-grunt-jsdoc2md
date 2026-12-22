@@ -62,26 +62,12 @@ It does not parse source code, collect JSDoc data or write files itself.
 
 Node.js 24 or later is required.
 
-- `npx grunt test`: `check_outdated`, ESLint, `clean` (removes `build/`,
-  `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz`), `mkdir` (`build/`,
-  `dist/`), `copy:test`, then `nyc_mocha:test` on
-  `src/test/lib/**/*.spec.js`. Tests and coverage run in one pass.
-- `npx grunt coverage`: the same chain without `check_outdated`. The
-  thresholds apply per file.
-- `npx grunt build`: ESLint, cleans `build/`, `mkdir`, copies, `jsonfile`
-  writes `build/package.json`, then `call_rollup:build` runs Rollup with
-  `.config/rollup/rollup.config.js`.
-- `npx grunt dist`: `clean:dist` removes `dist/*.tgz`, then `call_npm:pack`
-  runs `npm pack ./build --pack-destination ./dist`. Run `build` first: it
-  creates `dist/`, which `npm pack` does not create.
-- `npx grunt test_package`: `dist`, `clean:package`, `call_npm:install`
-  installs the `.tgz` into `src/test/tmp/package/`, then `nyc_mocha:package`
-  runs `src/test/package/**/*.spec.js` against it, without coverage. Run
-  `build` first. CI and the release workflow run it after `build`.
-- `npx grunt test_dmd`: `clean:dmd`, `call_npm:dmd` installs the lower bound
-  of the dmd peer range into `src/test/tmp/dmd/` (needs network access),
-  then `nyc_mocha:dmd` runs `src/test/dmd/**/*.spec.js` with it, without
-  coverage. CI and the release workflow run it after `test`.
+- The steps and results of every task are described in
+  [docs/grunt.md](docs/grunt.md), section "Tasks".
+- `npx grunt coverage` runs the full `clean`: it removes `build/` and
+  `dist/*.tgz` as well.
+- Run `npx grunt build` before `npx grunt dist` and
+  `npx grunt test_package`. `npx grunt test_dmd` needs network access.
 - Instead of the base rule: there is no `npx grunt docs`.
 - A task is done only when, in addition, `npx grunt test_dmd` passes if the
   partials, the helpers or the render tests are affected, and

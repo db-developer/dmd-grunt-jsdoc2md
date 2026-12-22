@@ -29,7 +29,7 @@ reproduce, because Markdown has no frames and no fixed navigation.
 - A section without entries is left out.
 - Every element links to the Markdown file generated for its source file
   (`meta.href`). Types in signatures link to the page of the identifier
-  they name (helper `typeHref`).
+  they name (helper `indexLinks`).
 - The partial `api-member-index` exists but is not called by `api`. It is
   public interface since 3.0.0 and has a render test of its own.
 
