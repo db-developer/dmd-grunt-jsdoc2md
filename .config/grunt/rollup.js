@@ -1,5 +1,5 @@
 /**
- *  © 2020, db-developer.
+ *  © 2020 - 2026, db-developer.
  *  Licensed under the MIT license.
  *
  *  Grunt configuration of the task "rollup": bundles the entry module
