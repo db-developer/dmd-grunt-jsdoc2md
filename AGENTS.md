@@ -63,8 +63,8 @@ Node.js 24 or later is required.
   `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz`), `mkdir` (`build/`,
   `dist/`), `copy:test`, then `nyc_mocha:test` on
   `src/test/lib/**/*.spec.js`. Tests and coverage run in one pass.
-- `npx grunt coverage`: the same chain without `check_outdated` and without
-  `copy:test`. The thresholds apply per file.
+- `npx grunt coverage`: the same chain without `check_outdated`. The
+  thresholds apply per file.
 - `npx grunt build`: ESLint, cleans `build/`, `mkdir`, copies, `jsonfile`
   writes `build/package.json`, then `call_rollup:build` runs Rollup with
   `.config/rollup/rollup.config.js`.
