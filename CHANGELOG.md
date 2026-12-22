@@ -30,7 +30,7 @@ This file records every change that affects users of the package, including chan
 
 - No security fixes yet
 
-## [3.3.0] - \<date\>
+## [3.3.0] - 2026-12-22
 
 ### Added
 
@@ -50,18 +50,6 @@ This file records every change that affects users of the package, including chan
 
 - The helpers `linkPages` and `typeHref`: use the block helper
   `indexLinks`; both will be removed in 4.0.0 at the earliest (#191)
-
-### Removed
-
-- No removals yet
-
-### Fixed
-
-- No fixes yet
-
-### Security
-
-- No security fixes yet
 
 ## [3.2.0] - 2026-12-22
 
