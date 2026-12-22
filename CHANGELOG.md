@@ -56,6 +56,9 @@ This file records every change that affects users of the package, including chan
   among the AI tools and plugins used (#151)
 - `FLOWCHART.md` shows all helpers and partials, among them the global
   index, and marks `equals` as deprecated (#176)
+- The entry module `lib/index.js` is no longer minified and has no inline
+  source map: it is readable and keeps the doc comments of
+  `src/lib/index.js` (#160)
 
 ### Removed
 

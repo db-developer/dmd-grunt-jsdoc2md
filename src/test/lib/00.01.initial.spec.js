@@ -47,9 +47,9 @@ describe( "00.01.initial.spec.js", () => {
         }, undefined, "Missing assertion framework 'expect.js'" );
     });
     // rollup is no direct devDependency: grunt-rollup installs it, and the
-    // devDependencies @rollup/plugin-commonjs and @rollup/plugin-terser
-    // need it as peer dependency. This checks a transitive prerequisite of
-    // grunt-rollup; remove it when grunt-rollup is no longer used.
+    // devDependency @rollup/plugin-commonjs needs it as peer dependency.
+    // This checks a transitive prerequisite of grunt-rollup; remove it when
+    // grunt-rollup is no longer used.
     it( "Check for availability of bundling library 'rollup'", () => {
         assert.doesNotThrow(() => {
             require( "rollup" );

@@ -56,15 +56,11 @@ lines, statements, functions and branches, per file.
 ### [rollup.js](https://rollupjs.org/)
 
 Bundles the entry module `src/lib/index.js` into `build/lib/index.js`
-(CommonJS, with an inline source map).
+(CommonJS).
 
 ### [@rollup/plugin-commonjs](https://github.com/rollup/plugins/tree/master/packages/commonjs)
 
 Lets Rollup bundle the CommonJS sources.
-
-### [@rollup/plugin-terser](https://github.com/rollup/plugins/tree/master/packages/terser)
-
-Minifies the bundle.
 
 ### [jsdoc-to-markdown](https://github.com/jsdoc2md/jsdoc-to-markdown)
 
@@ -80,4 +76,4 @@ Please file an issue on
 
 [\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-16 09:49 -->
+<!-- template version: 2026-12-21 18:10 -->

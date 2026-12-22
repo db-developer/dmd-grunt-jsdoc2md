@@ -96,8 +96,8 @@ checkoutdated: {
 ## The build bundles the entry module with Rollup
 
 `npx grunt build` bundles the entry module `src/lib/index.js` with Rollup
-into `build/lib/index.js` (CommonJS, minified, inline source map). The
-helpers and partials are copied unchanged.
+into `build/lib/index.js` (CommonJS). The helpers and partials are copied
+unchanged.
 
 ### Why
 
@@ -109,8 +109,7 @@ process:
 3. `copy` copies the files of the package into `build/`.
 4. A `package.json` without `scripts` and `devDependencies` is written
    into `build/`.
-5. Rollup bundles the entry module `lib/index.js` (CommonJS, minified,
-   inline source map).
+5. Rollup bundles the entry module `lib/index.js` (CommonJS).
 6. `dist` packs `build/` with `npm pack`.
 
 The process is kept simple and general; a package deviates from it only
@@ -135,9 +134,9 @@ npm lists the packages:
 
 ### Consequences
 
-- The published entry module is minified. Read the documented source in
-  `src/lib/index.js` of the repository; the inline source map maps the
-  bundle back to it.
+- The published entry module is one file that holds all modules of
+  `src/lib/`, readable and with their doc comments. The module structure
+  is found in `src/lib/` of the repository.
 - Rollup and its plugins are devDependencies, and `check_outdated` checks
   them like every other tool.
 
@@ -208,4 +207,4 @@ Please file an issue on
 
 [\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-20 18:43" } -->
+<!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-21 18:10" } -->
