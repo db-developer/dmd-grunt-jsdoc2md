@@ -38,6 +38,15 @@ This file records every change that affects users of the package, including chan
   Windows job (#138)
 - The helper `linkPages` puts the page of the target in front of the
   anchor links that dmd's `inlineLinks` creates (#166)
+- The API index lists global symbols (documented without `@module`)
+  after the modules, in one section per kind as dmd's global index does,
+  in the format of the option `api-module-index-format`. The new
+  partials are `api-global-index`, `api-global-index-kinds`,
+  `api-global-index-dl`, `api-global-index-grouped` and
+  `api-global-index-table` (#168)
+- The helper `select` returns the identifiers of a list that match a
+  query, without ignored identifiers, private ones unless the dmd option
+  `private` is set, and externals without description (#168)
 
 ### Changed
 
@@ -51,6 +60,10 @@ This file records every change that affects users of the package, including chan
 - Inline links (`{@link}`) in the module descriptions of the `dl` and
   `table` layouts link to the page of their target instead of an anchor
   that does not exist in the API index (#166)
+- Without modules, the API index has no empty section `Modules` (#168)
+- The API index no longer lists ignored modules, and private ones only
+  with the dmd option `private`; dmd does not document them, so their
+  links had no target (#168)
 
 ## [3.1.1] - 2026-12-16
 

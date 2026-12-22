@@ -1,0 +1,69 @@
+# API Index #
+## Classes
+
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="lib/epsilon.md#Box">Box</a></td>
+    <td><p>A box of a given size.</p>
+</td>
+    </tr>
+</tbody>
+</table>
+
+## Constants
+
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="lib/epsilon.md#DEFAULT_SIZE">DEFAULT_SIZE</a> : <code><a href="lib/epsilon.md#Size">Size</a></code></td>
+    <td><p>The default size of a <a href="lib/epsilon.md#Box">Box</a>.</p>
+</td>
+    </tr>
+</tbody>
+</table>
+
+## Functions
+
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="lib/epsilon.md#makeBox">makeBox()</a> ⇒ <code><a href="lib/epsilon.md#Box">Box</a></code></td>
+    <td><p>Creates a box with the default size.</p>
+</td>
+    </tr>
+</tbody>
+</table>
+
+## Typedefs
+
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+<tr>
+    <td><a href="lib/epsilon.md#Size">Size</a> : <code>Object</code></td>
+    <td><p>A size in pixels.</p>
+</td>
+    </tr>
+</tbody>
+</table>
+

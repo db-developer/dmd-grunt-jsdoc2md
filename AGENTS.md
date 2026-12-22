@@ -27,9 +27,9 @@ It does not parse source code, collect JSDoc data or write files itself.
     (`partial`) and helpers (`helper`), built from its own directory
     (`__dirname`).
   - `src/helpers/helpers.js`: the Handlebars helpers `equals`, `sort`,
-    `typeHref` and `linkPages`.
+    `typeHref`, `linkPages` and `select`.
   - `src/partials/`: the Handlebars partials (`api.hbs` and the partials
-    of the module index, member index and signatures).
+    of the module index, global index, member index and signatures).
 - Tests live in `src/test/lib/`. The tests of the packed package live in
   `src/test/package/` and run only with `grunt test_package`, the render
   tests with the minimum dmd version live in `src/test/dmd/` and run only

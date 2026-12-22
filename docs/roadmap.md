@@ -19,11 +19,14 @@ reproduce, because Markdown has no frames and no fixed navigation.
 
 ## Current state
 
-- The main partial `api` renders a heading and the module index in one
-  of three formats (option `api-module-index-format`):
-  - grouped (default): the modules with their members, grouped or as a
-    list (option `member-index-format`)
-  - `dl` and `table`: the modules only, with their descriptions
+- The main partial `api` renders a heading, the module index and the
+  global symbols, one section per kind, in one of three formats (option
+  `api-module-index-format`):
+  - grouped (default): the modules and global symbols with their
+    members, grouped or as a list (option `member-index-format`)
+  - `dl` and `table`: the modules and global symbols only, with their
+    descriptions
+- A section without entries is left out.
 - Every element links to the Markdown file generated for its source file
   (`meta.href`). Types in signatures link to the page of the identifier
   they name (helper `typeHref`).

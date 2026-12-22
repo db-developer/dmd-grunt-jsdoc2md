@@ -1,4 +1,4 @@
-{{#each this~}}
+{{#each (select this kind="module")~}}
 {{#if @first~}}
 {{>heading-indent}}Modules
 
@@ -10,12 +10,10 @@
   </thead>
   <tbody>
 {{/if~}}
-{{#if ( equal kind "module" )~}}
     <tr>
     <td>{{>api-sig-link-html}}</td>
     <td>{{{md (linkPages (inlineLinks description))}}}</td>
     </tr>
-{{/if~}}
 {{#if @last~}}
   </tbody>
 </table>

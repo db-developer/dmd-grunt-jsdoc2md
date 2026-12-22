@@ -1,0 +1,19 @@
+# API Index #
+## Classes
+
+* [Box](lib/epsilon.md#Box)
+    * [new Box(size)](lib/epsilon.md#new_Box_new)
+    * [.area()](lib/epsilon.md#Box+area) ⇒ <code>number</code>
+
+## Constants
+
+* [DEFAULT_SIZE](lib/epsilon.md#DEFAULT_SIZE) : [<code>Size</code>](lib/epsilon.md#Size)
+
+## Functions
+
+* [makeBox()](lib/epsilon.md#makeBox) ⇒ [<code>Box</code>](lib/epsilon.md#Box)
+
+## Typedefs
+
+* [Size](lib/epsilon.md#Size) : <code>Object</code>
+

@@ -1,0 +1,22 @@
+{{#each (select items scope="global" kind=kind)~}}
+{{#if @first~}}
+{{>heading-indent}}{{../title}}
+
+<table>
+  <thead>
+    <tr>
+      <th>Global</th><th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+{{/if~}}
+    <tr>
+    <td>{{>api-sig-link-html}}</td>
+    <td>{{{md (linkPages (inlineLinks description))}}}</td>
+    </tr>
+{{#if @last~}}
+  </tbody>
+</table>
+
+{{/if~}}
+{{/each}}
