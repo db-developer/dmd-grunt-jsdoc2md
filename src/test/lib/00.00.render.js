@@ -140,53 +140,100 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
       data = await collectData();
     });
 
-    it( "Default layout should match 'api.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { })).to.be( expected( "api.md.txt" ));
+    it( "Default layout should match 'api.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { })
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
-    it( "Module index format 'dl' should match 'api.dl.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { "api-module-index-format": "dl" })).to.be( expected( "api.dl.md.txt" ));
+    it( "Module index format 'dl' should match 'api.dl.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { "api-module-index-format": "dl" })
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api.dl.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
-    it( "Module index format 'table' should match 'api.table.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { "api-module-index-format": "table" })).to.be( expected( "api.table.md.txt" ));
+    it( "Module index format 'table' should match 'api.table.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { "api-module-index-format": "table" })
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api.table.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
-    it( "Member index format 'list' should match 'api.list.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { "member-index-format": "list" })).to.be( expected( "api.list.md.txt" ));
+    it( "Member index format 'list' should match 'api.list.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { "member-index-format": "list" })
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api.list.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
     // api.hbs does not call the partial 'api-member-index'; a user template
     // can, because the partial names are part of the public interface (#87)
-    it( "Partial 'api-member-index' per module should match 'api-member-index.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { }, MEMBERINDEX )).to.be( expected( "api-member-index.md.txt" ));
+    it( "Partial 'api-member-index' per module should match 'api-member-index.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { }, MEMBERINDEX )
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api-member-index.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
-    it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { "member-index-format": "list" }, MEMBERINDEX ))
-        .to.be( expected( "api-member-index.list.md.txt" ));
+    it( "Partial 'api-member-index' with member index format 'list' should match 'api-member-index.list.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { "member-index-format": "list" }, MEMBERINDEX )
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api-member-index.list.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
     // api.hbs reaches the html branch of 'api-link' only through modules,
     // which have no return types; a user template reaches it through the
     // partial 'api-sig-link-html'
-    it( "Partial 'api-sig-link-html' per function should match 'api-sig-link-html.md.txt'", async () => {
-      expect( await renderIndex( render, plugin, data, { }, SIGLINKHTML )).to.be( expected( "api-sig-link-html.md.txt" ));
+    it( "Partial 'api-sig-link-html' per function should match 'api-sig-link-html.md.txt'", ( done ) => {
+      renderIndex( render, plugin, data, { }, SIGLINKHTML )
+        .then(( output ) => {
+          expect( output ).to.be( expected( "api-sig-link-html.md.txt" ));
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
     // 'api-link' has no parameter 'caption'; it renders the name of the
     // target, whatever a user template passes (#172)
-    it( "Partial 'api-link' should render the name of the target, also if 'caption' is passed", async () => {
+    it( "Partial 'api-link' should render the name of the target, also if 'caption' is passed", ( done ) => {
       const link = "{{>api-link to=\"module:alpha\" href=\"lib/alpha.md\" caption=\"CAP\"}}";
       const html = "{{>api-link to=\"module:alpha\" href=\"lib/alpha.md\" html=true caption=\"CAP\"}}";
-      expect( await renderIndex( render, plugin, data, { }, link )).to.be( "[<code>alpha</code>](lib/alpha.md#module_alpha)" );
-      expect( await renderIndex( render, plugin, data, { }, html )).to.be( "<code><a href=\"lib/alpha.md#module_alpha\">alpha</a></code>" );
+      renderIndex( render, plugin, data, { }, link )
+        .then(( output ) => {
+          expect( output ).to.be( "[<code>alpha</code>](lib/alpha.md#module_alpha)" );
+          return renderIndex( render, plugin, data, { }, html );
+        })
+        .then(( output ) => {
+          expect( output ).to.be( "<code><a href=\"lib/alpha.md#module_alpha\">alpha</a></code>" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
     // without identifiers, the index is its heading only, with a single
     // newline at the end (#174)
-    it( "Without identifiers, the index should be its heading only", async () => {
-      expect( await renderIndex( render, plugin, [ ], { })).to.be( "# API Index\n" );
+    it( "Without identifiers, the index should be its heading only", ( done ) => {
+      renderIndex( render, plugin, [ ], { })
+        .then(( output ) => {
+          expect( output ).to.be( "# API Index\n" );
+          done();
+        })
+        .catch(( error ) => { done( error ); });
     });
 
     // without modules, the index has no section 'Modules' (#168)
@@ -198,23 +245,40 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
         globals = await collectData( GLOBALS );
       });
 
-      it( "Default layout should match 'api.globals.md.txt'", async () => {
-        expect( await renderIndex( render, plugin, globals, { })).to.be( expected( "api.globals.md.txt" ));
+      it( "Default layout should match 'api.globals.md.txt'", ( done ) => {
+        renderIndex( render, plugin, globals, { })
+          .then(( output ) => {
+            expect( output ).to.be( expected( "api.globals.md.txt" ));
+            done();
+          })
+          .catch(( error ) => { done( error ); });
       });
 
-      it( "Module index format 'dl' should match 'api.globals.dl.md.txt'", async () => {
-        expect( await renderIndex( render, plugin, globals, { "api-module-index-format": "dl" }))
-          .to.be( expected( "api.globals.dl.md.txt" ));
+      it( "Module index format 'dl' should match 'api.globals.dl.md.txt'", ( done ) => {
+        renderIndex( render, plugin, globals, { "api-module-index-format": "dl" })
+          .then(( output ) => {
+            expect( output ).to.be( expected( "api.globals.dl.md.txt" ));
+            done();
+          })
+          .catch(( error ) => { done( error ); });
       });
 
-      it( "Module index format 'table' should match 'api.globals.table.md.txt'", async () => {
-        expect( await renderIndex( render, plugin, globals, { "api-module-index-format": "table" }))
-          .to.be( expected( "api.globals.table.md.txt" ));
+      it( "Module index format 'table' should match 'api.globals.table.md.txt'", ( done ) => {
+        renderIndex( render, plugin, globals, { "api-module-index-format": "table" })
+          .then(( output ) => {
+            expect( output ).to.be( expected( "api.globals.table.md.txt" ));
+            done();
+          })
+          .catch(( error ) => { done( error ); });
       });
 
-      it( "Member index format 'list' should match 'api.globals.list.md.txt'", async () => {
-        expect( await renderIndex( render, plugin, globals, { "member-index-format": "list" }))
-          .to.be( expected( "api.globals.list.md.txt" ));
+      it( "Member index format 'list' should match 'api.globals.list.md.txt'", ( done ) => {
+        renderIndex( render, plugin, globals, { "member-index-format": "list" })
+          .then(( output ) => {
+            expect( output ).to.be( expected( "api.globals.list.md.txt" ));
+            done();
+          })
+          .catch(( error ) => { done( error ); });
       });
 
     });
