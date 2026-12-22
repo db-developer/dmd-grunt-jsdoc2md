@@ -1,6 +1,9 @@
 /**
  *  src/lib/index.js: dmd-grunt-jsdoc2md
- * 
+ *
+ *  Public interface: the dmd plugin entry point, loaded by dmd when
+ *  jsdoc-to-markdown passes the package in its option `plugin`.
+ *
  *  Entry module for the dmd-grunt-jsdoc2md template package.
  *
  *  This module serves as the integration point for dmd and exposes

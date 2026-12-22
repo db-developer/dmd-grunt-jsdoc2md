@@ -306,6 +306,22 @@ a subexpression. The `{{else}}` block is rendered up to once per
 identifier and call. Do not turn `indexLinks` back into a subexpression
 helper with its own anchor rules.
 
+### The partials are public interface without a file header
+
+**Context:** A source file that offers a public interface says so in its
+header (see ["Public" has two meanings](#public-has-two-meanings)). The
+partials in `src/partials/` are Handlebars templates without a file
+header, but users call them in their own templates, e.g. `{{>api}}` or
+`{{>api-member-index}}`.
+
+**Decision:** The partials are public interface. For them, the README,
+section "versioning", takes the place of the header statement; it names
+the partials, the helpers and the options of the public interface.
+
+**Reason:** A comment in every partial would repeat the same sentence
+many times, and the whitespace that a partial renders is part of the
+expected output of the render tests.
+
 <!-- addendum end -->
 
 ## Feedback

@@ -22,7 +22,7 @@ It does not parse source code, collect JSDoc data or write files itself.
 - Instead of the base rule: this package is no Grunt plugin. Grunt is only
   the build runner of this repository.
 - Sources live in `src/`:
-  - `src/lib/index.js`: the entry module and the only public interface. It
+  - `src/lib/index.js`: the entry module. It
     returns the dmd template configuration: the globs of the partials
     (`partial`) and helpers (`helper`), built from its own directory
     (`__dirname`).
@@ -33,6 +33,9 @@ It does not parse source code, collect JSDoc data or write files itself.
     (`docs/design-decisions.md`).
   - `src/partials/`: the Handlebars partials (`api.hbs` and the partials
     of the module index, global index, member index and signatures).
+- The public interface is defined in `README.md`, section "versioning":
+  the entry module, the helpers and partials and the options. Classify
+  every change to them by the rules of that section.
 - Tests live in `src/test/lib/`. The tests of the packed package live in
   `src/test/package/` and run only with `grunt test_package`, the render
   tests with the minimum dmd version live in `src/test/dmd/` and run only
