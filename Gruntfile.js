@@ -13,18 +13,18 @@ const strings       = require( "./.config/strings" );
 const env = {
   BUILDDIR:     `${ strings.BUILD }`,
   CONFDIR:      `${ strings.DOT   }${ strings.CONFIG }`,
-  COVERAGEDIR:  path.join( `${ strings.DIST }`, `${ strings.COVERAGE }` ),
+  COVERAGEDIR:  path.posix.join( `${ strings.DIST }`, `${ strings.COVERAGE }` ),
   DISTDIR:      `${ strings.DIST  }`,
-  DMDDIR:       path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.DMD }` ),
-  DMDTESTDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.DMD }` ),
-  LIBDIR:       path.join( `${ strings.SRC   }`, `${ strings.LIB }`     ),
-  PACKAGEDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.PACKAGE }` ),
-  PKGTESTDIR:   path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.PACKAGE }` ),
+  DMDDIR:       path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.DMD }` ),
+  DMDTESTDIR:   path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.DMD }` ),
+  LIBDIR:       path.posix.join( `${ strings.SRC   }`, `${ strings.LIB }`     ),
+  PACKAGEDIR:   path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }`, `${ strings.PACKAGE }` ),
+  PKGTESTDIR:   path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.PACKAGE }` ),
   SRCDIR:       `${ strings.SRC   }`,
   STRINGS:      strings,
-  TEMPLATEDIR:  path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TEMPLATES }` ),
-  TESTDIR:      path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.LIB }` ),
-  TMPDIR:       path.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }` )
+  TEMPLATEDIR:  path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TEMPLATES }` ),
+  TESTDIR:      path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.LIB }` ),
+  TMPDIR:       path.posix.join( `${ strings.SRC  }`, `${ strings.TEST  }`, `${ strings.TMP }` )
 };
 
 const GRUNTCONFDIR = path.join( process.cwd(), env.CONFDIR, strings.GRUNT );
