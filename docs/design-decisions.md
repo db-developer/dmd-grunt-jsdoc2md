@@ -52,6 +52,22 @@ the next release is chosen from its entries.
 **Consequences:** Reviewers always see `[Unreleased]` with placeholders
 only; this is intended.
 
+### No pull request template
+
+**Context:** GitHub offers a pull request template
+(`.github/pull_request_template.md`) that asks every pull request for the
+same checkpoints, e.g. the SemVer level, a CHANGELOG entry and updated
+documentation.
+
+**Decision:** The projects have no pull request template (see
+[One developer, many projects](#one-developer-many-projects)).
+
+**Reason:** One developer opens, reviews and merges every pull request;
+the checks are part of that work and need no form.
+
+**Consequences:** A pull request from someone else gets these checks in
+the review.
+
 ### Grunt packages: the build bundles the entry module
 
 **Context:** A Grunt plugin could be published from its sources as they
@@ -331,4 +347,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#design-decisions) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-21 19:37 -->
+<!-- template version: 2026-12-23 13:27 -->
