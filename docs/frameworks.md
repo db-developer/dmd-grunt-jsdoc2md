@@ -32,8 +32,9 @@ Handlebars helpers. `indexLinks` is a block helper: it renders its
 ### [Grunt](https://gruntjs.com/)
 
 The task runner of this repository. It runs linting, tests, coverage,
-build and packaging. The tasks and their order are described in
-[Grunt tasks](grunt.md).
+build and packaging. This entry includes the Grunt plugins in the
+`devDependencies` of `package.json`. The tasks and their order are
+described in [Grunt tasks](grunt.md).
 
 ### [ESLint](https://eslint.org/)
 
@@ -80,4 +81,4 @@ Please file an issue on
 
 [\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-21 18:10 -->
+<!-- template version: 2026-12-23 16:10 -->
