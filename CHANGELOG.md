@@ -32,6 +32,12 @@ This file records every change that affects users of the package, including chan
 
 ## [3.3.1] - \<date\>
 
+### Changed
+
+- The README, section "versioning", states that a breaking change is
+  announced as deprecated in a minor release before the major release that
+  makes it, and that its issue carries the label `breaking` (#208)
+
 ### Fixed
 
 - The doc comment of `src/helpers/helpers.js` describes what the helpers

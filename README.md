@@ -296,4 +296,9 @@ Changes are classified as follows:
   leave the public interface unchanged; updates of `devDependencies`.
 - In doubt, a change is major.
 
+Breaking changes are announced: before a major release removes or changes a
+part of the public interface, a minor release marks it as deprecated, in
+this README and in the section "Deprecated" of the [CHANGELOG](CHANGELOG.md).
+Issues for a breaking change carry the label `breaking`.
+
 [\[TOP\]](#dmd-grunt-jsdoc2md) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
