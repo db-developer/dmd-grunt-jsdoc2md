@@ -17,20 +17,41 @@ sources. It assumes that you are familiar with [git](https://git-scm.com/),
    `package-lock.json`.
 
 Grunt is a devDependency of this project. Run its tasks with
-`npx grunt <task>`. The npm scripts `test`, `coverage`, `build` and `all`
-call the Grunt tasks of the same name.
+`npx grunt <task>`. The npm scripts `test`, `build` and `all` call the
+Grunt tasks of the same name.
 
 ## Tasks
 
 | Task | Steps | Result |
 | --- | --- | --- |
 | `test` | `check_outdated`, `eslint`, `clean:test`, `mkdir`, `copy:test`, `nyc_mocha:test` | Fails on an outdated dependency, a lint error, a failing test or a coverage below 100 %; coverage report in `dist/coverage/` |
-| `coverage` | `eslint`, `clean`, `mkdir`, `copy:test`, `nyc_mocha:test` | Lint and tests with coverage, without `check_outdated`; `clean` removes `build/`, `dist/coverage/`, `src/test/tmp/` and `dist/*.tgz` |
 | `build` | `eslint`, `clean:build`, `mkdir`, `copy:build`, `jsonfile`, `rollup_build` | Package root `build/`: bundled entry module, helpers, partials, documents and a `package.json` without `scripts` and `devDependencies` |
 | `dist` | `clean:dist`, `call_npm:pack` | `dist/dmd-grunt-jsdoc2md-<version>.tgz`; run `build` first |
 | `test_package` | `dist`, `clean:package`, `call_npm:install`, `nyc_mocha:package` | Installs the tgz into `src/test/tmp/package/` and runs the tests in `src/test/package/` against it; run `build` first |
 | `test_dmd` | `clean:dmd`, `call_npm:dmd`, `nyc_mocha:dmd` | Installs the minimum dmd version of the peer dependency range into `src/test/tmp/dmd/` (needs network access) and runs the tests in `src/test/dmd/` with it |
 | `all` | `test`, `test_dmd`, `build`, `test_package` | Everything above; also the default task (`npx grunt`) |
+
+## One test run with lint and coverage
+
+`npx grunt test` is the only test run. It lints the sources, runs the
+tests and measures their coverage in one run. There is no task that runs
+the tests without lint or without coverage.
+
+### Why
+
+A test run shows whether a change is done. A change is not done while the
+code has lint errors, while a part of it is not covered by a test, or
+while a dependency is outdated (see
+[Tests fail on outdated dependencies](#tests-fail-on-outdated-dependencies)).
+A run that leaves out one of these checks can pass where `npx grunt test`
+fails, and a separate coverage run would only execute the same tests a
+second time.
+
+### Consequences
+
+- An outdated dependency is updated first, not bypassed with a shorter run.
+- `npx grunt eslint` lints the sources on its own, as a quick check while
+  you work. It does not replace `npx grunt test`.
 
 ## Tests fail on outdated dependencies
 
@@ -67,8 +88,8 @@ outdated.
 3. Update every listed package with `npm install <package>@latest --save-dev`.
    This changes `package.json` and `package-lock.json`. Read the changelog
    of a package before you update it to a new major version.
-4. Run `npx grunt test`, `npx grunt coverage` and `npx grunt build`, and fix
-   what the new versions break.
+4. Run `npx grunt test` and `npx grunt build`, and fix what the new
+   versions break.
 5. Commit `package.json` and `package-lock.json` together and merge the pull
    request. Updates of devDependencies are not recorded in `CHANGELOG.md`;
    updates of runtime dependencies are.
