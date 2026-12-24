@@ -44,11 +44,6 @@ module.exports = function( grunt ) {
 
   grunt.registerTask( strings.BUILDRO, [ `${ strings.CALL_ROLLUP }:${ strings.BUILD }` ]);
 
-  // run coverage: lint and tests with coverage
-  grunt.registerTask( strings.COVERAGE, [ strings.ESLINT,     strings.CLEAN, strings.MKDIR,
-                                          `${ strings.COPY  }:test`,
-                                          `${ strings.NYCMOCHA }:${ strings.TEST }` ]);
-
   // run default
   grunt.registerTask( strings.DEFAULT, [ strings.ALL ]);
 

@@ -64,8 +64,6 @@ Node.js 24 or later is required.
 
 - The steps and results of every task are described in
   [docs/grunt.md](docs/grunt.md), section "Tasks".
-- `npx grunt coverage` runs the full `clean`: it removes `build/` and
-  `dist/*.tgz` as well.
 - Run `npx grunt build` before `npx grunt dist` and
   `npx grunt test_package`. `npx grunt test_dmd` needs network access.
 - Instead of the base rule: there is no `npx grunt docs`.
