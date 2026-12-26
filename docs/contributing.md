@@ -42,7 +42,9 @@ before making a change.
 2. Create a branch for the issue and base your pull request on `master`.
 3. Make sure that `npx grunt test` passes fully (with linting and coverage
    included, see [Grunt tasks](grunt.md#one-test-run-with-lint-and-coverage)).
-4. If the issue says so (section "Changelog"), add an entry to `CHANGELOG.md` that references the issue.
+4. The project owner decides whether a change gets an entry in
+   `CHANGELOG.md`. Add one only if the project owner asks for it in the
+   issue, and reference the issue in it.
 5. Update `README.md` if the change affects the helpers or partials.
 6. Leave the version alone: the project owner sets the version, merges
    accepted pull requests and publishes releases.
@@ -55,4 +57,4 @@ typo? Please file an issue on
 
 [\[TOP\]](#contributing-guidelines) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-16 09:49 -->
+<!-- template version: 2026-12-26 18:47 -->
