@@ -290,8 +290,11 @@ Changes are classified as follows:
 - **Major:** removing or renaming a partial, a helper or an option value;
   changing a documented default or the documented behavior; raising the
   minimum Node.js version or the minimum dmd version.
-- **Minor:** new partials, helpers or option values.
-- **Patch:** bug fixes that restore documented behavior; changes of the
+- **Minor:** new partials, helpers or option values; bug fixes that
+  restore documented behavior but can make a documentation run fail that
+  succeeded by mistake before; the CHANGELOG names them.
+- **Patch:** bug fixes that restore documented behavior, unless they can
+  make a passing documentation run fail (see Minor); changes of the
   rendered Markdown text; documentation; changes to build and tests that
   leave the public interface unchanged; updates of `devDependencies`.
 - In doubt, a change is major.
