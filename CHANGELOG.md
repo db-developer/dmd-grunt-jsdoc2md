@@ -37,6 +37,9 @@ This file records every change that affects users of the package, including chan
 - The README, section "versioning", states that a breaking change is
   announced as deprecated in a minor release before the major release that
   makes it, and that its issue carries the label `breaking` (#208)
+- The README, section "versioning", classifies bug fixes that restore
+  documented behavior but can make a run fail that succeeded by mistake
+  before as a minor change (#243)
 
 ### Fixed
 
