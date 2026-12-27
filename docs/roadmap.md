@@ -3,10 +3,11 @@
 [\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 Where `dmd-grunt-jsdoc2md` is meant to go: the goal of its further
-development, the current state, known limits and collected ideas.
-Nothing here is a promise. There are no dates, and an idea is not a
-decision. Planned work is tracked as issues in the repository; released
-changes are listed in [CHANGELOG.md](../CHANGELOG.md).
+development, the current state, the planned releases, known limits and
+collected ideas. Nothing here is a promise. There are no dates, the
+content of a planned release can change, and an idea is not a decision.
+Work is tracked as issues in the repository; released changes are listed
+in [CHANGELOG.md](../CHANGELOG.md).
 
 ## Goal
 
@@ -32,6 +33,23 @@ reproduce, because Markdown has no frames and no fixed navigation.
   they name (helper `indexLinks`).
 - The partial `api-member-index` exists but is not called by `api`. It is
   public interface since 3.0.0 and has a render test of its own.
+
+## Planned releases
+
+The README, section [versioning](../README.md#versioning), defines what a
+major, a minor and a patch release may change. Patch releases are not
+planned: they follow when a bug is fixed.
+
+| Version | Kind | Topic | State |
+| --- | --- | --- | --- |
+| 4.0.0 | major | Remove what is deprecated | announced |
+
+### 4.0.0: remove what is deprecated
+
+- **The helpers `equals`, `typeHref` and `linkPages` are removed.** To
+  prepare, use the dmd helper `equal` instead of `equals`, and the block
+  helper `indexLinks` instead of `typeHref` and `linkPages`
+  ([#240](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues/240)).
 
 ## Known limits
 
@@ -65,4 +83,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#roadmap) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-16 09:33 -->
+<!-- template version: 2026-12-27 15:24 -->
