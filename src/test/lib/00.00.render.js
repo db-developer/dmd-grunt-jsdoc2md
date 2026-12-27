@@ -143,7 +143,8 @@ async function collectData( sources = SOURCES ) {
  */
 async function renderIndex( render, plugin, data, options, template = "{{>api}}" ) {
   const output = await render({ ...options, data: structuredClone( data ), template, plugin: [ plugin ]});
-  return output.replace( /\r\n/g, "\n" );
+  // jsdoc turns a CRLF inside a description into a single CR
+  return output.replace( /\r\n?/g, "\n" );
 }
 
 /**
