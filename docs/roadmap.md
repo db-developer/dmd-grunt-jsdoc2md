@@ -44,11 +44,17 @@ planned: they follow when a bug is fixed.
 | --- | --- | --- | --- |
 | 4.0.0 | major | Remove what is deprecated | announced |
 
+<!-- volatile begin: legend of the marks; check it on every update, do not copy it unchanged -->
+
+<!-- volatile end -->
+
 ### 4.0.0: remove what is deprecated
 
-- **The helpers `equals`, `typeHref` and `linkPages` are removed.** To
-  prepare, use the dmd helper `equal` instead of `equals`, and the block
-  helper `indexLinks` instead of `typeHref` and `linkPages`
+- **The helpers `equals`, `typeHref` and `linkPages` are removed.**
+  `equals` is deprecated since 3.0.0, `typeHref` and `linkPages` are
+  deprecated since 3.3.0. To prepare, use the dmd helper `equal`
+  instead of `equals`, and the block helper `indexLinks` instead of
+  `typeHref` and `linkPages`
   ([#240](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues/240)).
 
 ## Known limits
@@ -83,4 +89,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#roadmap) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-27 15:24 -->
+<!-- template version: 2026-12-28 08:38 -->
