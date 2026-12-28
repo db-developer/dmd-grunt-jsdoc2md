@@ -37,7 +37,8 @@ Through `grunt-jsdoc2md` (the target from your Gruntfile) or directly with
 
 - dmd-grunt-jsdoc2md version:
 - grunt-jsdoc2md version (if used):
-- jsdoc-to-markdown version:
+- dmd and jsdoc-to-markdown versions
+  (`npm ls dmd jsdoc-to-markdown`):
 - Node.js version (`node --version`):
 - Operating system:
 
