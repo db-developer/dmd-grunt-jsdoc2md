@@ -145,7 +145,9 @@ npm lists the packages:
   no Node.js modules: dmd finds them only through the globs of the entry
   module, so the tests check in the installed tgz, not only in `src/`,
   that they find each other. CI and the release workflow run it after
-  `build`; the release publishes the tested tgz.
+  `build`; the release publishes the tested tgz. The CI skips all tests if
+  a change cannot affect them (see
+  [design decisions](design-decisions.md#the-ci-skips-the-tests-if-a-change-cannot-affect-them)).
 - `test_dmd` renders the API index with the minimum dmd version of the
   peer dependency range. `test` renders with the installed dmd; once a
   newer dmd is installed, `test` alone no longer tests the lower bound.

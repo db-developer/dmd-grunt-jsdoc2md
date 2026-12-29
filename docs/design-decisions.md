@@ -311,7 +311,9 @@ version. If one of them fails, the partials are fixed or the peer
 dependency range is changed (a major change, see the README, section
 "versioning"). CI runs on push, on pull requests and by hand, not on a
 schedule: a new dmd reaches the users of `grunt-jsdoc2md` through the
-range at once, while this repository notices it only at its next CI run.
+range at once, while this repository notices it only at its next full CI
+run (see
+[The CI skips the tests if a change cannot affect them](#the-ci-skips-the-tests-if-a-change-cannot-affect-them)).
 No release passes `test` before.
 
 ### Helpers take dmd's rules from dmd, not from copies
@@ -367,6 +369,34 @@ the partials, the helpers and the options of the public interface.
 **Reason:** A comment in every partial would repeat the same sentence
 many times, and the whitespace that a partial renders is part of the
 expected output of the render tests.
+
+### The CI skips the tests if a change cannot affect them
+
+**Context:** `master` requires the check `test (24.x)` for every pull
+request. A full run installs all dependencies, tests and builds, also for a
+typo in `docs/`, and it runs again after the merge.
+
+**Decision:** The job always runs, and its first step decides whether the
+tests are needed. It skips them only if every changed file is Markdown that
+no test reads (`docs/**/*.md`, and `*.md` in the root folder except
+`README.md` and `THIRD-PARTY-NOTICES.md`), or if nothing but the version
+changed in `package.json` and `package-lock.json`. In every other case, and
+in doubt, all tests run.
+
+**Reason:** Such a change cannot make a test fail, so a full run proves
+nothing new. A filter by path in the trigger of the workflow is no
+alternative: the workflow would not start, and the pull request would wait
+for the required check forever.
+
+**Consequences:** A successful run can end after a few seconds; its log says
+`skip the tests: true`. `THIRD-PARTY-NOTICES.md` always leads to a full run,
+because `src/test/package/90.01.package.spec.js` reads it in the installed
+package. `README.md` always leads to a full run, because the render cases in
+`src/test/lib/00.00.render.js` test the examples of the helper `indexLinks`.
+They hold copies of them and do not read the README, so they do not notice
+an example that was changed only there. An outdated dependency, a new dmd
+included, is noticed only by the next full run. The release workflow always
+runs all tests before it publishes.
 
 <!-- addendum end -->
 
