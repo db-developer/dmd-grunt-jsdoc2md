@@ -90,6 +90,8 @@ Node.js 24 or later is required.
   (`90.00.render.spec.js`), against the installed package
   (`src/test/package/90.01.package.spec.js`) and with the minimum dmd
   version (`src/test/dmd/90.02.dmd.spec.js`).
+- `90.04.readme.spec.js` compares every code block of `README.md` with its
+  tested copy: change an example and its copy together.
 - Test the helpers and the entry module directly. They have no system
   boundary that needs a stub.
 
