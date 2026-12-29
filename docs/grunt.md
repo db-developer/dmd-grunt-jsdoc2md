@@ -145,7 +145,9 @@ npm lists the packages:
   no Node.js modules: dmd finds them only through the globs of the entry
   module, so the tests check in the installed tgz, not only in `src/`,
   that they find each other. CI and the release workflow run it after
-  `build`; the release publishes the tested tgz.
+  `build`; the release publishes the tested tgz. The CI skips all tests if
+  a change cannot affect them (see
+  [design decisions](design-decisions.md#the-ci-skips-the-tests-if-a-change-cannot-affect-them)).
 - `test_dmd` renders the API index with the minimum dmd version of the
   peer dependency range. `test` renders with the installed dmd; once a
   newer dmd is installed, `test` alone no longer tests the lower bound.
@@ -173,10 +175,15 @@ npm lists the packages:
 
 ## Tested platforms
 
-The package is developed on Windows, and its tests pass there before
-every commit. The CI runs them again on Linux. It has no Windows job,
-because a change reaches the repository only after its tests passed on
-Windows. Other platforms are not tested.
+The package is developed on Windows, and `npx grunt test` passes there
+before every commit that changes code. The CI runs the tests again on
+Linux. It has no Windows job, because such a change reaches the repository
+only after its tests passed on Windows. Other platforms are not tested.
+
+The CI runs the tests of the packed package (`npx grunt test_package`) before
+the merge. They run on Windows only to find the cause of a failure in the CI,
+or if a change concerns Windows in particular. An error that shows only in the
+packed package and only on Windows can therefore be found later.
 
 ## System-neutral paths
 
