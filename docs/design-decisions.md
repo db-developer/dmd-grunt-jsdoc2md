@@ -167,21 +167,20 @@ these libraries can take a function.
 
 **Decision:** The plugins have no helpers that check, convert or reject a
 value that the normal flow already decides (see
-[One developer, many projects](#one-developer-many-projects)). Every
-plugin copies its options first with `structuredClone( task.options() )`,
-then checks the options it knows and drops the others. A function
-anywhere in the options, also under a key the task does not know, makes
-`structuredClone` throw a `DataCloneError`, and the task fails before it
-does any work.
+[One developer, many projects](#one-developer-many-projects)). How a
+plugin copies its options, and what then happens to a function or to an
+option it does not know, differs between the plugins; each describes it in
+its [addendum](#addendum-decisions-of-this-project).
 
 **Reason:** Less code means less to test. Every helper needs its own
 tests for every kind of value, and a second check of the same thing can
 disagree with the first.
 
-**Consequences:** The behavior follows Node.js: the message does not name
-the option, and if Node.js changes this behavior, the plugins change with
-it. Values that only the documentation defines (a required option, `true`
-or `false` for a switch) are still checked, because no flow decides them.
+**Consequences:** The behavior follows Node.js: a message of Node.js does
+not name the option, and if Node.js changes its behavior, the plugins
+change with it. Values that only the documentation defines (a required
+option, `true` or `false` for a switch) are still checked, because no flow
+decides them.
 
 ### Grunt packages: a plugin does not run itself in its own build
 
@@ -378,4 +377,4 @@ Please file an issue in the repository of this project.
 
 [\[TOP\]](#design-decisions) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
-<!-- template version: 2026-12-23 22:20 -->
+<!-- template version: 2026-12-29 05:21 -->
