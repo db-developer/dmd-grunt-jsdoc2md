@@ -391,12 +391,11 @@ for the required check forever.
 **Consequences:** A successful run can end after a few seconds; its log says
 `skip the tests: true`. `THIRD-PARTY-NOTICES.md` always leads to a full run,
 because `src/test/package/90.01.package.spec.js` reads it in the installed
-package. `README.md` always leads to a full run, because the render cases in
-`src/test/lib/00.00.render.js` test the examples of the helper `indexLinks`.
-They hold copies of them and do not read the README, so they do not notice
-an example that was changed only there. An outdated dependency, a new dmd
-included, is noticed only by the next full run. The release workflow always
-runs all tests before it publishes.
+package. `README.md` always leads to a full run, because
+`src/test/lib/90.04.readme.spec.js` compares its examples with their tested
+copies, so that an example changed only there fails the run. An outdated
+dependency, a new dmd included, is noticed only by the next full run. The
+release workflow always runs all tests before it publishes.
 
 <!-- addendum end -->
 
