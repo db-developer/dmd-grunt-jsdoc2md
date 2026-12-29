@@ -68,8 +68,11 @@ Node.js 24 or later is required.
   `npx grunt test_package`. `npx grunt test_dmd` needs network access.
 - Instead of the base rule: there is no `npx grunt docs`.
 - A task is done only when, in addition, `npx grunt test_dmd` passes if the
-  partials, the helpers or the render tests are affected, and
-  `npx grunt test_package` if the build or the package is affected.
+  partials, the helpers or the render tests are affected.
+- Run `npx grunt test_package` locally only to find the cause of a failure in
+  the CI, or if a change concerns Windows in particular. The CI runs it before
+  every merge of a change that can affect it, and the release workflow always
+  runs it.
 
 ## Coding Standards & Conventions
 
