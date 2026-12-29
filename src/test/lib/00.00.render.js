@@ -70,15 +70,27 @@ const MEMBERINDEX = "{{#modules}}{{>api-member-index}}{{/modules}}";
  */
 const SIGLINKHTML = "{{#functions}}{{>api-sig-link-html}}\n{{/functions}}";
 
+// The README examples below, and the error messages in the render cases, are
+// written as in README.md, each as one template literal:
+// 90.04.readme.spec.js compares them with it (#268).
+
 /**
  *  README example of the helper 'indexLinks' (#191): the inline links of
  *  a module description, with the page in front of each anchor.
  *
  *  @type {string}
  */
-const INDEXLINKS  = "{{#module name=\"eta\"}}" +
-                    "{{#indexLinks (inlineLinks description)}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}" +
-                    "{{/module}}";
+const INDEXLINKS  = `{{#module name="eta"}}{{#indexLinks (inlineLinks description)}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}{{/module}}`;
+
+/**
+ *  README example: the output of INDEXLINKS. jsdoc keeps the leading space
+ *  of the continued lines.
+ *
+ *  @type {string}
+ */
+const LINKSOUTPUT = `Uses [Timer](lib/delta.md#exp_module_delta--Timer), its method
+ [start](lib/delta.md#module_delta--Timer+start), the constructor
+ [Counter](lib/alpha.md#new_module_alpha..Counter_new) and the global [area](lib/epsilon.md#Box+area).`;
 
 /**
  *  README example of the helper 'indexLinks' (#191): the url of dmd's
@@ -86,9 +98,7 @@ const INDEXLINKS  = "{{#module name=\"eta\"}}" +
  *
  *  @type {string}
  */
-const INDEXURL    = "{{#link \"module:delta--Timer\"}}" +
-                    "[{{name}}]({{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}})" +
-                    "{{/link}}";
+const INDEXURL    = `{{#link "module:delta--Timer"}}[{{name}}]({{#indexLinks url}}{{{this}}}{{else}}{{anchorName}}{{/indexLinks}}){{/link}}`;
 
 /**
  *  README example of the helper 'indexLinks' (#191): without the
@@ -99,14 +109,6 @@ const INDEXURL    = "{{#link \"module:delta--Timer\"}}" +
 const INDEXNOELSE = "{{#module name=\"eta\"}}" +
                     "{{#indexLinks (inlineLinks description)}}{{{this}}}{{/indexLinks}}" +
                     "{{/module}}";
-
-/**
- *  The address of the README section of the helper 'indexLinks', as its
- *  error messages give it.
- *
- *  @type {string}
- */
-const README      = "https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks";
 
 /**
  *  Collects the template data of the example sources the way
@@ -294,11 +296,7 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
     it( "README example: 'indexLinks' should put the page in front of the inline links of a description", ( done ) => {
       renderIndex( render, plugin, data, { }, INDEXLINKS )
         .then(( output ) => {
-          // jsdoc keeps the leading space of the continued lines
-          expect( output ).to.be( "Uses [Timer](lib/delta.md#exp_module_delta--Timer), its method\n" +
-                                  " [start](lib/delta.md#module_delta--Timer+start), the constructor\n" +
-                                  " [Counter](lib/alpha.md#new_module_alpha..Counter_new) and the global " +
-                                  "[area](lib/epsilon.md#Box+area)." );
+          expect( output ).to.be( LINKSOUTPUT );
           done();
         })
         .catch(( error ) => { done( error ); });
@@ -307,7 +305,7 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
     it( "README example: 'indexLinks' should put the page in front of the url of dmd's link block", ( done ) => {
       renderIndex( render, plugin, data, { }, INDEXURL )
         .then(( output ) => {
-          expect( output ).to.be( "[Timer](lib/delta.md#exp_module_delta--Timer)" );
+          expect( output ).to.be( `[Timer](lib/delta.md#exp_module_delta--Timer)` );
           done();
         })
         .catch(( error ) => { done( error ); });
@@ -317,7 +315,7 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
       renderIndex( render, plugin, data, { }, INDEXNOELSE )
         .then(() => { done( new Error( "the render did not throw" )); })
         .catch(( error ) => {
-          expect( error.message ).to.be( `indexLinks: the {{else}} block must render {{anchorName}}, see ${ README }` );
+          expect( error.message ).to.be( `indexLinks: the {{else}} block must render {{anchorName}}, see https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks` );
           done();
         })
         .catch(( error ) => { done( error ); });
@@ -327,7 +325,7 @@ function describeRender( title, plugin, render = jsdoc2md.render.bind( jsdoc2md 
       renderIndex( render, plugin, data, { }, "{{#module name=\"eta\"}}{{{md (indexLinks description)}}}{{/module}}" )
         .then(() => { done( new Error( "the render did not throw" )); })
         .catch(( error ) => {
-          expect( error.message ).to.be( `indexLinks must be used as block helper, see ${ README }` );
+          expect( error.message ).to.be( `indexLinks must be used as block helper, see https://github.com/db-developer/dmd-grunt-jsdoc2md#the-helper-indexlinks` );
           done();
         })
         .catch(( error ) => { done( error ); });
