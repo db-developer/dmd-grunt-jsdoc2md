@@ -31,8 +31,8 @@ const GRUNTCONFDIR = path.join( process.cwd(), env.CONFDIR, strings.GRUNT );
 
 module.exports = function( grunt ) {
 
-  require( "load-grunt-config" )( grunt, { configPath: GRUNTCONFDIR, data: env });
-  require( "load-grunt-tasks"  )( grunt );
+  require( "load-grunt-config-files" )( grunt, { configPath: GRUNTCONFDIR, data: env });
+  require( "load-grunt-tasks"        )( grunt );
 
   // run test, test_dmd, build and test_package (which runs dist)
   grunt.registerTask( strings.ALL,   [ strings.TEST, strings.TESTDMD, strings.BUILD, strings.TESTPACKAGE ]);
