@@ -1,6 +1,6 @@
 # dmd-grunt-jsdoc2md pipeline
 
-[\[BOTTOM\]](#notes) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[BOTTOM\]](#notes) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 ```mermaid
 flowchart TD
@@ -93,4 +93,4 @@ flowchart TD
   it.
 - Helpers and partials are shown as subgraphs of the plugin.
 
-[\[TOP\]](#dmd-grunt-jsdoc2md-pipeline) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[TOP\]](#dmd-grunt-jsdoc2md-pipeline) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)

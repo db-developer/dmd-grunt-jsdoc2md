@@ -1,6 +1,6 @@
 # AI-assisted Development Report
 
-[\[BOTTOM\]](#purpose) • [\[AGENTS\]](AGENTS.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[BOTTOM\]](#purpose) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 > **Note**: While AI tools were consulted extensively, all final decisions, implementations, and code were reviewed and validated by the developer.
 
@@ -31,6 +31,6 @@ The AI tools supported the following activities:
 - Explaining how dmd loads the Handlebars helpers and partials
 - Maintaining consistency between documentation and runtime behavior
 
-[\[TOP\]](#ai-assisted-development-report) • [\[AGENTS\]](AGENTS.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
+[\[TOP\]](#ai-assisted-development-report) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE) • [\[README\]](README.md)
 
 <!-- template version: 2026-12-16 09:49 -->
