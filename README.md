@@ -10,7 +10,7 @@ index across the Markdown files generated from JSDoc.
 ![Build & Test](https://github.com/db-developer/dmd-grunt-jsdoc2md/actions/workflows/ci.yml/badge.svg)
 [![codecov](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md/branch/master/graph/badge.svg)](https://codecov.io/gh/db-developer/dmd-grunt-jsdoc2md)
 
-[\[BOTTOM\]](#versioning) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[BOTTOM\]](#versioning) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
 
 This package does not generate documentation by itself. It extends the
 render phase of dmd (the template engine of jsdoc-to-markdown) with
@@ -304,4 +304,4 @@ part of the public interface, a minor release marks it as deprecated, in
 this README and in the section "Deprecated" of the [CHANGELOG](CHANGELOG.md).
 Issues for a breaking change carry the label `breaking`.
 
-[\[TOP\]](#dmd-grunt-jsdoc2md) • [\[AGENTS\]](AGENTS.md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)
+[\[TOP\]](#dmd-grunt-jsdoc2md) • [\[AI\]](AI.md) • [\[CHANGELOG\]](CHANGELOG.md) • [\[LICENSE\]](LICENSE)

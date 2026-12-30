@@ -1,6 +1,6 @@
 # Frameworks
 
-[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[BOTTOM\]](#feedback) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 This page lists the frameworks and tools that `dmd-grunt-jsdoc2md` uses.
 The package has no runtime dependencies: everything under
@@ -79,6 +79,6 @@ Do you feel this page is missing essential information? Found a typo?
 Please file an issue on
 [GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
 
-[\[TOP\]](#frameworks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[TOP\]](#frameworks) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 <!-- template version: 2026-12-23 16:10 -->

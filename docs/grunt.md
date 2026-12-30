@@ -1,6 +1,6 @@
 # Grunt tasks
 
-[\[BOTTOM\]](#feedback) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[BOTTOM\]](#feedback) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 This guide describes how to test and build `dmd-grunt-jsdoc2md` from its
 sources. It assumes that you are familiar with [git](https://git-scm.com/),
@@ -243,6 +243,6 @@ Do you feel this guide is missing essential information? Found a typo?
 Please file an issue on
 [GitHub](https://github.com/db-developer/dmd-grunt-jsdoc2md/issues).
 
-[\[TOP\]](#grunt-tasks) • [\[AGENTS\]](../AGENTS.md) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
+[\[TOP\]](#grunt-tasks) • [\[AI\]](../AI.md) • [\[CHANGELOG\]](../CHANGELOG.md) • [\[LICENSE\]](../LICENSE) • [\[README\]](../README.md)
 
 <!-- markdownlint-configure-file { "MD024": { "siblings_only": true }, "template-version": "2026-12-21 18:10" } -->
